@@ -90,6 +90,10 @@ export type PrismaSubOrderWithRelations = Prisma.SubOrderGetPayload<{
   };
 }>;
 
+export interface MapperOptions {
+  baseUrl: string;
+}
+
 export class OrderMapper {
   static toDomain(raw: PrismaOrderWithRelations): Order {
     const subOrders = raw.subOrders.map(subRaw => {
@@ -192,7 +196,12 @@ export class OrderMapper {
     );
   }
 
-  static toResponse(entity: Order, baseUrl: string): OrderResponse {
+  /**
+   * Presentation options: media base URL (+ room for locale / currency).
+   * Changed from a bare `baseUrl: string` so that new options do not change
+   * the signature again.
+   */
+  static toResponse(entity: Order, options: MapperOptions): OrderResponse {
     return {
       id: entity.id,
       buyerId: entity.buyerId,
@@ -214,15 +223,16 @@ export class OrderMapper {
           }
         : null,
       subOrders: entity.subOrders.map(sub =>
-        this.subOrderToResponse(sub, baseUrl),
+        this.subOrderToResponse(sub, options),
       ),
     };
   }
 
   static subOrderToResponse(
     entity: SubOrder,
-    baseUrl: string,
+    options: MapperOptions,
   ): SubOrderResponse {
+    const { baseUrl } = options;
     return {
       id: entity.id,
       orderId: entity.orderId,
