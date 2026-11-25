@@ -10,7 +10,7 @@ export abstract class BaseExporter<T> {
     this.writeHeader();
     rows.forEach((row, index) => this.writeRow(row, index));
     this.writeFooter(rows);
-    return this.bom() + this.lines.join(this.newline());
+    return this.bom() + this.lines.join(this.lineBreak());
   }
 
   reset(): void {
@@ -25,8 +25,14 @@ export abstract class BaseExporter<T> {
     return this.lines.length === 0;
   }
 
-  newline(): string {
+  /** Renamed from newline(): one vocabulary with the mail templates. */
+  lineBreak(): string {
     return '\n';
+  }
+
+  /** Cells are now joined by the base class itself. */
+  separator(): string {
+    return ',';
   }
 
   bom(): string {
@@ -65,8 +71,8 @@ export abstract class BaseExporter<T> {
     return value;
   }
 
-  protected write(line: string): void {
-    this.lines.push(line);
+  protected write(cells: readonly string[]): void {
+    this.lines.push(cells.join(this.separator()));
   }
 
   writeHeader(): void {}
