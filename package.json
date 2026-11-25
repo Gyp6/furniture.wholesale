@@ -24,6 +24,7 @@
     "metrics:halstead": "docker compose -f tools/metrics/docker-compose.yaml run --rm --entrypoint python lizard tools/metrics/halstead.py --top 10",
     "metrics:cc": "docker compose -f tools/metrics/docker-compose.yaml run --rm lizard -l typescript -l tsx -C 10 -w server/src client/src",
     "hooks:install": "node tools/hooks/install.mjs",
+    "metrics:ck": "node tools/metrics/ck.mjs",
     "metrics:hotspots": "docker compose -f tools/metrics/docker-compose.yaml run --rm --entrypoint python lizard tools/metrics/hotspots.py --out reports/complexity"
   },
   "repository": {
