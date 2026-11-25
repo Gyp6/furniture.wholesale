@@ -1,6 +1,6 @@
 # SOFTWARE ECONOMICS & FINANCIAL QUALITY LEDGER
 
-> Згенеровано автоматично: `node tools/economics/financial-ledger.mjs reports/economics/report.json` · 2026-11-25 04:18:00 UTC
+> Згенеровано автоматично: `node tools/economics/financial-ledger.mjs reports/economics/report.json` · 2026-11-25 04:23:42 UTC
 
 ## 1. Вхідні параметри аудиту (System Baseline)
 
