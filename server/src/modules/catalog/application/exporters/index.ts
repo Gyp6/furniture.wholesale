@@ -1,9 +1,11 @@
-import { CsvPriceListExporter } from './csv-price-list.exporter';
+import { PriceListCsvExporter } from './price-list-csv.exporter';
+import { EXCEL_UA_CSV } from './table-format';
+import { TableWriter } from './table-writer';
 
-export * from './base-exporter';
-export * from './csv-price-list.exporter';
-export * from './tabular-exporter';
+export * from './price-list-csv.exporter';
+export * from './table-format';
+export * from './table-writer';
 
-/** Factory used by callers and tests: hides which design is behind it. */
+/** Composition root of the export: the helper is injected into the exporter. */
 export const createPriceListCsv = (currency: string) =>
-  new CsvPriceListExporter(currency);
+  new PriceListCsvExporter(currency, new TableWriter(EXCEL_UA_CSV));
