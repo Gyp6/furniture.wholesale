@@ -1,0 +1,92 @@
+{
+  "repo": "lab9/gauzy",
+  "rev": "5d4107183b",
+  "paths": [
+    "packages/core/src/lib/payment",
+    "packages/core/src/payment",
+    "apps/api/src/app/payment"
+  ],
+  "model": {
+    "maxGapHours": 2,
+    "firstCommitHours": 2
+  },
+  "commits": 160,
+  "skippedMachineCommits": 4,
+  "from": "2020-06-09",
+  "to": "2026-10-23",
+  "authors": [
+    {
+      "author": "Rahul Rathore",
+      "commits": 91,
+      "sessions": 77,
+      "hours": 163.3
+    },
+    {
+      "author": "Ruslan Konviser",
+      "commits": 24,
+      "sessions": 22,
+      "hours": 45.2
+    },
+    {
+      "author": "Chetan Khandla",
+      "commits": 11,
+      "sessions": 7,
+      "hours": 16.4
+    },
+    {
+      "author": "PavelDenchev",
+      "commits": 8,
+      "sessions": 8,
+      "hours": 16
+    },
+    {
+      "author": "CoderNadir",
+      "commits": 4,
+      "sessions": 4,
+      "hours": 8
+    },
+    {
+      "author": "Pooja",
+      "commits": 4,
+      "sessions": 4,
+      "hours": 8
+    },
+    {
+      "author": "Miracle Kasigwa",
+      "commits": 9,
+      "sessions": 2,
+      "hours": 5.9
+    },
+    {
+      "author": "Cédric K. ",
+      "commits": 1,
+      "sessions": 1,
+      "hours": 2
+    },
+    {
+      "author": "evereq",
+      "commits": 1,
+      "sessions": 1,
+      "hours": 2
+    },
+    {
+      "author": "Chirag Parmar",
+      "commits": 1,
+      "sessions": 1,
+      "hours": 2
+    },
+    {
+      "author": "sunko",
+      "commits": 1,
+      "sessions": 1,
+      "hours": 2
+    },
+    {
+      "author": "Rachit Magon",
+      "commits": 1,
+      "sessions": 1,
+      "hours": 2
+    }
+  ],
+  "totalHours": 272.8
+}
