@@ -2,7 +2,11 @@ import { Order, OrderItem, SubOrder } from '@order/domain/entities';
 import { Prisma } from '@prisma/client';
 
 import { TRoleValues } from '@/common/types';
-import type { OrderStatusUpdateData } from '@/infrastructure/mail/templates';
+import type {
+  OrderConfirmationData,
+  OrderStatusUpdateData,
+  SupplierNotificationData,
+} from '@/infrastructure/mail/templates';
 import { ProductMapper } from '@/modules/catalog/application/mappers';
 import { ProfileMapper } from '@/modules/identity/application/mappers/profile.mapper';
 
@@ -297,6 +301,54 @@ export class OrderMapper {
         (sum, item) => sum + item.quantity * item.priceSnapshot,
         0,
       ),
+    };
+  }
+
+  /** Buyer confirmation e-mail payload (moved from the old OrderService). */
+  static toConfirmationMailData(order: Order): OrderConfirmationData {
+    return {
+      orderId: order.id,
+      buyerName: order.buyer?.name ?? '',
+      totalAmount: order.totalAmount,
+      platformFee: order.platformFee,
+      createdAt: order.createdAt,
+      subOrders: order.subOrders.map(sub => ({
+        supplierName:
+          sub.supplier?.profile?.company?.name ||
+          sub.supplier?.name ||
+          'Supplier',
+        items: sub.items.map(item => ({
+          titleSnapshot: item.titleSnapshot,
+          skuSnapshot: item.skuSnapshot,
+          quantity: item.quantity,
+          priceSnapshot: item.priceSnapshot,
+        })),
+      })),
+    };
+  }
+
+  /** Supplier "new sub-order" e-mail payload (moved from the old OrderService). */
+  static toSupplierMailData(
+    order: Order,
+    sub: SubOrder,
+  ): SupplierNotificationData {
+    return {
+      subOrderId: sub.id,
+      orderId: order.id,
+      supplierName: sub.supplier?.name ?? '',
+      buyerName: order.buyer?.name || 'Buyer',
+      buyerCompany: order.buyer?.profile?.company?.name ?? undefined,
+      items: sub.items.map(item => ({
+        titleSnapshot: item.titleSnapshot,
+        skuSnapshot: item.skuSnapshot,
+        quantity: item.quantity,
+        priceSnapshot: item.priceSnapshot,
+      })),
+      subOrderTotal: sub.items.reduce(
+        (sum, item) => sum + item.quantity * item.priceSnapshot,
+        0,
+      ),
+      createdAt: order.createdAt,
     };
   }
 }

@@ -21,10 +21,37 @@ import { MailService } from '@/infrastructure/mail/mail.service';
 import { PrismaService } from '@/infrastructure/prisma/prisma.service';
 import { BundleService } from '@/modules/bundle/application/services/bundle.service';
 
-import { OrderService } from './order.service';
+import {
+  type IOrderPlacement,
+  type IOrderQueries,
+  type IOrderStatusWorkflow,
+  type IStockAvailability,
+  ORDER_PLACEMENT,
+  ORDER_QUERIES,
+  ORDER_STATUS_WORKFLOW,
+  STOCK_AVAILABILITY,
+} from '../contracts/order-ports';
 
-describe('OrderService', () => {
-  let service: OrderService;
+import { ORDER_APPLICATION_PROVIDERS } from './order.providers';
+
+/** Lab 8: the old God Object API, now composed from the decomposed use cases. */
+const composeOrderApi = (module: TestingModule) => {
+  const placement = module.get<IOrderPlacement>(ORDER_PLACEMENT);
+  const queries = module.get<IOrderQueries>(ORDER_QUERIES);
+  const workflow = module.get<IOrderStatusWorkflow>(ORDER_STATUS_WORKFLOW);
+  const stock = module.get<IStockAvailability>(STOCK_AVAILABILITY);
+  return {
+    create: placement.create.bind(placement),
+    findAllByUser: queries.findAllByUser.bind(queries),
+    findReceivedOrders: queries.findReceivedOrders.bind(queries),
+    findOne: queries.findOne.bind(queries),
+    updateStatus: workflow.updateStatus.bind(workflow),
+    checkStock: stock.checkStock.bind(stock),
+  };
+};
+
+describe('Order application layer (former OrderService)', () => {
+  let service: ReturnType<typeof composeOrderApi>;
   let orderRepository: IOrderRepository;
   let productRepository: IProductRepository;
   let bundleService: BundleService;
@@ -116,7 +143,7 @@ describe('OrderService', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        OrderService,
+        ...ORDER_APPLICATION_PROVIDERS,
         { provide: ORDER_REPOSITORY, useValue: mockOrderRepository },
         { provide: PRODUCT_REPOSITORY, useValue: mockProductRepository },
         { provide: BundleService, useValue: mockBundleService },
@@ -126,7 +153,7 @@ describe('OrderService', () => {
       ],
     }).compile();
 
-    service = module.get<OrderService>(OrderService);
+    service = composeOrderApi(module);
     orderRepository = module.get<IOrderRepository>(ORDER_REPOSITORY);
     productRepository = module.get<IProductRepository>(PRODUCT_REPOSITORY);
     bundleService = module.get<BundleService>(BundleService);

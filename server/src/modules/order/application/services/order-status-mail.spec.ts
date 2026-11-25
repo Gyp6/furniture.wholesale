@@ -5,7 +5,7 @@ import { OrderItem, SubOrder } from '@order/domain/entities';
 import { OrderStatus } from '@prisma/client';
 import { beforeEach, describe, expect, it, mock } from 'bun:test';
 
-import { OrderService } from './order.service';
+import { OrderNotificationService } from './order-notification.service';
 
 const mail = {
   sendOrderConfirmedNotification: mock(() => Promise.resolve()),
@@ -15,16 +15,9 @@ const mail = {
 };
 type MailMethod = keyof typeof mail;
 
-const service = new OrderService(
-  {} as any,
-  {} as any,
-  {} as any,
-  { get: () => '' } as any,
-  {} as any,
-  mail as any,
-);
+const notifier = new OrderNotificationService(mail as any);
 const send = (subOrder: SubOrder, to: OrderStatus): Promise<void> =>
-  (service as any).sendStatusUpdateEmail(subOrder, to);
+  notifier.statusChanged(subOrder, to);
 
 const subOrder = (
   from: OrderStatus,
