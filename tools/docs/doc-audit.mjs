@@ -16,7 +16,7 @@
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-import { cliLog, composeServices, days, documentedIn, extractRoutes, git, lines, read, startupOrder, walk } from './lib.mjs';
+import { cliLog, composeServices, days, documentedIn, extractRoutes, git, isAncestor, lines, read, startupOrder, walk } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
@@ -110,6 +110,11 @@ if (sdd) {
 if (isd) {
   const services = [...new Set(COMPOSE_FILES.flatMap(f => Object.keys(composeServices(f))))];
   const missing = services.filter(s => !isd.includes(`\`${s}\``));
+  // production services must be rows of the ISD §2.1 table, not just mentioned somewhere
+  const prodSection = (isd.split(/^### 2\.1/m)[1] ?? '').split(/^### /m)[0];
+  const prodMissing = Object.keys(composeServices(PROD_COMPOSE)).filter(s => !prodSection.includes(`| \`${s}\` |`));
+  checks.push({ id: 'ISD-PROD', audience: 'DevOps', doc: 'docs/isd.md', ok: !prodMissing.length,
+    detail: `${Object.keys(composeServices(PROD_COMPOSE)).length - prodMissing.length}/${Object.keys(composeServices(PROD_COMPOSE)).length} production-сервісів у таблиці §2.1`, missing: prodMissing });
   const order = startupOrder(composeServices(PROD_COMPOSE)).join(' → ');
   const declared = (isd.match(/startup-order \(prod\):\s*(.+)/) ?? [])[1]?.replace(/`/g, '').trim();
   checks.push({ id: 'ISD-SERVICES', audience: 'DevOps', doc: 'docs/isd.md', ok: !missing.length,
@@ -125,11 +130,14 @@ const regime = read('docs/maintenance.md').split('\n')
   .map(([, doc, owner, cycle, reviewed]) => {
     const changed = git(['log', '-1', '--format=%cs', '--', doc]);
     const overdue = days(reviewed, TODAY) > Number(cycle);
-    const behind = changed && changed > reviewed; // the doc changed after its last recorded review
+    // the doc changed in a commit after the last update of the regime table = change not reviewed
+    const docCommit = git(['log', '-1', '--format=%H', '--', doc], { log: false });
+    const regimeCommit = git(['log', '-1', '--format=%H', '--', 'docs/maintenance.md'], { log: false });
+    const behind = Boolean(docCommit && regimeCommit) && !isAncestor(docCommit, regimeCommit);
     return { doc, owner: owner.trim(), cycle: Number(cycle), reviewed, next: new Date(Date.parse(reviewed) + Number(cycle) * 864e5).toISOString().slice(0, 10), changed, overdue, behind, ok: !overdue && !behind };
   });
 if (regime.length) checks.push({ id: 'REGIME', audience: 'усі', doc: 'docs/maintenance.md', ok: regime.every(r => r.ok),
-  detail: `${regime.filter(r => r.ok).length}/${regime.length} документів у межах циклу перегляду`, missing: regime.filter(r => !r.ok).map(r => `${r.doc}: ${r.overdue ? 'перегляд прострочено' : `змінено ${r.changed} після перегляду ${r.reviewed}`}`) });
+  detail: `${regime.filter(r => r.ok).length}/${regime.length} документів у межах циклу перегляду`, missing: regime.filter(r => !r.ok).map(r => `${r.doc}: ${r.overdue ? 'перегляд прострочено' : 'змінено після останнього запису перегляду'}`) });
 
 // ---------------------------------------------------------------- verdict
 const decay = rows.filter(r => r.decay);

@@ -88,6 +88,7 @@ cd client && bun run dev                                                 # Web :
 | Як влаштована: компоненти, дані, API-контракти? | [docs/sdd.md](docs/sdd.md) | розробники, QA |
 | Де і як розгортається, змінні, CI/CD, бекапи, RTO/RPO? | [docs/isd.md](docs/isd.md) | DevOps |
 | Чому прийняті саме такі рішення? | [docs/architecture/adr/](docs/architecture/adr/README.md) | розробники, архітектор |
+| Хто власник документа і коли його переглядати? | [docs/maintenance.md](docs/maintenance.md) | усі |
 | Що застаріло, що мертве? | [docs/audit/DOC_AUDIT.md](docs/audit/DOC_AUDIT.md) | власники документів |
 | Стиль коду | [docs/specs/code-style-guide.md](docs/specs/code-style-guide.md) | розробники |
 
@@ -101,7 +102,7 @@ cd client && bun run dev                                                 # Web :
 2. **Запусти** систему за [швидким стартом](#-швидкий-старт-за-5-хвилин) і перевір `/api/v1/health`.
 3. **Увійди** тестовими обліковими записами ([нижче](#-тестові-облікові-записи-credentials)) під роллю SUPPLIER і RETAILER, створи бандл і замовлення.
 4. **Запусти тести:** `cd server && bun test` — усі мають бути зелені.
-5. **Зроби першу зміну** за [Contributing](#-contributing): гілка → коміт у форматі Conventional Commits → PR з оновленими документами (правило «зміна коду = зміна документації»).
+5. **Зроби першу зміну** за [Contributing](#-contributing): гілка → коміт у форматі Conventional Commits → PR з оновленими документами (правило «зміна коду = зміна документації», [docs/maintenance.md](docs/maintenance.md)).
 
 ---
 

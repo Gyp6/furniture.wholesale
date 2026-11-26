@@ -17,6 +17,14 @@ export function git(args, { log = true } = {}) {
   if (log) cliLog.push({ cmd: `git ${args.map(a => (/[\s|*]/.test(a) ? `"${a}"` : a)).join(' ')}`, out });
   return out;
 }
+export function isAncestor(a, b) {
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', a, b]);
+    return true;
+  } catch {
+    return false;
+  }
+}
 export const lines = s => (s ? s.split('\n').filter(Boolean) : []);
 export const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 export const read = p => (existsSync(p) ? readFileSync(p, 'utf8') : '');

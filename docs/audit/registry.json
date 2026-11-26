@@ -136,6 +136,52 @@
       "reason": "Перевірка, що паспорт відповідає на питання 4 аудиторій + новачка"
     },
     {
+      "id": "maintenance",
+      "used": true,
+      "title": "Регламент підтримки документації",
+      "path": "docs/maintenance.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "developer",
+        "qa",
+        "devops",
+        "business"
+      ],
+      "gap": [],
+      "owner": "Sofiia",
+      "component": [],
+      "access": "посилання з README, PR template, CI docs-gate",
+      "verdict": "keep",
+      "reason": "Власники, цикли перегляду, правило «зміна коду = зміна документації»"
+    },
+    {
+      "id": "ci-docs-gate",
+      "used": true,
+      "title": "CI: docs-gate.yml",
+      "path": ".github/workflows/docs-gate.yml",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "devops",
+        "developer"
+      ],
+      "gap": [
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "tools/docs"
+      ],
+      "access": "запускається на кожен push / PR",
+      "verdict": "keep",
+      "reason": "Автоматичне правило «зміна коду = зміна документації»"
+    },
+    {
       "id": "server-readme",
       "used": false,
       "title": "server/README.md",

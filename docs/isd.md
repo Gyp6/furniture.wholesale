@@ -80,11 +80,12 @@ PostgreSQL у dev — локальний сервер або контейнер;
 
 ## 5. CI/CD і Quality Gates
 
-**GitHub Actions** — `.github/workflows/complexity-hotspots.yml` (ЛР7):
+**GitHub Actions:** `.github/workflows/complexity-hotspots.yml` (ЛР7) і `.github/workflows/docs-gate.yml` (ЛР10).
 
 | Тригер | Стадії | Результат |
 |---|---|---|
-| `push`, `pull_request`, `workflow_dispatch` | checkout з повною історією → Lizard 1.25.0 (pinned) → churn з `git log` → `tools/metrics/hotspots.py` | артефакт `complexity-report`, звіт у Step Summary |
+| **Complexity & Hotspots** — `push`, `pull_request`, `workflow_dispatch` | checkout з повною історією → Lizard 1.25.0 (pinned) → churn з `git log` → `tools/metrics/hotspots.py` | артефакт `complexity-report`, звіт у Step Summary |
+| **Docs Gate** (`.github/workflows/docs-gate.yml`, ЛР10) — `push`, `pull_request`, `workflow_dispatch` | checkout з повною історією → Node 22 → `tools/docs/docs-gate.mjs --base <база PR>` → `tools/docs/doc-audit.mjs` | ❌ блокує зміну коду / compose / CI без оновлення SDD / ISD / README; артефакт `doc-audit` |
 
 **Локальні ворота якості (запускаються розробником перед злиттям):**
 
@@ -96,6 +97,7 @@ PostgreSQL у dev — локальний сервер або контейнер;
 | Цикломатична складність | pre-commit hook (`tools/hooks/pre-commit`, husky) | CC ≤ 10 для змінених `.ts` | 6 |
 | ООП-метрики | `bun run metrics:ck` | орієнтир CBO ≤ 8, LCOM ≤ 0,2 (звіт, не блокує) | 8 |
 | Технічний борг | `bun run economics:ledger` | NPV₆ > 0 | 9 |
+| Актуальність документації | `bun run docs:gate`, `bun run docs:audit` | 0 дрейфу, 0 прострочених переглядів ([регламент](maintenance.md)) | 10 |
 
 **Збірка і реліз production:** `docker build -f server/Dockerfile.api -t furniture-api:latest server`, збірка `furniture-web` з `client/`, далі `make prod-up`. **Відкат:** повернути попередній тег образу (`docker tag furniture-api:<prev> furniture-api:latest`) і `make prod-up`; міграції Prisma лише вперед, тому відкат схеми — через відновлення бекапу (§6).
 
