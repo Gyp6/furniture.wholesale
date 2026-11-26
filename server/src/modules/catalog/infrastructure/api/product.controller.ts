@@ -10,6 +10,7 @@ import {
   UploadUrlResponse,
 } from '@catalog/application/dto/responses';
 import {
+  PriceListExportService,
   PriceListService,
   ProductService,
 } from '@catalog/application/services';
@@ -31,6 +32,7 @@ import {
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiProduces,
   ApiTags,
 } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
@@ -50,6 +52,7 @@ export class ProductController {
     private readonly s3Service: S3Service,
     private readonly productService: ProductService,
     private readonly priceListService: PriceListService,
+    private readonly priceListExportService: PriceListExportService,
   ) {}
 
   @ApiOperation({ summary: 'Get all active products' })
@@ -87,6 +90,30 @@ export class ProductController {
     reply.header('X-FX-Attempts', String(list.fxAttempts));
     if (list.degraded) reply.header('X-Degraded', 'fx');
     return list;
+  }
+
+  @ApiOperation({
+    summary: 'Download wholesale price list as CSV for Excel / 1C',
+  })
+  @ApiProduces('text/csv')
+  @ApiOkResponse({
+    description: 'CSV: BOM, ";" separator, CRLF, decimal comma',
+  })
+  @Get('price-list/export')
+  @SkipThrottle()
+  @AllowAnonymous()
+  async priceListExport(
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<string> {
+    const file = await this.priceListExportService.exportCsv();
+    reply.header('Content-Type', `${file.mimeType}; charset=utf-8`);
+    reply.header(
+      'Content-Disposition',
+      `attachment; filename="${file.fileName}"`,
+    );
+    reply.header('X-FX-Source', file.rateSource);
+    if (file.degraded) reply.header('X-Degraded', 'fx');
+    return file.content;
   }
 
   @ApiOperation({ summary: 'Get product by id' })

@@ -5,6 +5,7 @@
  * The product repository (PostgreSQL) is stubbed; the real NBU is never called.
  */
 import {
+  PriceListExportService,
   PriceListService,
   ProductService,
 } from '@catalog/application/services';
@@ -65,6 +66,7 @@ describe('GET /products/price-list — fault injection on the NBU dependency', (
       controllers: [ProductController],
       providers: [
         PriceListService,
+        PriceListExportService,
         ExchangeRateClient,
         { provide: FX_OPTIONS, useValue: fxOptions },
         {

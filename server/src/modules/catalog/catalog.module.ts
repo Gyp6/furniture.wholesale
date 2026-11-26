@@ -5,6 +5,7 @@ import { IdentityModule } from '@/modules/identity/identity.module';
 import {
   CategoryService,
   DimensionService,
+  PriceListExportService,
   PriceListService,
   ProductService,
   SpaceService,
@@ -42,6 +43,7 @@ const controllers = [
 const services = [
   CategoryService,
   DimensionService,
+  PriceListExportService,
   PriceListService,
   ProductService,
   SpaceService,
