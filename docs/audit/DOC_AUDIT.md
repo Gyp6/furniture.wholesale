@@ -1,6 +1,6 @@
 # Documentation Decay Audit — Furniture.Wholesale
 
-> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `9b09154` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
+> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `1dd17f2` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
 
 **Статус: ✅ PASS — документація актуальна** · decay 0 · dead 0 · вердиктів не виконано 0 · дрейф 0
 
@@ -42,34 +42,34 @@
 
 | # | Документ | Останнє оновлення | Вік, днів | Клас | Комітів документа | Комітів коду (усього) | Комітів коду після оновлення | Вхідні посилання | Згадки за 30 днів | Свідчення використання | Споживач |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 7 | 88 | 0 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
-| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 1 | 45 | 0 | 11 | 1 | посилання з README («Карта документації»), ISD, ADR | так |
-| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 2 | 20 | 0 | 8 | 1 | посилання з README і SDD | так |
+| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 8 | 89 | 0 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
+| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 2 | 46 | 0 | 11 | 3 | посилання з README («Карта документації»), ISD, ADR | так |
+| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 3 | 21 | 0 | 8 | 3 | посилання з README і SDD | так |
 | 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 1 | — | — | 4 | 1 | посилання з README і SDD | так |
 | 5 | Матриця покриття аудиторій | 2026-11-26 | 0 | fresh | 1 | — | — | 1 | 1 | ЛР10, перевірка паспорта | так |
-| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 1 | — | — | 6 | 1 | посилання з README, PR template, CI docs-gate | так |
+| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 2 | — | — | 6 | 2 | посилання з README, PR template, CI docs-gate | так |
 | 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 2 | 0 | 2 | 1 | запускається на кожен push / PR | так |
 | 8 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
 | 9 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
-| 10 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 2 | 48 | 0 | 0 | 0 | немає посилань з README чи інших документів | **ні** |
-| 11 | ADR-001 System Style (модульний моноліт) | 2026-04-10 | 230 | stale | 1 | 48 | **48** | 1 | 0 | посилання з README («Архітектурний стиль») | так |
-| 12 | API contract & specification | 2026-11-26 | 0 | fresh | 2 | 45 | 0 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
-| 13 | Data contracts specification | 2026-11-26 | 0 | fresh | 2 | 40 | 0 | 0 | 0 | немає посилань | **ні** |
-| 14 | Data flow & interaction | 2026-11-26 | 0 | fresh | 2 | 38 | 0 | 0 | 0 | посилання з README («Потік даних») | так |
-| 15 | Code style guide | 2026-11-26 | 0 | fresh | 4 | 86 | 0 | 2 | 0 | посилання з README і pull_request_template | так |
-| 16 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 2 | 86 | 0 | 0 | 0 | немає — навчальна звітність здачі MVP (червень) | **ні** |
-| 17 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 2 | 49 | 0 | 0 | 0 | немає | **ні** |
-| 18 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 38 | 0 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
-| 19 | Pull request template | 2026-11-26 | 0 | fresh | 2 | 86 | 0 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
+| 10 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 2 | 49 | 1 | 0 | 0 | немає посилань з README чи інших документів | **ні** |
+| 11 | ADR-001 System Style (модульний моноліт) | 2026-04-10 | 230 | stale | 1 | 49 | **49** | 1 | 0 | посилання з README («Архітектурний стиль») | так |
+| 12 | API contract & specification | 2026-11-26 | 0 | fresh | 2 | 46 | 1 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
+| 13 | Data contracts specification | 2026-11-26 | 0 | fresh | 2 | 41 | 1 | 0 | 0 | немає посилань | **ні** |
+| 14 | Data flow & interaction | 2026-11-26 | 0 | fresh | 2 | 39 | 1 | 0 | 0 | посилання з README («Потік даних») | так |
+| 15 | Code style guide | 2026-11-26 | 0 | fresh | 4 | 87 | 1 | 2 | 0 | посилання з README і pull_request_template | так |
+| 16 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 0 | 0 | немає — навчальна звітність здачі MVP (червень) | **ні** |
+| 17 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 2 | 50 | 1 | 0 | 0 | немає | **ні** |
+| 18 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
+| 19 | Pull request template | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
 | 20 | CI: complexity-hotspots.yml | 2026-11-08 | 18 | fresh | 1 | 5 | 1 | 1 | 0 | запускається на кожен push / PR (ЛР7), артефакт hotspots | так |
 | 21 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 4 | 1 | 3 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
-| 22 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 10 | 0 | 4 | 2 | викликається з README Quick Start | так |
+| 22 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 11 | 1 | 4 | 2 | викликається з README Quick Start | так |
 | 23 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 2 | 0 | посилання з README («Команда розробки») | так |
 | 24 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 2 | 54 | 0 | 0 | 0 | немає посилань; оригінали — у Figma | **ні** |
 | 25 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 4 | — | — | 1 | 0 | немає споживача в інженерній команді | так |
-| 26 | Повідомлення комітів (Conventional Commits) — 103/150 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 150 | — | — | — | 28 | git log / git blame при кожному розборі змін | так |
+| 26 | Повідомлення комітів (Conventional Commits) — 105/152 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 152 | — | — | — | 30 | git log / git blame при кожному розборі змін | так |
 | 27 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
-| 28 | Коментарі та JSDoc у коді — 283 рядків коментарів у 275 файлах server/src | 2026-11-25 | 1 | fresh | — | — | — | — | — | читаються разом з кодом | так |
+| 28 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
 | 29 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
 
 ## 3. Діагноз антипатернів
@@ -82,11 +82,11 @@
 
 | Перевірка | Аудиторія | Документ | Результат | Деталі |
 |---|---|---|---|---|
-| SDD-API | розробники, QA | `docs/sdd.md` | ✅ | 53/53 маршрутів у контрактах |
-| README-API | новачок, бізнес | `README.md` | ✅ | 18/18 публічних маршрутів описано |
-| ISD-PROD | DevOps | `docs/isd.md` | ✅ | 5/5 production-сервісів у таблиці §2.1 |
+| SDD-API | розробники, QA | `docs/sdd.md` | ✅ | 54/54 маршрутів у контрактах |
+| README-API | новачок, бізнес | `README.md` | ✅ | 19/19 публічних маршрутів описано |
+| ISD-PROD | DevOps | `docs/isd.md` | ✅ | 6/6 production-сервісів у таблиці §2.1 |
 | ISD-SERVICES | DevOps | `docs/isd.md` | ✅ | 9/9 сервісів compose описано |
-| ISD-ORDER | DevOps | `docs/isd.md` | ✅ | фактичний порядок: postgres → redis → localstack → backend → frontend; в ISD: postgres → redis → localstack → backend → frontend |
+| ISD-ORDER | DevOps | `docs/isd.md` | ✅ | фактичний порядок: postgres → migrate → redis → localstack → backend → frontend; в ISD: postgres → migrate → redis → localstack → backend → frontend |
 | REGIME | усі | `docs/maintenance.md` | ✅ | 9/9 документів у межах циклу перегляду |
 
 ## 5. Регламент перегляду
@@ -141,20 +141,20 @@
 
 ```
 $ git rev-parse --short HEAD
-  9b09154
+  1dd17f2
 $ git log -1 --format=%cs -- README.md
   2026-11-26
 $ git log --oneline -- README.md
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
-  fffda63 docs(architecture): deliver design and infrastructure passport
-  … (7 рядків)
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
+  … (8 рядків)
 $ git log -1 --format=%h -- README.md
-  9b09154
+  1dd17f2
 $ git log --oneline -- server/src client/src deploy
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (88 рядків)
-$ git log --oneline 9b09154..HEAD -- server/src client/src deploy
+  … (89 рядків)
+$ git log --oneline 1dd17f2..HEAD -- server/src client/src deploy
   (порожньо)
 $ git grep -l -F README.md -- :!docs/audit :!tools/docs :!README.md
   .github/pull_request_template.md
@@ -165,40 +165,46 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=README.md
 $ git log -1 --format=%cs -- docs/sdd.md
   2026-11-26
 $ git log --oneline -- docs/sdd.md
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%h -- docs/sdd.md
-  fffda63
+  1dd17f2
 $ git log --oneline -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (45 рядків)
-$ git log --oneline fffda63..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+  … (46 рядків)
+$ git log --oneline 1dd17f2..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
   (порожньо)
 $ git grep -l -F docs/sdd.md -- :!docs/audit :!tools/docs :!docs/sdd.md
   .github/pull_request_template.md
   README.md
   … (11 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/sdd.md
-  fffda63 docs(architecture): deliver design and infrastructure passport
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  … (3 рядків)
 $ git log -1 --format=%cs -- docs/isd.md
   2026-11-26
 $ git log --oneline -- docs/isd.md
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
-  fffda63 docs(architecture): deliver design and infrastructure passport
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/isd.md
-  9b09154
+  1dd17f2
 $ git log --oneline -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
-  fffda63 docs(architecture): deliver design and infrastructure passport
-  … (20 рядків)
-$ git log --oneline 9b09154..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
+  … (21 рядків)
+$ git log --oneline 1dd17f2..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
   (порожньо)
 $ git grep -l -F docs/isd.md -- :!docs/audit :!tools/docs :!docs/isd.md
   .github/pull_request_template.md
   Makefile
   … (8 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/isd.md
-  fffda63 docs(architecture): deliver design and infrastructure passport
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  … (3 рядків)
 $ git log -1 --format=%cs -- docs/architecture/adr
   2026-11-26
 $ git log --oneline -- docs/architecture/adr
@@ -224,31 +230,33 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/maintenance.md
   2026-11-26
 $ git log --oneline -- docs/maintenance.md
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
 $ git log -1 --format=%h -- docs/maintenance.md
-  9b09154
+  1dd17f2
 $ git grep -l -F docs/maintenance.md -- :!docs/audit :!tools/docs :!docs/maintenance.md
   README.md
   docs/architecture/adr/0004-documentation-as-code.md
   … (6 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/maintenance.md
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
 $ git log -1 --format=%cs -- .github/workflows/docs-gate.yml
   2026-11-26
 $ git log --oneline -- .github/workflows/docs-gate.yml
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
 $ git log -1 --format=%h -- .github/workflows/docs-gate.yml
-  9b09154
+  bbdc08a
 $ git log --oneline -- tools/docs
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
   3282f47 docs(audit): documentation inventory register and Git currency audit
-$ git log --oneline 9b09154..HEAD -- tools/docs
+$ git log --oneline bbdc08a..HEAD -- tools/docs
   (порожньо)
 $ git grep -l -F .github/workflows/docs-gate.yml -- :!docs/audit :!tools/docs :!.github/workflows/docs-gate.yml
   docs/isd.md
   docs/maintenance.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=.github/workflows/docs-gate.yml
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
 $ git log -1 --format=%cs -- docs/sad/SAD-001-internal-view.md
   2026-11-26
 $ git log --oneline -- docs/sad/SAD-001-internal-view.md
@@ -257,11 +265,11 @@ $ git log --oneline -- docs/sad/SAD-001-internal-view.md
 $ git log -1 --format=%h -- docs/sad/SAD-001-internal-view.md
   fffda63
 $ git log --oneline -- server/src
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (48 рядків)
+  … (49 рядків)
 $ git log --oneline fffda63..HEAD -- server/src
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/sad/SAD-001-internal-view.md -- :!docs/audit :!tools/docs :!docs/sad/SAD-001-internal-view.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/sad/SAD-001-internal-view.md
@@ -273,9 +281,9 @@ $ git log --oneline -- docs/adr/ADR-001-system-style.md
 $ git log -1 --format=%h -- docs/adr/ADR-001-system-style.md
   65199d0
 $ git log --oneline 65199d0..HEAD -- server/src
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (48 рядків)
+  … (49 рядків)
 $ git grep -l -F docs/adr/ADR-001-system-style.md -- :!docs/audit :!tools/docs :!docs/adr/ADR-001-system-style.md
   README.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/adr/ADR-001-system-style.md
@@ -288,11 +296,11 @@ $ git log --oneline -- docs/specs/api-contract-&-specification.md
 $ git log -1 --format=%h -- docs/specs/api-contract-&-specification.md
   fffda63
 $ git log --oneline -- server/src/modules server/src/core
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (45 рядків)
+  … (46 рядків)
 $ git log --oneline fffda63..HEAD -- server/src/modules server/src/core
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/specs/api-contract-&-specification.md -- :!docs/audit :!tools/docs :!docs/specs/api-contract-&-specification.md
   README.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/specs/api-contract-&-specification.md
@@ -305,11 +313,11 @@ $ git log --oneline -- docs/specs/data-contracts-specification.md
 $ git log -1 --format=%h -- docs/specs/data-contracts-specification.md
   fffda63
 $ git log --oneline -- server/src/modules server/src/infrastructure/prisma
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (40 рядків)
+  … (41 рядків)
 $ git log --oneline fffda63..HEAD -- server/src/modules server/src/infrastructure/prisma
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/specs/data-contracts-specification.md -- :!docs/audit :!tools/docs :!docs/specs/data-contracts-specification.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/specs/data-contracts-specification.md
@@ -322,11 +330,11 @@ $ git log --oneline -- docs/specs/data-flow.md
 $ git log -1 --format=%h -- docs/specs/data-flow.md
   fffda63
 $ git log --oneline -- server/src/modules
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (38 рядків)
+  … (39 рядків)
 $ git log --oneline fffda63..HEAD -- server/src/modules
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/specs/data-flow.md -- :!docs/audit :!tools/docs :!docs/specs/data-flow.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/specs/data-flow.md
@@ -340,11 +348,11 @@ $ git log --oneline -- docs/specs/code-style-guide.md
 $ git log -1 --format=%h -- docs/specs/code-style-guide.md
   fffda63
 $ git log --oneline -- server/src client/src
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (86 рядків)
+  … (87 рядків)
 $ git log --oneline fffda63..HEAD -- server/src client/src
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/specs/code-style-guide.md -- :!docs/audit :!tools/docs :!docs/specs/code-style-guide.md
   README.md
   docs/maintenance.md
@@ -369,11 +377,11 @@ $ git log --oneline -- docs/TEST_SUMMARY.md
 $ git log -1 --format=%h -- docs/TEST_SUMMARY.md
   fffda63
 $ git log --oneline -- server/test server/src
+  6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  4e89068 arch(audit): capture inheritance fragility crash, FAIL
-  … (49 рядків)
+  … (50 рядків)
 $ git log --oneline fffda63..HEAD -- server/test server/src
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F docs/TEST_SUMMARY.md -- :!docs/audit :!tools/docs :!docs/TEST_SUMMARY.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/TEST_SUMMARY.md
@@ -445,17 +453,17 @@ $ git log --oneline -- Makefile
 $ git log -1 --format=%h -- Makefile
   fffda63
 $ git log --oneline -- deploy
+  6ac684c docs(audit): simulate documentation decay, FAIL
   e75e28f build(metrics): protect measurements from environment noise
-  6c78e18 perf(k6): 'fault' profile with degraded-mode SLO (p95 < 2 s, errors < 1 %); lab2 README
-  … (10 рядків)
+  … (11 рядків)
 $ git log --oneline fffda63..HEAD -- deploy
-  (порожньо)
+  6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F Makefile -- :!docs/audit :!tools/docs :!Makefile
   README.md
   docs/architecture/adr/0004-documentation-as-code.md
   … (4 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=Makefile
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
+  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%cs -- CONTRIBUTORS.md
   2026-06-08
@@ -500,15 +508,15 @@ $ git grep -l -F docs/marketing_kit -- :!docs/audit :!tools/docs :!docs/marketin
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/marketing_kit
   (порожньо)
 $ git log --oneline
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
-  fffda63 docs(architecture): deliver design and infrastructure passport
-  … (150 рядків)
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  … (152 рядків)
 $ git log -1 --format=%cs
   2026-11-26
 $ git log --oneline "--since=30 days ago"
-  9b09154 docs(maintenance): documentation maintenance regime and docs gate
-  fffda63 docs(architecture): deliver design and infrastructure passport
-  … (28 рядків)
+  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  … (30 рядків)
 $ git log --oneline --grep=#[0-9]
   91962b8 Merge pull request #24 from Gyp6/dev
   3127dff Merge pull request #23 from Gyp6/dev
@@ -518,7 +526,7 @@ $ git log -1 --format=%cs --grep=#[0-9]
 $ git log --oneline "--since=30 days ago" --grep=#[0-9]
   (порожньо)
 $ git log -1 --format=%cs -- server/src
-  2026-11-25
+  2026-11-26
 $ git log -1 --format=%cs -- docs/architecture/adr/README.md
   2026-11-26
 ```

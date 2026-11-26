@@ -58,6 +58,7 @@
 
 - 🔐 Безпечну аутентифікацію через Better Auth та OAuth2
 - 📦 Централізований каталог меблів з фільтрацією
+- 💱 Оптовий прайс-лист у гривнях за курсом НБУ і його вивантаження в CSV для Excel / 1C
 - 🛒 Оптові замовлення з управлінням статусами
 - 👥 Профілі компаній та постачальників
 - 📊 Ролі та дозволи (RBAC & ABAC) для контролю доступу
@@ -368,11 +369,11 @@ cd client && docker buildx build --platform linux/amd64 --build-arg NEXT_PUBLIC_
 # Збірка back-end частини
 cd server && docker buildx build --platform linux/amd64 -t furniture-api:latest -f "Dockerfile.api" --load . && cd ..
 
-# Запуск продакшен контейнерів
+# Запуск продакшен контейнерів: postgres (healthcheck) → migrate (prisma migrate deploy) → backend → frontend
 make prod-up
 
-# Міграції схеми (після оновлення образу backend)
-docker exec backend bunx prisma migrate deploy
+# Перевірити, що міграції застосовано (one-shot контейнер має завершитися з кодом 0)
+docker logs migrate
 
 # Зупинка:
 make prod-down
@@ -570,6 +571,7 @@ bunx prisma migrate status
 | GET | `/api/v1/products` | Активні товари каталогу |
 | GET | `/api/v1/products/{id}` | Картка товару |
 | GET | `/api/v1/products/price-list` | Оптовий прайс-лист у гривнях за курсом НБУ (при збої НБУ — `X-Degraded: fx`) |
+| GET | `/api/v1/products/price-list/export` | **Новe:** завантажити прайс-лист файлом CSV для Excel / 1C (`;`, кома в цінах, BOM), назва файлу — за датою курсу |
 | GET | `/api/v1/categories` | Дерево категорій |
 | GET | `/api/v1/categories/{slug}` | Категорія за slug |
 | GET | `/api/v1/spaces` | Типи просторів (кухня, офіс, номер…) |

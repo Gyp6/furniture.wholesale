@@ -39,6 +39,29 @@ C4Container
   UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
 
+### 2.1 C4 — рівень 3: компоненти прайс-листа (модуль `catalog`)
+
+```mermaid
+C4Component
+  title catalog — price list components (C4 level 3)
+  Container_Boundary(catalog, "API: модуль catalog") {
+    Component(ctrl, "ProductController", "NestJS controller", "GET /products/price-list, GET /products/price-list/export")
+    Component(pls, "PriceListService", "application service", "Товари × курс НБУ → FxQuote, Money")
+    Component(exp, "PriceListExportService", "application service", "Прайс-лист → CSV-файл для Excel / 1C")
+    Component(csv, "PriceListCsvExporter + TableWriter", "exporters (композиція, ЛР8)", "BOM, ';', CRLF, кома в цінах")
+    Component(fx, "ExchangeRateClient", "infrastructure/fx", "timeout + retry + fallback")
+  }
+  ContainerDb(db, "PostgreSQL", "Prisma", "Товари, ціни USD")
+  System_Ext(nbu, "НБУ API", "Курс USD → UAH")
+  Rel(ctrl, pls, "getPriceList()")
+  Rel(ctrl, exp, "exportCsv()")
+  Rel(exp, pls, "getPriceList()")
+  Rel(exp, csv, "export(items)")
+  Rel(pls, fx, "getRate('USD')")
+  Rel(pls, db, "findAll()")
+  Rel(fx, nbu, "HTTPS")
+```
+
 ## 3. Компоненти
 
 Для кожного компонента: відповідальність → з ким взаємодіє → де розгортається (ISD).
@@ -58,6 +81,7 @@ C4Container
 | `auth` | реєстрація, вхід, скидання пароля (Better Auth), RBAC/ABAC (CASL) | `AuthController`, `CaslAbilityFactory` | `identity`, [Redis](#34-redis), Google OAuth |
 | `identity` | профіль користувача, OTP-верифікація e-mail, компанії | `UserController`, `CompanyController` | [PostgreSQL](#33-postgresql), [Object Storage](#35-object-storage), Resend |
 | `catalog` | товари, категорії, простори, теги, габарити; **оптовий прайс-лист у UAH** | `ProductController`, `ProductService`, `PriceListService`, `ExchangeRateClient`, `Money`, `FxQuote` | [PostgreSQL](#33-postgresql), НБУ API ([ADR-0003](architecture/adr/0003-resilient-fx-integration.md)) |
+| `catalog` · вивантаження | **CSV-файл прайс-листа для Excel / 1C** (`GET /api/v1/products/price-list/export`, ЛР10) | `PriceListExportService` → `PriceListFile { fileName, mimeType, content, degraded }` | `PriceListService`, `catalog/exporters` |
 | `catalog/exporters` | CSV-форматування прайс-листа (композиція, ЛР8) | `PriceListCsvExporter`, `TableWriter`, `EXCEL_UA_CSV` | — |
 | `bundle` | бандли користувача і постачальника, fork, публічне посилання | `BundleController`, `BundleService` | `catalog`, [PostgreSQL](#33-postgresql) |
 | `order` | оформлення, розбиття на підзамовлення, статуси, склад, листи | `OrderController` → `IOrderPlacement`, `IOrderQueries`, `IOrderStatusWorkflow`, `ISubOrderTransitions` (ЛР8) | `bundle`, `catalog`, [PostgreSQL](#33-postgresql), черга листів у [Redis](#34-redis) |
@@ -169,6 +193,7 @@ erDiagram
 | catalog | GET | `/api/v1/products` | Public | Get all active products | `product.controller` |
 | catalog | GET | `/api/v1/products/my` | SUPPLIER, ADMIN | Get my products (supplier only) | `product.controller` |
 | catalog | GET | `/api/v1/products/price-list` | Public | Wholesale price list in UAH (NBU exchange rate) | `product.controller` |
+| catalog | GET | `/api/v1/products/price-list/export` | Public | Download wholesale price list as CSV for Excel / 1C (`text/csv`, `Content-Disposition: attachment`, `X-FX-Source`, `X-Degraded`) | `product.controller` |
 | catalog | GET | `/api/v1/products/{id}` | Public | Get product by id | `product.controller` |
 | catalog | POST | `/api/v1/products` | User | Create product (supplier only) | `product.controller` |
 | catalog | PATCH | `/api/v1/products/{id}` | User | Update product (owner only) | `product.controller` |
@@ -198,10 +223,11 @@ erDiagram
 
 **Внутрішні контракти між модулями (ЛР8, DI-токени):** `ORDER_PLACEMENT`, `ORDER_QUERIES`, `ORDER_STATUS_WORKFLOW`, `SUB_ORDER_TRANSITIONS` — інтерфейси, які інжектить `OrderController`; `ORDER_REPOSITORY`, `PRODUCT_REPOSITORY`, `BUNDLE_READER`, `STOCK_LEDGER` — порти доступу до даних.
 
-**Контракти поведінки для QA:** bun-тести поруч із кодом (`*.spec.ts`), мутаційні тести Stryker (ЛР5), k6-сценарії `perf/price-list.k6.js` (ЛР2), формат CSV — `price-list-csv.spec.ts`. Запуск: `cd server && bun test`.
+**Контракти поведінки для QA:** bun-тести поруч із кодом (`*.spec.ts`), мутаційні тести Stryker (ЛР5), k6-сценарії `perf/price-list.k6.js` (ЛР2), формат CSV — `price-list-csv.spec.ts`, вивантаження — `price-list-export.service.spec.ts`. Запуск: `cd server && bun test`.
 
 ## 6. Ключові потоки
 
 1. **Замовлення:** `POST /api/v1/orders` → `OrderPlacementService` перевіряє склад (`StockAvailabilityService`), будує агрегат (`OrderFactory`), у транзакції списує залишки (`PrismaStockLedger`), ставить листи в чергу (`OrderNotificationService` → BullMQ → Resend).
 2. **Прайс-лист:** `GET /api/v1/products/price-list` → `PriceListService` паралельно читає товари і курс НБУ → `FxQuote` → `Money`; при збої НБУ — заголовок `X-Degraded: fx`, а не HTTP 500.
-3. **Файли:** клієнт просить presigned URL (`POST …/upload-url`) і кладе файл прямо в S3, оминаючи API.
+3. **CSV-прайс-лист:** `GET /api/v1/products/price-list/export` → `PriceListExportService` бере той самий прайс-лист (з деградацією НБУ) → `createPriceListCsv(currency)` → файл `price-list-<дата курсу>.csv`; при збої НБУ ціни в USD і `X-Degraded: fx`.
+4. **Файли:** клієнт просить presigned URL (`POST …/upload-url`) і кладе файл прямо в S3, оминаючи API.

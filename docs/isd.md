@@ -21,6 +21,8 @@ flowchart LR
   user((Користувач)) -->|HTTPS| proxy[reverse proxy на VPS]
   proxy -->|127.0.0.1:3000| frontend
   frontend -->|http://backend:4200| backend
+  migrate[[migrate one-shot]] -->|prisma migrate deploy| postgres
+  backend -.->|після migrate| migrate
   backend --> postgres[(postgres)]
   backend --> redis[(redis)]
   backend --> localstack[(localstack S3)]
@@ -29,17 +31,18 @@ flowchart LR
 
 | Сервіс | Образ | Порти | Дані | Залежить від | Компонент SDD |
 |---|---|---|---|---|---|
-| `postgres` | `postgres:18.3-bookworm` | 5432 | volume `out/pg-data` | — | [PostgreSQL](sdd.md#33-postgresql) |
+| `postgres` | `postgres:18.3-bookworm` | 5432 | volume `out/pg-data`; healthcheck `pg_isready` | — | [PostgreSQL](sdd.md#33-postgresql) |
+| `migrate` | `furniture-api:latest`, one-shot `bunx prisma migrate deploy` | — | — | `postgres` (healthy) | [PostgreSQL](sdd.md#33-postgresql) — схема |
 | `redis` | `redis:8.2.5-bookworm` | 6379 | без постійних даних | — | [Redis](sdd.md#34-redis) |
 | `localstack` | `gresau/localstack-persist` | 4566 | volume `out/localstack-data` | — | [Object Storage](sdd.md#35-object-storage) |
-| `backend` | `furniture-api:latest` (`server/Dockerfile.api`) | 4200 (внутрішній) | — | `postgres`, `redis`, `localstack` | [API](sdd.md#32-api--server) |
+| `backend` | `furniture-api:latest` (`server/Dockerfile.api`) | 4200 (внутрішній) | — | `migrate` (completed), `redis`, `localstack` | [API](sdd.md#32-api--server) |
 | `frontend` | `furniture-web:latest` | 127.0.0.1:3000 | — | `backend`, `localstack` | [Web App](sdd.md#31-web-app--client) |
 
 Порядок підняття (з `depends_on`, перевіряється `tools/docs/doc-audit.mjs`):
 
-startup-order (prod): `postgres → redis → localstack → backend → frontend`
+startup-order (prod): `postgres → migrate → redis → localstack → backend → frontend`
 
-> Міграції БД у production **не** запускаються автоматично: після `make prod-up` виконати `docker exec backend bunx prisma migrate deploy`.
+> Міграції БД застосовує one-shot сервіс `migrate`: `backend` стартує лише після його успішного завершення, а він — після healthcheck `postgres`. Якщо міграція впала, `backend` не підніметься: дивитися `docker logs migrate`.
 
 ### 2.2 Dev — `deploy/docker-compose.yaml`
 
@@ -120,4 +123,4 @@ PostgreSQL у dev — локальний сервер або контейнер;
 
 ¹ Цільова політика. Зараз дамп робить вручну власник VPS (Max) — автоматизація cron і тест відновлення внесені в план усунення single point of knowledge (пакет передачі знань, декларація Bus Factor).
 
-Процедура відновлення БД: `docker compose -f deploy/docker-compose.prod.yaml stop backend` → `psql < backup.sql` → `docker exec backend bunx prisma migrate deploy` → `make prod-up` → перевірити `/api/v1/db-health`.
+Процедура відновлення БД: `docker compose -f deploy/docker-compose.prod.yaml stop backend` → `psql < backup.sql` → `make prod-up` (сервіс `migrate` доверне схему) → перевірити `/api/v1/db-health`.
