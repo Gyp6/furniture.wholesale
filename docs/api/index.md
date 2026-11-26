@@ -11,8 +11,27 @@ tags: [api]
 - **Префікс і версія:** `/api`, версія в URI — `v1`, тобто всі маршрути мають вигляд `/api/v1/...`.
 - **Формат помилок:** стандартна відповідь NestJS `{ "statusCode": 404, "message": "...", "error": "Not Found" }`; у помилках валідації `message` — масив рядків.
 - **Аутентифікація:** Better Auth — сесія в HttpOnly cookie; вхід через e-mail + пароль або Google OAuth2, верифікація e-mail OTP-кодом; дозволи — CASL за ролями `RETAILER`, `DESIGNER`, `HORECA`, `SUPPLIER`, `ADMIN`.
-- **Інтерактивна довідка під час розробки:** Swagger UI `http://localhost:4200/docs/swagger`, Scalar `http://localhost:4200/docs/scalar` (генерується з коду — code-first).
+- **Контракт (API-first, SSOT):** [`openapi.yaml`](openapi.yaml) — OpenAPI 3.0.3, версія `1.1.0` (SemVer), рішення — [[0006-api-first-openapi-contract|ADR-0006]]. З нього рендериться [[reference|Swagger UI з Try it out]] і генерується [[sdk|клієнтський SDK]].
+- **Службова довідка розробника:** Swagger UI `http://localhost:4200/docs/swagger`, Scalar `http://localhost:4200/docs/scalar` — генеруються з декораторів коду (code-first) і охоплюють *усі* маршрути, але не є контрактом: обіцянка клієнтам — лише `openapi.yaml`.
 - **Проксі фронтенду:** запити Web App на `/api/v1/*` перенаправляються на `BACKEND_URL`.
+
+## Контракт OpenAPI
+
+| Операція (`operationId`) | Метод і шлях | Відповіді | Схема |
+|---|---|---|---|
+| `getHealth` | GET `/api/v1/health` | 200 | `Health` |
+| `getDbHealth` | GET `/api/v1/db-health` | 200 | `DbHealth` |
+| `getPriceList` | GET `/api/v1/products/price-list` | 200, 500 | `PriceList` (поле `degraded` — краш-тест ЛР10: збій НБУ → fallback-курс) |
+| `exportPriceListCsv` | GET `/api/v1/products/price-list/export` | 200 (`text/csv`), 500 | заголовки `X-FX-Source`, `X-Degraded` |
+| `getProductById` | GET `/api/v1/products/{id}` | 200, 400, 404, 500 | `Product` / `ApiError` |
+
+**Правила еволюції контракту:**
+
+1. Зміна публічного API починається з PR у `openapi.yaml`, а не з контролера.
+2. Нове поле або маршрут — MINOR (`1.1.0 → 1.2.0`); видалення, перейменування, зміна типу або нове обов'язкове поле запиту — MAJOR; уточнення опису — PATCH. Запис — у `CHANGELOG.md`.
+3. Злиття вимагає: Spectral — 0 errors; `openapi.contract.spec.ts` зелений (відповіді контролерів валідні за схемами); `doc-audit` `OPENAPI-ROUTES` — кожна операція контракту існує в контролерах.
+
+**Дефект документації, знайдений під час формалізації контракту:** SDD описувала «глобальний фільтр винятків модуля core», але в коді такого фільтра немає — помилки віддає стандартний `HttpException` NestJS. Контракт фіксує фактичний формат (`ApiError`: `statusCode`, `message`, `error`), а SDD виправлено.
 
 ## Каталог маршрутів
 
@@ -81,6 +100,7 @@ tags: [api]
 
 ## Пов'язані документи
 
+- [[0006-api-first-openapi-contract|ADR-0006]] — чому API-first, а не code-first
 - [[sdd]] — компоненти, що реалізують ці маршрути
 - [[isd]] — де працює API і які змінні середовища потрібні
 - [[0003-resilient-fx-integration|ADR-0003]] — чому прайс-лист не падає при збої НБУ

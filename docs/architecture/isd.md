@@ -78,6 +78,8 @@ PostgreSQL у dev — локальний сервер або контейнер;
 | Пошта | `RESEND_API_KEY`, `RESEND_MAIL_FROM` | тестовий ключ | — | робочий ключ |
 | FX (ЛР2) | `FX_API_URL`, `FX_RESILIENCE_ENABLED`, `FX_TIMEOUT_MS`, `FX_MAX_ATTEMPTS`, `FX_RETRY_BASE_MS` | НБУ | `fake-nbu:4300` | НБУ |
 
+`HTTP_CORS` — список origin через кому. На стенді ЛР2 додатково дозволені `http://localhost:8000` (`mkdocs serve`) і `https://gyp6.github.io` (сайт документації), щоб кнопка **Try it out** у [Swagger UI](../api/reference.md) могла звертатися до API.
+
 Клієнт (`client/.env`): `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_BA_API_URL`, `NEXT_PUBLIC_BA_BASE_PATH`, `NEXT_PUBLIC_S3_URL`, `BACKEND_URL`, `FRONTEND_URL`.
 
 ## 4. Сховища даних

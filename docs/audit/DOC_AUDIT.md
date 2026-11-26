@@ -9,7 +9,7 @@ generated: tools/docs/doc-audit.mjs
 
 # Documentation Decay Audit — Furniture.Wholesale
 
-> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `89123f1` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
+> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `0df5893` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
 
 **Статус: ✅ PASS — документація актуальна** · decay 0 · dead 0 · вердиктів не виконано 0 · дрейф 0
 
@@ -26,68 +26,70 @@ generated: tools/docs/doc-audit.mjs
 | 7 | CI: docs-gate.yml | `.github/workflows/docs-gate.yml` | продукт | експлуатаційна | DevOps, розробники | бізнес | Sofiia |
 | 8 | Handover package + Bus Factor | `docs/developer/handover.md` | продукт | експлуатаційна | новачок, розробники, DevOps, бізнес |  | Sofiia |
 | 9 | API Docs: каталог маршрутів (рівень 3) | `docs/api/index.md` | продукт | технічна | розробники, QA, бізнес | DevOps | Sofiia |
-| 10 | Developer Docs (рівень 2) | `docs/developer/index.md` | продукт | експлуатаційна | новачок, розробники | бізнес | Sofiia |
-| 11 | MkDocs: конфігурація сайту бази знань | `mkdocs.yml` | продукт | експлуатаційна | розробники, DevOps | бізнес | Sofiia |
-| 12 | server/README.md | `server/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
-| 13 | client/README.md | `client/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
-| 14 | SAD-001 Internal View | `docs/archive/SAD-001-internal-view.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
-| 15 | ADR-001 System Style (модульний моноліт) | `docs/architecture/adr/0001-modular-monolith.md` | процес | архітектурна | розробники, бізнес | QA, DevOps | Max |
-| 16 | API contract & specification | `docs/archive/api-contract-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 17 | Data contracts specification | `docs/archive/data-contracts-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 18 | Data flow & interaction | `docs/archive/data-flow.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
-| 19 | Code style guide | `docs/developer/code-style.md` | процес | технічна | розробники, QA | DevOps, бізнес | Max |
-| 20 | Пояснювальна записка (MVP) | `docs/archive/EXPLANATORY_NOTE.md` | процес | архітектурна | бізнес | розробники, QA, DevOps | Max |
-| 21 | Test Summary Report (MVP) | `docs/archive/TEST_SUMMARY.md` | процес | технічна | QA, бізнес | розробники, DevOps | Max |
-| 22 | OpenAPI / Swagger / Postman snapshot | `server/docs` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 23 | Pull request template | `.github/pull_request_template.md` | процес | експлуатаційна | розробники, QA | DevOps, бізнес | Sofiia |
-| 24 | CI: complexity-hotspots.yml | `.github/workflows/complexity-hotspots.yml` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Sofiia |
-| 25 | Lab 2 test stand README | `deploy/lab2/README.md` | продукт | експлуатаційна | DevOps, QA | розробники, бізнес | Sofiia |
-| 26 | Makefile (цілі env-up / prod-up / s3-*) | `Makefile` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Max |
-| 27 | CONTRIBUTORS.md | `CONTRIBUTORS.md` | процес | експлуатаційна | бізнес | розробники, QA, DevOps | Max |
-| 28 | UI-макети (docs/design/*.png) | `docs/design` | продукт | технічна | бізнес, розробники, QA | DevOps | Max |
-| 29 | Marketing kit (branding, pitch, SWOT) | `docs/marketing_kit` | процес | технічна | бізнес | розробники, QA, DevOps | Max |
-| 30 | Повідомлення комітів (Conventional Commits) | git log | процес | технічна | розробники | QA, DevOps, бізнес | Sofiia |
-| 31 | Трекер задач (GitHub Issues / PR) | GitHub PR / #N | процес | технічна | розробники, бізнес | QA, DevOps | Max |
-| 32 | Коментарі та JSDoc у коді | `server/src` | продукт | технічна | розробники | QA, DevOps, бізнес | Sofiia |
-| 33 | Звіти ЛР1–9 (lab1…lab9, .docx) | поза репозиторієм | процес | технічна, архітектурна | бізнес | розробники, QA, DevOps | Sofiia |
+| 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | `docs/api/openapi.yaml` | продукт | технічна | розробники, QA, бізнес | DevOps | Sofiia |
+| 11 | Developer Docs (рівень 2) | `docs/developer/index.md` | продукт | експлуатаційна | новачок, розробники | бізнес | Sofiia |
+| 12 | MkDocs: конфігурація сайту бази знань | `mkdocs.yml` | продукт | експлуатаційна | розробники, DevOps | бізнес | Sofiia |
+| 13 | server/README.md | `server/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
+| 14 | client/README.md | `client/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
+| 15 | SAD-001 Internal View | `docs/archive/SAD-001-internal-view.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
+| 16 | ADR-001 System Style (модульний моноліт) | `docs/architecture/adr/0001-modular-monolith.md` | процес | архітектурна | розробники, бізнес | QA, DevOps | Max |
+| 17 | API contract & specification | `docs/archive/api-contract-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 18 | Data contracts specification | `docs/archive/data-contracts-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 19 | Data flow & interaction | `docs/archive/data-flow.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
+| 20 | Code style guide | `docs/developer/code-style.md` | процес | технічна | розробники, QA | DevOps, бізнес | Max |
+| 21 | Пояснювальна записка (MVP) | `docs/archive/EXPLANATORY_NOTE.md` | процес | архітектурна | бізнес | розробники, QA, DevOps | Max |
+| 22 | Test Summary Report (MVP) | `docs/archive/TEST_SUMMARY.md` | процес | технічна | QA, бізнес | розробники, DevOps | Max |
+| 23 | OpenAPI / Swagger / Postman snapshot | `server/docs` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 24 | Pull request template | `.github/pull_request_template.md` | процес | експлуатаційна | розробники, QA | DevOps, бізнес | Sofiia |
+| 25 | CI: complexity-hotspots.yml | `.github/workflows/complexity-hotspots.yml` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Sofiia |
+| 26 | Lab 2 test stand README | `deploy/lab2/README.md` | продукт | експлуатаційна | DevOps, QA | розробники, бізнес | Sofiia |
+| 27 | Makefile (цілі env-up / prod-up / s3-*) | `Makefile` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Max |
+| 28 | CONTRIBUTORS.md | `CONTRIBUTORS.md` | процес | експлуатаційна | бізнес | розробники, QA, DevOps | Max |
+| 29 | UI-макети (docs/design/*.png) | `docs/design` | продукт | технічна | бізнес, розробники, QA | DevOps | Max |
+| 30 | Marketing kit (branding, pitch, SWOT) | `docs/marketing_kit` | процес | технічна | бізнес | розробники, QA, DevOps | Max |
+| 31 | Повідомлення комітів (Conventional Commits) | git log | процес | технічна | розробники | QA, DevOps, бізнес | Sofiia |
+| 32 | Трекер задач (GitHub Issues / PR) | GitHub PR / #N | процес | технічна | розробники, бізнес | QA, DevOps | Max |
+| 33 | Коментарі та JSDoc у коді | `server/src` | продукт | технічна | розробники | QA, DevOps, бізнес | Sofiia |
+| 34 | Звіти ЛР1–9 (lab1…lab9, .docx) | поза репозиторієм | процес | технічна, архітектурна | бізнес | розробники, QA, DevOps | Sofiia |
 
 ## 2. Метрики актуальності (Git CLI)
 
 | # | Документ | Останнє оновлення | Вік, днів | Клас | Комітів документа | Комітів коду (усього) | Комітів коду після оновлення | Вхідні посилання | Згадки за 30 днів | Свідчення використання | Споживач |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 10 | 89 | 0 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
-| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 1 | 46 | 0 | 0 | 0 | посилання з README («Карта документації»), ISD, ADR | так |
-| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 1 | 21 | 0 | 0 | 0 | посилання з README і SDD | так |
-| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 2 | — | — | 0 | 1 | посилання з README і SDD | так |
+| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 10 | 90 | 1 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
+| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 2 | 47 | 0 | 0 | 0 | посилання з README («Карта документації»), ISD, ADR | так |
+| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 2 | 22 | 0 | 0 | 0 | посилання з README і SDD | так |
+| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 3 | — | — | 1 | 1 | посилання з README і SDD | так |
 | 5 | Матриця покриття аудиторій | 2026-11-26 | 0 | fresh | 2 | — | — | 0 | 1 | ЛР10, перевірка паспорта | так |
 | 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 1 | — | — | 0 | 0 | посилання з README, PR template, CI docs-gate | так |
-| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 4 | 2 | 2 | 1 | запускається на кожен push / PR | так |
+| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 5 | 3 | 2 | 1 | запускається на кожен push / PR | так |
 | 8 | Handover package + Bus Factor | 2026-11-26 | 0 | fresh | 1 | — | — | 0 | 0 | посилання з README («Карта документації»), ISD | так |
-| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-26 | 0 | fresh | 1 | 46 | 0 | 1 | 0 | навігація сайту MkDocs, README | так |
-| 10 | Developer Docs (рівень 2) | 2026-11-26 | 0 | fresh | 1 | — | — | 1 | 0 | навігація сайту MkDocs, README | так |
-| 11 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 0 | fresh | 1 | 16 | 0 | 4 | 1 | CI docs.yml, локальна збірка | так |
-| 12 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
-| 13 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
-| 14 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 1 | 49 | 0 | 1 | 0 | немає посилань з README чи інших документів | так |
-| 15 | ADR-001 System Style (модульний моноліт) | 2026-11-26 | 0 | fresh | 1 | 49 | 0 | 0 | 0 | посилання з README («Архітектурний стиль») | так |
-| 16 | API contract & specification | 2026-11-26 | 0 | fresh | 1 | 46 | 0 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
-| 17 | Data contracts specification | 2026-11-26 | 0 | fresh | 1 | 41 | 0 | 1 | 0 | немає посилань | так |
-| 18 | Data flow & interaction | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 1 | 0 | посилання з README («Потік даних») | так |
-| 19 | Code style guide | 2026-11-26 | 0 | fresh | 1 | 87 | 0 | 1 | 0 | посилання з README і pull_request_template | так |
-| 20 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 1 | 87 | 0 | 1 | 0 | немає — навчальна звітність здачі MVP (червень) | так |
-| 21 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 1 | 50 | 0 | 1 | 0 | немає | так |
-| 22 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
-| 23 | Pull request template | 2026-11-26 | 0 | fresh | 3 | 87 | 0 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
-| 24 | CI: complexity-hotspots.yml | 2026-11-08 | 18 | fresh | 1 | 5 | 1 | 1 | 0 | запускається на кожен push / PR (ЛР7), артефакт hotspots | так |
-| 25 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 4 | 1 | 2 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
-| 26 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 11 | 1 | 5 | 2 | викликається з README Quick Start | так |
-| 27 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 3 | 0 | посилання з README («Команда розробки») | так |
-| 28 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 3 | 54 | 0 | 1 | 0 | немає посилань; оригінали — у Figma | так |
-| 29 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 5 | — | — | 1 | 0 | немає споживача в інженерній команді | так |
-| 30 | Повідомлення комітів (Conventional Commits) — 107/154 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 154 | — | — | — | 32 | git log / git blame при кожному розборі змін | так |
-| 31 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
-| 32 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
-| 33 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
+| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-26 | 0 | fresh | 2 | 47 | 0 | 2 | 0 | навігація сайту MkDocs, README | так |
+| 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 6 | 1 | Swagger UI на сайті MkDocs, SDK, контрактний тест | так |
+| 11 | Developer Docs (рівень 2) | 2026-11-26 | 0 | fresh | 1 | — | — | 1 | 0 | навігація сайту MkDocs, README | так |
+| 12 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 0 | fresh | 2 | 17 | 0 | 4 | 1 | CI docs.yml, локальна збірка | так |
+| 13 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
+| 14 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
+| 15 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 1 | 50 | 1 | 1 | 0 | немає посилань з README чи інших документів | так |
+| 16 | ADR-001 System Style (модульний моноліт) | 2026-11-26 | 0 | fresh | 1 | 50 | 1 | 0 | 0 | посилання з README («Архітектурний стиль») | так |
+| 17 | API contract & specification | 2026-11-26 | 0 | fresh | 1 | 47 | 1 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
+| 18 | Data contracts specification | 2026-11-26 | 0 | fresh | 1 | 41 | 0 | 1 | 0 | немає посилань | так |
+| 19 | Data flow & interaction | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 1 | 0 | посилання з README («Потік даних») | так |
+| 20 | Code style guide | 2026-11-26 | 0 | fresh | 1 | 88 | 1 | 1 | 0 | посилання з README і pull_request_template | так |
+| 21 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 1 | 88 | 1 | 1 | 0 | немає — навчальна звітність здачі MVP (червень) | так |
+| 22 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 1 | 51 | 1 | 1 | 0 | немає | так |
+| 23 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
+| 24 | Pull request template | 2026-11-26 | 0 | fresh | 3 | 88 | 1 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
+| 25 | CI: complexity-hotspots.yml | 2026-11-08 | 18 | fresh | 1 | 5 | 1 | 1 | 0 | запускається на кожен push / PR (ЛР7), артефакт hotspots | так |
+| 26 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 5 | 2 | 2 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
+| 27 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 12 | 2 | 5 | 2 | викликається з README Quick Start | так |
+| 28 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 3 | 0 | посилання з README («Команда розробки») | так |
+| 29 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 3 | 54 | 0 | 1 | 0 | немає посилань; оригінали — у Figma | так |
+| 30 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 5 | — | — | 1 | 0 | немає споживача в інженерній команді | так |
+| 31 | Повідомлення комітів (Conventional Commits) — 108/155 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 155 | — | — | — | 33 | git log / git blame при кожному розборі змін | так |
+| 32 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
+| 33 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
+| 34 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
 
 ## 3. Діагноз антипатернів
 
@@ -101,21 +103,25 @@ generated: tools/docs/doc-audit.mjs
 |---|---|---|---|---|
 | API-ROUTES | розробники, QA | `docs/api/index.md` | ✅ | 54/54 маршрутів у каталозі |
 | API-PUBLIC | новачок, бізнес | `docs/api/index.md` | ✅ | 19/19 публічних маршрутів позначено Public |
+| OPENAPI-ROUTES | розробники, інтегратори | `docs/api/openapi.yaml` | ✅ | 5/5 операцій контракту реалізовано в контролерах |
 | ISD-PROD | DevOps | `docs/architecture/isd.md` | ✅ | 6/6 production-сервісів у таблиці §2.1 |
 | ISD-SERVICES | DevOps | `docs/architecture/isd.md` | ✅ | 9/9 сервісів compose описано |
 | ISD-ORDER | DevOps | `docs/architecture/isd.md` | ✅ | фактичний порядок: postgres → migrate → redis → localstack → backend → frontend; в ISD: postgres → migrate → redis → localstack → backend → frontend |
-| PASSPORT | усі | `docs/**/*.md` | ✅ | 27/27 сторінок з валідним паспортом і review_date у майбутньому |
+| PASSPORT | усі | `docs/**/*.md` | ✅ | 31/31 сторінок з валідним паспортом і review_date у майбутньому |
 
 ## 5. Паспорти сторінок (front matter)
 
 | Сторінка | Власник | Статус | review_date | Стан |
 |---|---|---|---|---|
 | `docs/api/index.md` | Sofiia | published | 2027-02-24 | ✅ |
+| `docs/api/reference.md` | Sofiia | published | 2027-02-24 | ✅ |
+| `docs/api/sdk.md` | Sofiia | published | 2027-02-24 | ✅ |
 | `docs/architecture/adr/0001-modular-monolith.md` | Max | published | 2027-05-25 | ✅ |
 | `docs/architecture/adr/0002-postgresql-prisma-data-store.md` | Max | published | 2027-05-25 | ✅ |
 | `docs/architecture/adr/0003-resilient-fx-integration.md` | Sofiia | published | 2027-05-25 | ✅ |
 | `docs/architecture/adr/0004-documentation-as-code.md` | Sofiia | published | 2027-05-25 | ✅ |
 | `docs/architecture/adr/0005-documentation-pyramid-mkdocs.md` | Sofiia | published | 2027-05-25 | ✅ |
+| `docs/architecture/adr/0006-api-first-openapi-contract.md` | Sofiia | published | 2027-05-25 | ✅ |
 | `docs/architecture/adr/index.md` | Sofiia | published | 2027-05-25 | ✅ |
 | `docs/architecture/audience-coverage.md` | Sofiia | published | 2027-05-25 | ✅ |
 | `docs/architecture/index.md` | Sofiia | published | 2027-05-25 | ✅ |
@@ -135,6 +141,7 @@ generated: tools/docs/doc-audit.mjs
 | `docs/developer/index.md` | Sofiia | published | 2027-02-24 | ✅ |
 | `docs/developer/local-setup.md` | Sofiia | published | 2027-02-24 | ✅ |
 | `docs/developer/maintenance.md` | Sofiia | published | 2027-02-24 | ✅ |
+| `docs/developer/reference.md` | Sofiia | published | 2027-02-24 | ✅ |
 | `docs/index.md` | Sofiia | published | 2027-02-24 | ✅ |
 | `docs/marketing_kit/DEPRECATED.md` | Max | deprecated | 2026-11-26 | ✅ |
 
@@ -151,50 +158,51 @@ generated: tools/docs/doc-audit.mjs
 | 7 | CI: docs-gate.yml | **залишити** | Автоматичне правило «зміна коду = зміна документації» | ✅ |
 | 8 | Handover package + Bus Factor | **залишити** | Пакет передачі знань: реєстр документів, онбординг, Bus Factor | ✅ |
 | 9 | API Docs: каталог маршрутів (рівень 3) | **залишити** | Рівень 3 піраміди (ЛР11): каталог 54 маршрутів, перенесений із SDD §5 | ✅ |
-| 10 | Developer Docs (рівень 2) | **залишити** | Рівень 2 піраміди (ЛР11): local-setup, CONTRIBUTING, code-style | ✅ |
-| 11 | MkDocs: конфігурація сайту бази знань | **залишити** | Сайт Documentation as Code (ЛР11) | ✅ |
-| 12 | server/README.md | **видалити** | Dead Documentation: стандартний README з `nest new` (npm, CircleCI, Discord Nest), не описує нашу систему і не має споживача | ✅ |
-| 13 | client/README.md | **видалити** | Dead Documentation: шаблон create-next-app (npm/yarn/pnpm, Vercel), не описує наш фронтенд | ✅ |
-| 14 | SAD-001 Internal View | **deprecated** | Documentation Decay: описує папку /src/shared (реально /src/common) і модулі billing/user, яких немає; замінюється docs/sdd.md | ✅ |
-| 15 | ADR-001 System Style (модульний моноліт) | **залишити** | Запис рішення — історичний документ процесу: рішення (модульний моноліт) досі чинне, тому не переписується «заднім числом»; лише реєструється в індексі docs/architecture/adr/ як ADR-0001 | ✅ |
-| 16 | API contract & specification | **deprecated** | Documentation Decay: ендпоінти /api/v1/catalog і /api/v1/auth/login не існують; 5 маршрутів проти 53 у коді; замінюється розділом контрактів docs/sdd.md + Swagger | ✅ |
-| 17 | Data contracts specification | **deprecated** | Documentation Decay: сценарій «Billing Module» не існує; модель даних — у Prisma schema та docs/sdd.md | ✅ |
-| 18 | Data flow & interaction | **deprecated** | Documentation Decay: сценарій замовлення через «Billing Module»; потоки переносяться в docs/sdd.md | ✅ |
-| 19 | Code style guide | **оновити** | Стандарт команди, але розділ тестів застарів: «Unit (Vitest) / E2E (Jest)», а сервер тестується bun test | ✅ |
-| 20 | Пояснювальна записка (MVP) | **deprecated** | Документ процесу (знімок на червень 2026): не оновлюється, позначається як історичний, щоб його не сприймали як опис поточної системи | ✅ |
-| 21 | Test Summary Report (MVP) | **deprecated** | Документ процесу: 5 сценаріїв і покриття ~20 % на червень; зараз 128 bun-тестів + мутаційні тести ЛР5 | ✅ |
-| 22 | OpenAPI / Swagger / Postman snapshot | **deprecated** | Статичний експорт від 2026-05-13 не містить прайс-листа і змін ЛР7–8; джерело істини — runtime Swagger | ✅ |
-| 23 | Pull request template | **оновити** | Чекліст вимагає «Vitest / Jest»; немає пункту «зміна коду = зміна документації» | ✅ |
-| 24 | CI: complexity-hotspots.yml | **залишити** | Актуальна конфігурація-як-документ; описується в docs/isd.md | ✅ |
-| 25 | Lab 2 test stand README | **залишити** | Актуальний; стає описом test-середовища в docs/isd.md | ✅ |
-| 26 | Makefile (цілі env-up / prod-up / s3-*) | **оновити** | Виконуваний документ без опису: цілі не пояснені, prod-up не запускає міграції — описати в docs/isd.md | ✅ |
-| 27 | CONTRIBUTORS.md | **залишити** | Перелік учасників; джерело для декларації Bus Factor | ✅ |
-| 28 | UI-макети (docs/design/*.png) | **deprecated** | Dead Documentation: 25 PNG-експортів без посилань і без дати; клієнт змінювався 54 коміти — UI вже відрізняється | ✅ |
-| 29 | Marketing kit (branding, pitch, SWOT) | **deprecated** | Dead Documentation для супроводу: бізнес-матеріали (PDF, відео 2026-06) не стосуються експлуатації системи | ✅ |
-| 30 | Повідомлення комітів (Conventional Commits) | **залишити** | Історичний запис процесу; не редагується | ✅ |
-| 31 | Трекер задач (GitHub Issues / PR) | **залишити** | Документ процесу; використовується лише як посилання на PR | ✅ |
-| 32 | Коментарі та JSDoc у коді | **залишити** | Живуть поруч із кодом і змінюються разом з ним; Lab-коментарі (ЛР5–8) пояснюють рішення | ✅ |
-| 33 | Звіти ЛР1–9 (lab1…lab9, .docx) | **залишити** | Документи процесу поза репозиторієм: фіксують стан на дату здачі | ✅ |
+| 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | **залишити** | ЛР11: API-first контракт (ADR-0006); 5 операцій, Spectral 0 errors, дрейф перевіряє openapi.contract.spec.ts | ✅ |
+| 11 | Developer Docs (рівень 2) | **залишити** | Рівень 2 піраміди (ЛР11): local-setup, CONTRIBUTING, code-style | ✅ |
+| 12 | MkDocs: конфігурація сайту бази знань | **залишити** | Сайт Documentation as Code (ЛР11) | ✅ |
+| 13 | server/README.md | **видалити** | Dead Documentation: стандартний README з `nest new` (npm, CircleCI, Discord Nest), не описує нашу систему і не має споживача | ✅ |
+| 14 | client/README.md | **видалити** | Dead Documentation: шаблон create-next-app (npm/yarn/pnpm, Vercel), не описує наш фронтенд | ✅ |
+| 15 | SAD-001 Internal View | **deprecated** | Documentation Decay: описує папку /src/shared (реально /src/common) і модулі billing/user, яких немає; замінюється docs/sdd.md | ✅ |
+| 16 | ADR-001 System Style (модульний моноліт) | **залишити** | Запис рішення — історичний документ процесу: рішення (модульний моноліт) досі чинне, тому не переписується «заднім числом»; лише реєструється в індексі docs/architecture/adr/ як ADR-0001 | ✅ |
+| 17 | API contract & specification | **deprecated** | Documentation Decay: ендпоінти /api/v1/catalog і /api/v1/auth/login не існують; 5 маршрутів проти 53 у коді; замінюється розділом контрактів docs/sdd.md + Swagger | ✅ |
+| 18 | Data contracts specification | **deprecated** | Documentation Decay: сценарій «Billing Module» не існує; модель даних — у Prisma schema та docs/sdd.md | ✅ |
+| 19 | Data flow & interaction | **deprecated** | Documentation Decay: сценарій замовлення через «Billing Module»; потоки переносяться в docs/sdd.md | ✅ |
+| 20 | Code style guide | **оновити** | Стандарт команди, але розділ тестів застарів: «Unit (Vitest) / E2E (Jest)», а сервер тестується bun test | ✅ |
+| 21 | Пояснювальна записка (MVP) | **deprecated** | Документ процесу (знімок на червень 2026): не оновлюється, позначається як історичний, щоб його не сприймали як опис поточної системи | ✅ |
+| 22 | Test Summary Report (MVP) | **deprecated** | Документ процесу: 5 сценаріїв і покриття ~20 % на червень; зараз 128 bun-тестів + мутаційні тести ЛР5 | ✅ |
+| 23 | OpenAPI / Swagger / Postman snapshot | **deprecated** | Статичний експорт від 2026-05-13 не містить прайс-листа і змін ЛР7–8; джерело істини — runtime Swagger | ✅ |
+| 24 | Pull request template | **оновити** | Чекліст вимагає «Vitest / Jest»; немає пункту «зміна коду = зміна документації» | ✅ |
+| 25 | CI: complexity-hotspots.yml | **залишити** | Актуальна конфігурація-як-документ; описується в docs/isd.md | ✅ |
+| 26 | Lab 2 test stand README | **залишити** | Актуальний; стає описом test-середовища в docs/isd.md | ✅ |
+| 27 | Makefile (цілі env-up / prod-up / s3-*) | **оновити** | Виконуваний документ без опису: цілі не пояснені, prod-up не запускає міграції — описати в docs/isd.md | ✅ |
+| 28 | CONTRIBUTORS.md | **залишити** | Перелік учасників; джерело для декларації Bus Factor | ✅ |
+| 29 | UI-макети (docs/design/*.png) | **deprecated** | Dead Documentation: 25 PNG-експортів без посилань і без дати; клієнт змінювався 54 коміти — UI вже відрізняється | ✅ |
+| 30 | Marketing kit (branding, pitch, SWOT) | **deprecated** | Dead Documentation для супроводу: бізнес-матеріали (PDF, відео 2026-06) не стосуються експлуатації системи | ✅ |
+| 31 | Повідомлення комітів (Conventional Commits) | **залишити** | Історичний запис процесу; не редагується | ✅ |
+| 32 | Трекер задач (GitHub Issues / PR) | **залишити** | Документ процесу; використовується лише як посилання на PR | ✅ |
+| 33 | Коментарі та JSDoc у коді | **залишити** | Живуть поруч із кодом і змінюються разом з ним; Lab-коментарі (ЛР5–8) пояснюють рішення | ✅ |
+| 34 | Звіти ЛР1–9 (lab1…lab9, .docx) | **залишити** | Документи процесу поза репозиторієм: фіксують стан на дату здачі | ✅ |
 
 ## 7. Лог команд Git CLI (перші рядки виводу)
 
 ```
 $ git rev-parse --short HEAD
-  89123f1
+  0df5893
 $ git log -1 --format=%cs -- README.md
   2026-11-26
 $ git log --oneline -- README.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
   91b5a69 docs(handover): knowledge transfer package and bus factor declaration
   … (10 рядків)
 $ git log -1 --format=%h -- README.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/src client/src deploy
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (89 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src client/src deploy
-  (порожньо)
+  … (90 рядків)
+$ git log --oneline 5f83b26..HEAD -- server/src client/src deploy
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F README.md -- :!docs/audit :!tools/docs :!README.md
   .github/CODEOWNERS
   docs/architecture/adr/0004-documentation-as-code.md
@@ -204,14 +212,15 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=README.md
 $ git log -1 --format=%cs -- docs/architecture/sdd.md
   2026-11-26
 $ git log --oneline -- docs/architecture/sdd.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/architecture/sdd.md
-  89123f1
+  0df5893
 $ git log --oneline -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (46 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+  … (47 рядків)
+$ git log --oneline 0df5893..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
   (порожньо)
 $ git grep -l -F docs/architecture/sdd.md -- :!docs/audit :!tools/docs :!docs/architecture/sdd.md
   (порожньо)
@@ -220,14 +229,15 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/architecture/isd.md
   2026-11-26
 $ git log --oneline -- docs/architecture/isd.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/architecture/isd.md
-  89123f1
+  0df5893
 $ git log --oneline -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
-  … (21 рядків)
-$ git log --oneline 89123f1..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
+  … (22 рядків)
+$ git log --oneline 0df5893..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
   (порожньо)
 $ git grep -l -F docs/architecture/isd.md -- :!docs/audit :!tools/docs :!docs/architecture/isd.md
   (порожньо)
@@ -236,21 +246,22 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/architecture/adr
   2026-11-26
 $ git log --oneline -- docs/architecture/adr
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  fffda63 docs(architecture): deliver design and infrastructure passport
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/architecture/adr
-  89123f1
+  0df5893
 $ git grep -l -F docs/architecture/adr -- :!docs/audit :!tools/docs :!docs/architecture/adr
-  (порожньо)
+  CHANGELOG.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architecture/adr
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%cs -- docs/architecture/audience-coverage.md
   2026-11-26
 $ git log --oneline -- docs/architecture/audience-coverage.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%h -- docs/architecture/audience-coverage.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/architecture/audience-coverage.md -- :!docs/audit :!tools/docs :!docs/architecture/audience-coverage.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architecture/audience-coverage.md
@@ -258,9 +269,9 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/developer/maintenance.md
   2026-11-26
 $ git log --oneline -- docs/developer/maintenance.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/maintenance.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/developer/maintenance.md -- :!docs/audit :!tools/docs :!docs/developer/maintenance.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/maintenance.md
@@ -272,12 +283,13 @@ $ git log --oneline -- .github/workflows/docs-gate.yml
 $ git log -1 --format=%h -- .github/workflows/docs-gate.yml
   bbdc08a
 $ git log --oneline -- tools/docs
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
-  … (4 рядків)
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (5 рядків)
 $ git log --oneline bbdc08a..HEAD -- tools/docs
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (3 рядків)
 $ git grep -l -F .github/workflows/docs-gate.yml -- :!docs/audit :!tools/docs :!.github/workflows/docs-gate.yml
   docs/architecture/isd.md
   docs/developer/maintenance.md
@@ -286,9 +298,9 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=.github/workflo
 $ git log -1 --format=%cs -- docs/developer/handover.md
   2026-11-26
 $ git log --oneline -- docs/developer/handover.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/handover.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/developer/handover.md -- :!docs/audit :!tools/docs :!docs/developer/handover.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/handover.md
@@ -296,25 +308,45 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- docs/api/index.md
   2026-11-26
 $ git log --oneline -- docs/api/index.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/api/index.md
-  89123f1
+  0df5893
 $ git log --oneline -- server/src/modules server/src/core
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (46 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src/modules server/src/core
+  … (47 рядків)
+$ git log --oneline 0df5893..HEAD -- server/src/modules server/src/core
   (порожньо)
 $ git grep -l -F docs/api/index.md -- :!docs/audit :!tools/docs :!docs/api/index.md
+  .spectral.yaml
   README.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/api/index.md
   (порожньо)
+$ git log -1 --format=%cs -- docs/api/openapi.yaml
+  2026-11-26
+$ git log --oneline -- docs/api/openapi.yaml
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+$ git log -1 --format=%h -- docs/api/openapi.yaml
+  0df5893
+$ git log --oneline -- server/src/modules/catalog server/src/core
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  6ac684c docs(audit): simulate documentation decay, FAIL
+  … (39 рядків)
+$ git log --oneline 0df5893..HEAD -- server/src/modules/catalog server/src/core
+  (порожньо)
+$ git grep -l -F docs/api/openapi.yaml -- :!docs/audit :!tools/docs :!docs/api/openapi.yaml
+  .spectral.yaml
+  CHANGELOG.md
+  … (6 рядків)
+$ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/api/openapi.yaml
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git log -1 --format=%cs -- docs/developer/index.md
   2026-11-26
 $ git log --oneline -- docs/developer/index.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/index.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/developer/index.md -- :!docs/audit :!tools/docs :!docs/developer/index.md
   README.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/index.md
@@ -322,33 +354,34 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- mkdocs.yml
   2026-11-26
 $ git log --oneline -- mkdocs.yml
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- mkdocs.yml
-  89123f1
+  0df5893
 $ git log --oneline -- docs
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
-  … (16 рядків)
-$ git log --oneline 89123f1..HEAD -- docs
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (17 рядків)
+$ git log --oneline 0df5893..HEAD -- docs
   (порожньо)
 $ git grep -l -F mkdocs.yml -- :!docs/audit :!tools/docs :!mkdocs.yml
   .github/CODEOWNERS
   docs/archive/index.md
   … (4 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=mkdocs.yml
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%cs -- docs/archive/SAD-001-internal-view.md
   2026-11-26
 $ git log --oneline -- docs/archive/SAD-001-internal-view.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/SAD-001-internal-view.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (49 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src
-  (порожньо)
+  … (50 рядків)
+$ git log --oneline 5f83b26..HEAD -- server/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/SAD-001-internal-view.md -- :!docs/audit :!tools/docs :!docs/archive/SAD-001-internal-view.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/SAD-001-internal-view.md
@@ -356,9 +389,9 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/SA
 $ git log -1 --format=%cs -- docs/architecture/adr/0001-modular-monolith.md
   2026-11-26
 $ git log --oneline -- docs/architecture/adr/0001-modular-monolith.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/architecture/adr/0001-modular-monolith.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/architecture/adr/0001-modular-monolith.md -- :!docs/audit :!tools/docs :!docs/architecture/adr/0001-modular-monolith.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architecture/adr/0001-modular-monolith.md
@@ -366,9 +399,11 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/archive/api-contract-specification.md
   2026-11-26
 $ git log --oneline -- docs/archive/api-contract-specification.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/api-contract-specification.md
-  89123f1
+  5f83b26
+$ git log --oneline 5f83b26..HEAD -- server/src/modules server/src/core
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/api-contract-specification.md -- :!docs/audit :!tools/docs :!docs/archive/api-contract-specification.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/api-contract-specification.md
@@ -376,14 +411,14 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/ap
 $ git log -1 --format=%cs -- docs/archive/data-contracts-specification.md
   2026-11-26
 $ git log --oneline -- docs/archive/data-contracts-specification.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/data-contracts-specification.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/src/modules server/src/infrastructure/prisma
   6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
   … (41 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src/modules server/src/infrastructure/prisma
+$ git log --oneline 5f83b26..HEAD -- server/src/modules server/src/infrastructure/prisma
   (порожньо)
 $ git grep -l -F docs/archive/data-contracts-specification.md -- :!docs/audit :!tools/docs :!docs/archive/data-contracts-specification.md
   docs/archive/index.md
@@ -392,14 +427,14 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/da
 $ git log -1 --format=%cs -- docs/archive/data-flow.md
   2026-11-26
 $ git log --oneline -- docs/archive/data-flow.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/data-flow.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/src/modules
   6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
   … (39 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src/modules
+$ git log --oneline 5f83b26..HEAD -- server/src/modules
   (порожньо)
 $ git grep -l -F docs/archive/data-flow.md -- :!docs/audit :!tools/docs :!docs/archive/data-flow.md
   docs/archive/index.md
@@ -408,15 +443,15 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/da
 $ git log -1 --format=%cs -- docs/developer/code-style.md
   2026-11-26
 $ git log --oneline -- docs/developer/code-style.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/code-style.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/src client/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (87 рядків)
-$ git log --oneline 89123f1..HEAD -- server/src client/src
-  (порожньо)
+  … (88 рядків)
+$ git log --oneline 5f83b26..HEAD -- server/src client/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/developer/code-style.md -- :!docs/audit :!tools/docs :!docs/developer/code-style.md
   .github/CODEOWNERS
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/code-style.md
@@ -424,9 +459,9 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- docs/archive/EXPLANATORY_NOTE.md
   2026-11-26
 $ git log --oneline -- docs/archive/EXPLANATORY_NOTE.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/EXPLANATORY_NOTE.md
-  89123f1
+  5f83b26
 $ git grep -l -F docs/archive/EXPLANATORY_NOTE.md -- :!docs/audit :!tools/docs :!docs/archive/EXPLANATORY_NOTE.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/EXPLANATORY_NOTE.md
@@ -434,15 +469,15 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/EX
 $ git log -1 --format=%cs -- docs/archive/TEST_SUMMARY.md
   2026-11-26
 $ git log --oneline -- docs/archive/TEST_SUMMARY.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/TEST_SUMMARY.md
-  89123f1
+  5f83b26
 $ git log --oneline -- server/test server/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  d828e6f refactor(audit): replace inheritance with composition pattern, PASS
-  … (50 рядків)
-$ git log --oneline 89123f1..HEAD -- server/test server/src
-  (порожньо)
+  … (51 рядків)
+$ git log --oneline 5f83b26..HEAD -- server/test server/src
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/TEST_SUMMARY.md -- :!docs/audit :!tools/docs :!docs/archive/TEST_SUMMARY.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/TEST_SUMMARY.md
@@ -465,11 +500,11 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=server/docs
 $ git log -1 --format=%cs -- .github/pull_request_template.md
   2026-11-26
 $ git log --oneline -- .github/pull_request_template.md
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
   fffda63 docs(architecture): deliver design and infrastructure passport
   … (3 рядків)
 $ git log -1 --format=%h -- .github/pull_request_template.md
-  89123f1
+  5f83b26
 $ git grep -l -F .github/pull_request_template.md -- :!docs/audit :!tools/docs :!.github/pull_request_template.md
   docs/developer/CONTRIBUTING.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=.github/pull_request_template.md
@@ -497,10 +532,11 @@ $ git log --oneline -- deploy/lab2/README.md
 $ git log -1 --format=%h -- deploy/lab2/README.md
   6c78e18
 $ git log --oneline -- deploy/lab2 perf
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   e75e28f build(metrics): protect measurements from environment noise
-  6c78e18 perf(k6): 'fault' profile with degraded-mode SLO (p95 < 2 s, errors < 1 %); lab2 README
-  … (4 рядків)
+  … (5 рядків)
 $ git log --oneline 6c78e18..HEAD -- deploy/lab2 perf
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   e75e28f build(metrics): protect measurements from environment noise
 $ git grep -l -F deploy/lab2/README.md -- :!docs/audit :!tools/docs :!deploy/lab2/README.md
   docs/architecture/audience-coverage.md
@@ -516,10 +552,11 @@ $ git log --oneline -- Makefile
 $ git log -1 --format=%h -- Makefile
   fffda63
 $ git log --oneline -- deploy
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
-  e75e28f build(metrics): protect measurements from environment noise
-  … (11 рядків)
+  … (12 рядків)
 $ git log --oneline fffda63..HEAD -- deploy
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F Makefile -- :!docs/audit :!tools/docs :!Makefile
   docs/architecture/adr/0004-documentation-as-code.md
@@ -545,16 +582,16 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=CONTRIBUTORS.md
 $ git log -1 --format=%cs -- docs/design
   2026-11-26
 $ git log --oneline -- docs/design
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
   fffda63 docs(architecture): deliver design and infrastructure passport
   … (3 рядків)
 $ git log -1 --format=%h -- docs/design
-  89123f1
+  5f83b26
 $ git log --oneline -- client/src
   6718a37 fix(a11y): keyboard-accessible dashboard rows (resolve S1082/S6848, S7723)
   108b847 refactor: reduce Cognitive Complexity of the worst methods (Task 4)
   … (54 рядків)
-$ git log --oneline 89123f1..HEAD -- client/src
+$ git log --oneline 5f83b26..HEAD -- client/src
   (порожньо)
 $ git grep -l -F docs/design -- :!docs/audit :!tools/docs :!docs/design
   docs/archive/index.md
@@ -563,25 +600,25 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/design
 $ git log -1 --format=%cs -- docs/marketing_kit
   2026-11-26
 $ git log --oneline -- docs/marketing_kit
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
   fffda63 docs(architecture): deliver design and infrastructure passport
   … (5 рядків)
 $ git log -1 --format=%h -- docs/marketing_kit
-  89123f1
+  5f83b26
 $ git grep -l -F docs/marketing_kit -- :!docs/audit :!tools/docs :!docs/marketing_kit
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/marketing_kit
   (порожньо)
 $ git log --oneline
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
-  … (154 рядків)
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (155 рядків)
 $ git log -1 --format=%cs
   2026-11-26
 $ git log --oneline "--since=30 days ago"
-  89123f1 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
-  … (32 рядків)
+  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  … (33 рядків)
 $ git log --oneline --grep=#[0-9]
   91962b8 Merge pull request #24 from Gyp6/dev
   3127dff Merge pull request #23 from Gyp6/dev

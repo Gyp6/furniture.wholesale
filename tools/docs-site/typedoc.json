@@ -1,0 +1,21 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Furniture.Wholesale — code reference (backend)",
+  "tsconfig": "../../server/tsconfig.json",
+  "entryPoints": [
+    "../../server/src/modules/catalog/application/services/price-list.service.ts",
+    "../../server/src/modules/catalog/application/services/price-list-export.service.ts",
+    "../../server/src/modules/catalog/application/exporters/index.ts",
+    "../../server/src/modules/catalog/application/value-objects/index.ts",
+    "../../server/src/infrastructure/fx/index.ts",
+    "../../server/src/modules/order/application/contracts/order-ports.ts"
+  ],
+  "out": "../../docs/developer/reference/api",
+  "skipErrorChecking": true,
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "readme": "none",
+  "githubPages": false,
+  "disableSources": false,
+  "sourceLinkTemplate": "https://github.com/Gyp6/furniture.wholesale/blob/main/{path}#L{line}"
+}

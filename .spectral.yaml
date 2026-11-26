@@ -1,0 +1,71 @@
+# Lab 11 — quality rules of the API contract (docs/api/openapi.yaml).
+#   npx @stoplight/spectral-cli@6 lint docs/api/openapi.yaml --fail-severity=error
+# Gate: 0 errors. Warnings are allowed only with a reason recorded in docs/api/index.md.
+extends: ["spectral:oas"]
+rules:
+  # every operation explains what it does (not only a summary)
+  gyp6-operation-description:
+    description: Every operation must have a non-empty description.
+    severity: error
+    given: "$.paths[*][get,put,post,patch,delete]"
+    then:
+      field: description
+      function: truthy
+  # every reusable schema shows a realistic value
+  gyp6-schema-example:
+    description: Every component schema must have an example.
+    severity: error
+    given: "$.components.schemas[*]"
+    then:
+      field: example
+      function: truthy
+  # consistent errors: every 4xx/5xx JSON body is the shared Error object
+  gyp6-error-uses-shared-schema:
+    description: 4xx / 5xx responses must use components/schemas/ApiError.
+    severity: error
+    resolved: false
+    given: "$.paths[*][*].responses[?(@property.match(/^[45]/))].content['application/json'].schema"
+    then:
+      - field: $ref
+        function: truthy
+      - field: $ref
+        function: pattern
+        functionOptions:
+          match: "#/components/schemas/ApiError$"
+  gyp6-error-shared-response-schema:
+    description: Shared error responses must use components/schemas/ApiError.
+    severity: error
+    resolved: false
+    given: "$.components.responses[*].content['application/json'].schema"
+    then:
+      - field: $ref
+        function: truthy
+      - field: $ref
+        function: pattern
+        functionOptions:
+          match: "#/components/schemas/ApiError$"
+  # every operation documents the server error branch
+  gyp6-operation-5xx:
+    description: Every operation must document a 500 response.
+    severity: error
+    given: "$.paths[*][get,put,post,patch,delete].responses"
+    then:
+      field: "500"
+      function: truthy
+  # path parameters imply a documented 404
+  gyp6-path-param-404:
+    description: Operations with path parameters must document 404.
+    severity: error
+    given: "$.paths[?(@property.match(/\\{/))][get,put,patch,delete].responses"
+    then:
+      field: "404"
+      function: truthy
+  # operationId in camelCase -> clean method names in the generated SDK
+  gyp6-operation-id-camel:
+    description: operationId must be camelCase (used as SDK method names).
+    severity: error
+    given: "$.paths[*][*].operationId"
+    then:
+      function: pattern
+      functionOptions:
+        match: "^[a-z][a-zA-Z0-9]+$"

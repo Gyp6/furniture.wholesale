@@ -49,8 +49,11 @@ nav:
       - Стандарти коду: developer/code-style.md
       - Регламент підтримки: developer/maintenance.md
       - Handover і Bus Factor: developer/handover.md
+      - Довідник коду (TypeDoc): developer/reference.md
   - "3 · API Docs":
       - api/index.md
+      - Swagger UI (Try it out): api/reference.md
+      - Клієнтський SDK: api/sdk.md
   - "4 · Architecture Docs":
       - architecture/index.md
       - SDD: architecture/sdd.md
@@ -62,6 +65,7 @@ nav:
           - ADR-0003 Інтеграція з НБУ: architecture/adr/0003-resilient-fx-integration.md
           - ADR-0004 Документація як код (superseded): architecture/adr/0004-documentation-as-code.md
           - ADR-0005 Піраміда і MkDocs: architecture/adr/0005-documentation-pyramid-mkdocs.md
+      - ADR-0006 API-first контракт: architecture/adr/0006-api-first-openapi-contract.md
       - Матриця аудиторій: architecture/audience-coverage.md
       - Аудит актуальності: audit/DOC_AUDIT.md
       - Архів (deprecated): archive/index.md
@@ -83,6 +87,7 @@ plugins:
       lang: [uk, en]
   - roamlinks            # Obsidian [[wikilinks]] -> regular links
   - mermaid2             # C4 / ER / flowchart diagrams of SDD and ISD
+  - swagger-ui-tag       # <swagger-ui src="openapi.yaml"/> renders the contract itself (SSOT)
   - git-revision-date-localized:
       type: date
       locale: uk

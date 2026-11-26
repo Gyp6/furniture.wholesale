@@ -22,6 +22,7 @@ tags: [architecture]
 | [ADR-0003](0003-resilient-fx-integration.md) | Синхронна інтеграція з НБУ з таймаутом, retry і fallback | Accepted | 2026-11-05 | Sofiia |
 | [ADR-0004](0004-documentation-as-code.md) | Документація як код: Markdown + Mermaid у `docs/` і ворота «зміна коду = зміна документації» | **Superseded** by ADR-0005 | 2026-11-26 | Sofiia |
 | [ADR-0005](0005-documentation-pyramid-mkdocs.md) | Чотирирівнева піраміда, MkDocs Material, front matter-паспорти, CODEOWNERS | Accepted | 2026-11-26 | Sofiia |
+| [ADR-0006](0006-api-first-openapi-contract.md) | API-first: контракт OpenAPI 3.0 як SSOT, Swagger UI, SDK, Spectral | Accepted | 2026-11-26 | Sofiia |
 
 > ADR-0001 перенесено з `docs/adr/ADR-001-system-style.md` без зміни тексту рішення: перелік модулів у ньому (`Auth`, `User`, `Core`, `Billing`) відповідає моменту рішення. Чинна структура модулів — у [SDD](../sdd.md#32-api--server).
 

@@ -84,7 +84,7 @@ C4Component
 
 | Модуль | Відповідальність | Ключові класи | Взаємодіє з |
 |---|---|---|---|
-| `core` | health-check, конфігурація, глобальні фільтри, логування | `HealthController`, `HealthService` | [PostgreSQL](#33-postgresql), [Redis](#34-redis) |
+| `core` | health-check, конфігурація, логування (глобального фільтра винятків немає — помилки у стандартному форматі `HttpException`, див. схему `ApiError` у [контракті](../api/openapi.yaml)) | `HealthController`, `HealthService` | [PostgreSQL](#33-postgresql), [Redis](#34-redis) |
 | `auth` | реєстрація, вхід, скидання пароля (Better Auth), RBAC/ABAC (CASL) | `AuthController`, `CaslAbilityFactory` | `identity`, [Redis](#34-redis), Google OAuth |
 | `identity` | профіль користувача, OTP-верифікація e-mail, компанії | `UserController`, `CompanyController` | [PostgreSQL](#33-postgresql), [Object Storage](#35-object-storage), Resend |
 | `catalog` | товари, категорії, простори, теги, габарити; **оптовий прайс-лист у UAH** | `ProductController`, `ProductService`, `PriceListService`, `ExchangeRateClient`, `Money`, `FxQuote` | [PostgreSQL](#33-postgresql), НБУ API ([ADR-0003](adr/0003-resilient-fx-integration.md)) |

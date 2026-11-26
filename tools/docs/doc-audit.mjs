@@ -8,6 +8,7 @@
 // and three structure-drift checks of the architecture passport:
 //   API     every API route found in the controllers is listed in docs/api/index.md (public ones marked Public)
 //   ISD     every docker compose service is described in docs/architecture/isd.md and the production start order matches
+//   OPENAPI every operation of the API-first contract docs/api/openapi.yaml exists in the controllers (lab 11)
 // plus the page passports (front matter owner / status / review_date, lab 11).
 //
 // Usage: node tools/docs/doc-audit.mjs [--out docs/audit/DOC_AUDIT.md] [--json lab10/results/x.json] [--today YYYY-MM-DD]
@@ -103,6 +104,23 @@ const isd = read('docs/architecture/isd.md');
   const pubMissing = pub.filter(r => !lines_.some(l => documentedIn(l, r) && /Public/.test(l)));
   checks.push({ id: 'API-PUBLIC', audience: 'новачок, бізнес', doc: 'docs/api/index.md', ok: Boolean(apiDoc) && !pubMissing.length,
     detail: `${pub.length - pubMissing.length}/${pub.length} публічних маршрутів позначено Public`, missing: pubMissing.map(r => `${r.method} ${r.path}`) });
+}
+{
+  // API-first contract (lab 11): every operation of docs/api/openapi.yaml must exist in the controllers.
+  // Reads only path keys (2 spaces) and HTTP methods (4 spaces) — no YAML dependency needed.
+  const spec = read('docs/api/openapi.yaml');
+  const ops = [];
+  let path = null;
+  for (const l of spec.split(/\r?\n/)) {
+    const pm = l.match(/^ {2}(\/\S*):\s*$/);
+    if (pm) { path = pm[1]; continue; }
+    if (/^\S/.test(l)) path = null;
+    const mm = path && l.match(/^ {4}(get|post|put|patch|delete):\s*$/);
+    if (mm) ops.push({ method: mm[1].toUpperCase(), path });
+  }
+  const missing = ops.filter(o => !routes.some(r => r.method === o.method && r.path === o.path));
+  checks.push({ id: 'OPENAPI-ROUTES', audience: 'розробники, інтегратори', doc: 'docs/api/openapi.yaml', ok: Boolean(spec) && ops.length > 0 && !missing.length,
+    detail: spec ? `${ops.length - missing.length}/${ops.length} операцій контракту реалізовано в контролерах` : 'контракту немає — прогалина', missing: missing.map(o => `${o.method} ${o.path}`) });
 }
 if (isd) {
   const services = [...new Set(COMPOSE_FILES.flatMap(f => Object.keys(composeServices(f))))];

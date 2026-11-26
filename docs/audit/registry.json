@@ -230,6 +230,32 @@
       "reason": "Рівень 3 піраміди (ЛР11): каталог 54 маршрутів, перенесений із SDD §5"
     },
     {
+      "id": "openapi",
+      "used": true,
+      "title": "OpenAPI-контракт публічного API (SSOT, рівень 3)",
+      "path": "docs/api/openapi.yaml",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa",
+        "business"
+      ],
+      "gap": [
+        "devops"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src/modules/catalog",
+        "server/src/core"
+      ],
+      "access": "Swagger UI на сайті MkDocs, SDK, контрактний тест",
+      "verdict": "keep",
+      "reason": "ЛР11: API-first контракт (ADR-0006); 5 операцій, Spectral 0 errors, дрейф перевіряє openapi.contract.spec.ts"
+    },
+    {
       "id": "developer-docs",
       "used": true,
       "title": "Developer Docs (рівень 2)",

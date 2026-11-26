@@ -1,0 +1,463 @@
+openapi: 3.0.3
+# API-first contract of Furniture.Wholesale (lab 11): the single source of truth for the public
+# catalog API. The site page docs/api/reference.md renders THIS file (Swagger UI), the SDK in sdk/client
+# is generated from it, and server/src/core/infrastructure/api/openapi.contract.spec.ts checks
+# that the running NestJS controllers answer exactly as described here.
+info:
+  title: Furniture.Wholesale — Public Catalog API
+  version: 1.1.0
+  description: |
+    Публічна частина REST API B2B-маркетплейсу меблів Gyp6.sale: стан сервісу, оптовий прайс-лист
+    у гривнях за курсом НБУ (з м'якою деградацією при збої НБУ), його вивантаження в CSV для Excel / 1C
+    і картка товару. Версія — SemVer: MAJOR — несумісна зміна контракту, MINOR — новий маршрут або поле,
+    PATCH — уточнення опису. Історія змін — CHANGELOG.md.
+
+    Усі помилки мають єдиний формат `ApiError` (стандартна відповідь NestJS `HttpException`).
+  contact:
+    name: Gyp6.sale team
+    url: https://github.com/Gyp6/furniture.wholesale
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+servers:
+  - url: http://localhost:4200
+    description: Локальний API або тестовий стенд ЛР2 (deploy/lab2/docker-compose.yaml)
+tags:
+  - name: Health
+    description: Перевірка стану сервісу і бази даних
+  - name: Catalog
+    description: Товари і оптовий прайс-лист
+paths:
+  /api/v1/health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: Стан процесу API
+      description: Повертає `OK`, час роботи процесу і поточний час сервера. Не звертається до бази даних — придатний як liveness-probe.
+      responses:
+        "200":
+          description: Сервіс працює
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/db-health:
+    get:
+      tags: [Health]
+      operationId: getDbHealth
+      summary: Стан з'єднання з PostgreSQL
+      description: >-
+        Виконує `SELECT 1`. Відповідь завжди 200, а недоступність бази видно з полів
+        `status: ERROR` і `database: disconnected` — придатний як readiness-probe.
+      responses:
+        "200":
+          description: Результат перевірки бази даних
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DbHealth"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/products/price-list:
+    get:
+      tags: [Catalog]
+      operationId: getPriceList
+      summary: Оптовий прайс-лист у гривнях
+      description: |
+        Ціни товарів зберігаються в USD і перераховуються за курсом НБУ. Якщо НБУ недоступний,
+        повертається останній відомий курс (`rateSource: stale-cache`) або ціни в USD
+        (`rateSource: unavailable`, `degraded: true`) — каталог не відповідає 5xx через збій НБУ (ADR-0003).
+      responses:
+        "200":
+          description: Прайс-лист
+          headers:
+            X-FX-Source:
+              $ref: "#/components/headers/X-FX-Source"
+            X-FX-Attempts:
+              description: Кількість HTTP-спроб до НБУ (1 = без повторів)
+              schema:
+                type: string
+                example: "1"
+            X-Degraded:
+              $ref: "#/components/headers/X-Degraded"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceList"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/products/price-list/export:
+    get:
+      tags: [Catalog]
+      operationId: exportPriceListCsv
+      summary: Прайс-лист файлом CSV для Excel / 1C
+      description: |
+        Той самий прайс-лист, що й `GET /api/v1/products/price-list`, у форматі CSV для української
+        локалі Excel / 1C: UTF-8 BOM, роздільник `;`, рядки CRLF, десяткова кома, текст із `;` або `"` — у лапках.
+        Останній рядок — кількість позицій. Ендпоінт з'явився в ЛР10 (краш-тест документації).
+      responses:
+        "200":
+          description: CSV-файл
+          headers:
+            Content-Disposition:
+              description: Ім'я файлу за датою курсу НБУ
+              schema:
+                type: string
+                example: attachment; filename="price-list-26.11.2026.csv"
+            X-FX-Source:
+              $ref: "#/components/headers/X-FX-Source"
+            X-Degraded:
+              $ref: "#/components/headers/X-Degraded"
+          content:
+            text/csv:
+              schema:
+                type: string
+                example: "﻿SKU;Назва;Ціна, UAH;Ціна, USD\r\nGYP6-0001;Nordic Chair;4950,00;120,00\r\n;Разом позицій;1;"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/products/{id}:
+    get:
+      tags: [Catalog]
+      operationId: getProductById
+      summary: Картка товару
+      description: Повертає товар за ідентифікатором разом із виробником, категорією, просторами і тегами. Невідомий ідентифікатор — 404 з об'єктом `ApiError`.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Ідентифікатор товару (nanoid)
+          schema:
+            type: string
+            example: V1StGXR8_Z5jdHi6B-myT
+      responses:
+        "200":
+          description: Товар знайдено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Товару з таким ідентифікатором немає
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+              example:
+                statusCode: 404
+                message: Product V1StGXR8_Z5jdHi6B-myT not found
+                error: Not Found
+        "500":
+          $ref: "#/components/responses/InternalError"
+components:
+  headers:
+    X-FX-Source:
+      description: Джерело курсу НБУ
+      schema:
+        type: string
+        enum: [live, stale-cache, unavailable]
+        example: live
+    X-Degraded:
+      description: Присутній зі значенням `fx`, коли використано fallback замість живого курсу НБУ
+      schema:
+        type: string
+        enum: [fx]
+        example: fx
+  responses:
+    InternalError:
+      description: Непередбачена помилка сервера
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            statusCode: 500
+            message: Internal server error
+  schemas:
+    ApiError:
+      type: object
+      description: Єдиний формат помилки для всіх маршрутів (NestJS HttpException)
+      required: [statusCode, message]
+      properties:
+        statusCode:
+          type: integer
+          description: HTTP-код
+          example: 404
+        message:
+          description: Опис помилки; для помилок валідації — масив повідомлень
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+          example: Product V1StGXR8_Z5jdHi6B-myT not found
+        error:
+          type: string
+          description: Назва HTTP-статусу
+          example: Not Found
+      example:
+        statusCode: 404
+        message: Product V1StGXR8_Z5jdHi6B-myT not found
+        error: Not Found
+    Health:
+      type: object
+      required: [status, uptime, timestamp]
+      properties:
+        status:
+          type: string
+          enum: [OK, ERROR]
+          example: OK
+        uptime:
+          type: number
+          description: Час роботи процесу, секунд
+          example: 567.2
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-11-26T10:30:00.000Z"
+      example:
+        status: OK
+        uptime: 567.2
+        timestamp: "2026-11-26T10:30:00.000Z"
+    DbHealth:
+      allOf:
+        - $ref: "#/components/schemas/Health"
+        - type: object
+          required: [database]
+          properties:
+            database:
+              type: string
+              enum: [connected, disconnected]
+              example: connected
+            error:
+              type: object
+              description: Деталі помилки драйвера (лише коли `database = disconnected`)
+      example:
+        status: OK
+        uptime: 567.2
+        timestamp: "2026-11-26T10:30:00.000Z"
+        database: connected
+    PriceListItem:
+      type: object
+      required: [id, sku, title, priceUsd, price]
+      properties:
+        id:
+          type: string
+          example: V1StGXR8_Z5jdHi6B-myT
+        sku:
+          type: string
+          example: GYP6-0001
+        title:
+          type: string
+          example: Nordic Chair
+        priceUsd:
+          type: number
+          description: Базова оптова ціна, USD
+          example: 120
+        price:
+          type: number
+          description: Ціна у валюті відповіді (`currency`)
+          example: 4950
+      example:
+        id: V1StGXR8_Z5jdHi6B-myT
+        sku: GYP6-0001
+        title: Nordic Chair
+        priceUsd: 120
+        price: 4950
+    PriceList:
+      type: object
+      required: [currency, rate, rateDate, rateSource, degraded, fxAttempts, items]
+      properties:
+        currency:
+          type: string
+          enum: [UAH, USD]
+          description: "UAH — курс отримано; USD — НБУ недоступний і кешу немає"
+          example: UAH
+        rate:
+          type: number
+          nullable: true
+          description: Гривень за 1 USD; null, якщо курсу немає
+          example: 41.25
+        rateDate:
+          type: string
+          nullable: true
+          description: Дата курсу НБУ
+          example: "26.11.2026"
+        rateSource:
+          type: string
+          enum: [live, stale-cache, unavailable]
+          example: live
+        degraded:
+          type: boolean
+          description: true, коли використано fallback замість живого курсу
+          example: false
+        fxAttempts:
+          type: integer
+          minimum: 0
+          description: HTTP-спроб до НБУ (1 = без повторів)
+          example: 1
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PriceListItem"
+      example:
+        currency: UAH
+        rate: 41.25
+        rateDate: "26.11.2026"
+        rateSource: live
+        degraded: false
+        fxAttempts: 1
+        items:
+          - id: V1StGXR8_Z5jdHi6B-myT
+            sku: GYP6-0001
+            title: Nordic Chair
+            priceUsd: 120
+            price: 4950
+    InfoObject:
+      type: object
+      required: [title, slug]
+      properties:
+        title:
+          type: string
+          example: Кухня
+        slug:
+          type: string
+          example: kitchen
+      example:
+        title: Кухня
+        slug: kitchen
+    Dimension:
+      type: object
+      required: [width, height, depth]
+      properties:
+        width:
+          type: number
+          description: см
+          example: 45
+        height:
+          type: number
+          description: см
+          example: 90
+        depth:
+          type: number
+          description: см
+          example: 50
+      example:
+        width: 45
+        height: 90
+        depth: 50
+    Manufacturer:
+      type: object
+      required: [id, name, isVerified]
+      properties:
+        id:
+          type: string
+          example: c0mPaNy_0001
+        name:
+          type: string
+          example: Oak & Co
+        specializations:
+          type: array
+          items:
+            type: string
+          example: [chairs, tables]
+        isVerified:
+          type: boolean
+          example: true
+        ratingAvg:
+          type: number
+          example: 4.7
+      example:
+        id: c0mPaNy_0001
+        name: Oak & Co
+        specializations: [chairs, tables]
+        isVerified: true
+        ratingAvg: 4.7
+    Product:
+      type: object
+      required: [id, sku, title, price, stock, images, status, manufacturer, category, dimension, spaces, tags, createdAt]
+      properties:
+        id:
+          type: string
+          example: V1StGXR8_Z5jdHi6B-myT
+        sku:
+          type: string
+          example: GYP6-0001
+        title:
+          type: string
+          example: Nordic Chair
+        description:
+          type: string
+          nullable: true
+          example: Дубовий стілець для кафе
+        price:
+          type: number
+          description: Оптова ціна, USD
+          example: 120
+        stock:
+          type: integer
+          example: 40
+        images:
+          type: array
+          description: Адреси зображень — `S3_URL` + `/catalog/product/<sku>/<n>.png` (без `S3_URL` — відносний шлях)
+          items:
+            type: string
+          example: ["http://localhost:4566/furniture-wholesale-bucket/catalog/product/GYP6-0001/0.png"]
+        minSellUnits:
+          type: integer
+          nullable: true
+          example: 10
+        leadTime:
+          type: string
+          nullable: true
+          example: 2-3 тижні
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, DRAFT]
+          example: ACTIVE
+        manufacturer:
+          $ref: "#/components/schemas/Manufacturer"
+        category:
+          $ref: "#/components/schemas/InfoObject"
+        dimension:
+          $ref: "#/components/schemas/Dimension"
+        spaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/InfoObject"
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/InfoObject"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2026-05-24T14:53:21.000Z"
+      example:
+        id: V1StGXR8_Z5jdHi6B-myT
+        sku: GYP6-0001
+        title: Nordic Chair
+        description: Дубовий стілець для кафе
+        price: 120
+        stock: 40
+        images: ["http://localhost:4566/furniture-wholesale-bucket/catalog/product/GYP6-0001/0.png"]
+        minSellUnits: 10
+        leadTime: 2-3 тижні
+        status: ACTIVE
+        manufacturer:
+          id: c0mPaNy_0001
+          name: Oak & Co
+          isVerified: true
+        category:
+          title: Стільці
+          slug: chairs
+        dimension:
+          width: 45
+          height: 90
+          depth: 50
+        spaces:
+          - title: Кафе
+            slug: cafe
+        tags: []
+        createdAt: "2026-05-24T14:53:21.000Z"
