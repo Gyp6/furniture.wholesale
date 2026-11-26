@@ -9,7 +9,7 @@ generated: tools/docs/doc-audit.mjs
 
 # Documentation Decay Audit — Furniture.Wholesale
 
-> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `2076a9b` · дата аудиту 2026-11-30 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
+> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `d5ca915` · дата аудиту 2026-11-30 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
 
 **Статус: ✅ PASS — документація актуальна** · decay 0 · dead 0 · вердиктів не виконано 0 · дрейф 0
 
@@ -64,10 +64,10 @@ generated: tools/docs/doc-audit.mjs
 | 6 | Регламент підтримки документації | 2026-11-26 | 4 | fresh | 2 | — | — | 0 | 0 | посилання з README, PR template, CI docs-gate | так |
 | 7 | CI: docs-gate.yml | 2026-11-26 | 4 | fresh | 1 | 6 | 4 | 2 | 1 | запускається на кожен push / PR | так |
 | 8 | Handover package + Bus Factor | 2026-11-26 | 4 | fresh | 2 | — | — | 0 | 0 | посилання з README («Карта документації»), ISD | так |
-| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-30 | 0 | fresh | 4 | 47 | 0 | 2 | 0 | навігація сайту MkDocs, README | так |
+| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-30 | 0 | fresh | 5 | 47 | 0 | 2 | 0 | навігація сайту MkDocs, README | так |
 | 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | 2026-11-26 | 4 | fresh | 1 | 39 | 0 | 10 | 1 | Swagger UI на сайті MkDocs, SDK, контрактний тест | так |
 | 11 | Developer Docs (рівень 2) | 2026-11-26 | 4 | fresh | 1 | — | — | 1 | 0 | навігація сайту MkDocs, README | так |
-| 12 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 4 | fresh | 2 | 19 | 2 | 7 | 1 | CI docs.yml, локальна збірка | так |
+| 12 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 4 | fresh | 2 | 20 | 3 | 7 | 1 | CI docs.yml, локальна збірка | так |
 | 13 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
 | 14 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
 | 15 | SAD-001 Internal View | 2026-11-26 | 4 | fresh | 1 | 50 | 1 | 1 | 0 | немає посилань з README чи інших документів | так |
@@ -86,7 +86,7 @@ generated: tools/docs/doc-audit.mjs
 | 28 | CONTRIBUTORS.md | 2026-06-08 | 175 | suspicious | 10 | — | — | 3 | 0 | посилання з README («Команда розробки») | так |
 | 29 | UI-макети (docs/design/*.png) | 2026-11-26 | 4 | fresh | 3 | 54 | 0 | 2 | 0 | немає посилань; оригінали — у Figma | так |
 | 30 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 4 | fresh | 5 | — | — | 2 | 0 | немає споживача в інженерній команді | так |
-| 31 | Повідомлення комітів (Conventional Commits) — 110/157 комітів у форматі Conventional Commits | 2026-11-30 | 0 | fresh | 157 | — | — | — | 35 | git log / git blame при кожному розборі змін | так |
+| 31 | Повідомлення комітів (Conventional Commits) — 111/158 комітів у форматі Conventional Commits | 2026-11-30 | 0 | fresh | 158 | — | — | — | 36 | git log / git blame при кожному розборі змін | так |
 | 32 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 159 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
 | 33 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 4 | fresh | — | — | — | — | — | читаються разом з кодом | так |
 | 34 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
@@ -188,7 +188,7 @@ generated: tools/docs/doc-audit.mjs
 
 ```text
 $ git rev-parse --short HEAD
-  2076a9b
+  d5ca915
 $ git log -1 --format=%cs -- README.md
   2026-11-26
 $ git log --oneline -- README.md
@@ -313,16 +313,16 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- docs/api/index.md
   2026-11-30
 $ git log --oneline -- docs/api/index.md
-  2076a9b docs(ci): inject broken reference into strict build, FAIL
-  c688282 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
-  … (4 рядків)
+  d5ca915 docs(ci): restore strict build pipeline, PASS
+  c93edfe docs(ci): inject broken reference into strict build, FAIL
+  … (5 рядків)
 $ git log -1 --format=%h -- docs/api/index.md
-  2076a9b
+  d5ca915
 $ git log --oneline -- server/src/modules server/src/core
   b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (47 рядків)
-$ git log --oneline 2076a9b..HEAD -- server/src/modules server/src/core
+$ git log --oneline d5ca915..HEAD -- server/src/modules server/src/core
   (порожньо)
 $ git grep -l -F docs/api/index.md -- :!docs/audit :!tools/docs :!docs/api/index.md
   .spectral.yaml
@@ -365,12 +365,13 @@ $ git log --oneline -- mkdocs.yml
 $ git log -1 --format=%h -- mkdocs.yml
   b3fb89a
 $ git log --oneline -- docs
-  2076a9b docs(ci): inject broken reference into strict build, FAIL
-  c688282 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
-  … (19 рядків)
+  d5ca915 docs(ci): restore strict build pipeline, PASS
+  c93edfe docs(ci): inject broken reference into strict build, FAIL
+  … (20 рядків)
 $ git log --oneline b3fb89a..HEAD -- docs
-  2076a9b docs(ci): inject broken reference into strict build, FAIL
-  c688282 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  d5ca915 docs(ci): restore strict build pipeline, PASS
+  c93edfe docs(ci): inject broken reference into strict build, FAIL
+  … (3 рядків)
 $ git grep -l -F mkdocs.yml -- :!docs/audit :!tools/docs :!mkdocs.yml
   .github/CODEOWNERS
   .github/workflows/docs.yml
@@ -622,15 +623,15 @@ $ git grep -l -F docs/marketing_kit -- :!docs/audit :!tools/docs :!docs/marketin
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/marketing_kit
   (порожньо)
 $ git log --oneline
-  2076a9b docs(ci): inject broken reference into strict build, FAIL
-  c688282 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
-  … (157 рядків)
+  d5ca915 docs(ci): restore strict build pipeline, PASS
+  c93edfe docs(ci): inject broken reference into strict build, FAIL
+  … (158 рядків)
 $ git log -1 --format=%cs
   2026-11-30
 $ git log --oneline "--since=30 days ago"
-  2076a9b docs(ci): inject broken reference into strict build, FAIL
-  c688282 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
-  … (35 рядків)
+  d5ca915 docs(ci): restore strict build pipeline, PASS
+  c93edfe docs(ci): inject broken reference into strict build, FAIL
+  … (36 рядків)
 $ git log --oneline --grep=#[0-9]
   91962b8 Merge pull request #24 from Gyp6/dev
   3127dff Merge pull request #23 from Gyp6/dev
