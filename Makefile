@@ -3,6 +3,8 @@ export
 
 export PROJECT_ROOT=.
 
+# Цілі описані в docs/isd.md (dev: env-*, s3-*; production: prod-*)
+
 env-up:
 	docker compose -f deploy/docker-compose.yaml up -d
 
@@ -20,9 +22,9 @@ prod-down:
 	
 prod-rebuild:
 	@echo "Hard rebuilding all Docker images without cache..."
-	docker compose -f docker-compose.prod.yaml build --no-cache
+	docker compose -f deploy/docker-compose.prod.yaml build --no-cache
 	@echo "Starting containers..."
-	docker compose -f docker-compose.prod.yaml up -d --force-recreate
+	docker compose -f deploy/docker-compose.prod.yaml up -d --force-recreate
 
 env-cleanup-postgres:
 	@read -p "Cleanup postgres volume files? Danger to lose data. [y/N]: "ans; \

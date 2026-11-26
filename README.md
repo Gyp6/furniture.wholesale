@@ -4,7 +4,7 @@
 
 **B2B маркетплейс меблів для бізнесів**
 
-[Посилання](#quick-start) • [Документація](#-документація) •
+[Швидкий старт](#-швидкий-старт-за-5-хвилин) • [Документація](#-карта-документації) •
 [API](#-api-та-документація) • [Контакти](#-контакти)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -14,7 +14,7 @@
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue.svg)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
 
@@ -25,6 +25,9 @@
 ## 📋 Таблиця змісту
 
 - [Про проект](#про-проект)
+- [Швидкий старт за 5 хвилин](#-швидкий-старт-за-5-хвилин)
+- [Карта документації](#-карта-документації)
+- [Шлях новачка](#-шлях-новачка-онбординг)
 - [Основні можливості](#основні-можливості)
 - [Архітектура системи](#архітектура-системи)
 - [Технічний стек](#технічний-стек)
@@ -59,6 +62,46 @@
 - 👥 Профілі компаній та постачальників
 - 📊 Ролі та дозволи (RBAC & ABAC) для контролю доступу
 - ⚡ Кешування для високої продуктивності
+
+---
+
+## ⚡ Швидкий старт за 5 хвилин
+
+```bash
+git clone https://github.com/Gyp6/furniture.wholesale.git && cd furniture.wholesale
+bun install --frozen-lockfile && (cd server && bun install --frozen-lockfile) && (cd client && bun install --frozen-lockfile)
+cp server/.env.example server/.env && cp client/.env.example client/.env && cp .env.example .env
+make env-up && make s3-setup && make s3-cors          # Redis + LocalStack (S3)
+cd server && bunx prisma db push && bunx prisma db seed && bun run dev   # API :4200
+cd client && bun run dev                                                 # Web :3000 (другий термінал)
+```
+
+Перевірка: `curl http://localhost:4200/api/v1/health` → `"status": "OK"`, Swagger — <http://localhost:4200/docs/swagger>. Детально — [Quick Start](#-quick-start--deployment-guide), середовища — [ISD](docs/isd.md).
+
+---
+
+## 🗺️ Карта документації
+
+| Питання | Документ | Для кого |
+| --- | --- | --- |
+| Що система робить і для кого? | цей README, [Про проект](#-про-проект) | бізнес, новачок |
+| Як влаштована: компоненти, дані, API-контракти? | [docs/sdd.md](docs/sdd.md) | розробники, QA |
+| Де і як розгортається, змінні, CI/CD, бекапи, RTO/RPO? | [docs/isd.md](docs/isd.md) | DevOps |
+| Чому прийняті саме такі рішення? | [docs/architecture/adr/](docs/architecture/adr/README.md) | розробники, архітектор |
+| Що застаріло, що мертве? | [docs/audit/DOC_AUDIT.md](docs/audit/DOC_AUDIT.md) | власники документів |
+| Стиль коду | [docs/specs/code-style-guide.md](docs/specs/code-style-guide.md) | розробники |
+
+Документи з банером **DEPRECATED** (`docs/sad/`, `docs/specs/api-contract…`, `data-contracts…`, `data-flow`, `EXPLANATORY_NOTE`, `TEST_SUMMARY`) — історичні, не використовуйте їх як опис поточної системи.
+
+---
+
+## 🧭 Шлях новачка (онбординг)
+
+1. **Прочитай** цей README до кінця і [SDD §1–3](docs/sdd.md) — 15 хвилин, щоб зрозуміти модулі.
+2. **Запусти** систему за [швидким стартом](#-швидкий-старт-за-5-хвилин) і перевір `/api/v1/health`.
+3. **Увійди** тестовими обліковими записами ([нижче](#-тестові-облікові-записи-credentials)) під роллю SUPPLIER і RETAILER, створи бандл і замовлення.
+4. **Запусти тести:** `cd server && bun test` — усі мають бути зелені.
+5. **Зроби першу зміну** за [Contributing](#-contributing): гілка → коміт у форматі Conventional Commits → PR з оновленими документами (правило «зміна коду = зміна документації»).
 
 ---
 
@@ -125,10 +168,9 @@
 │  - Services                 │
 │  - Guards & Interceptors    │
 │  - Modules:                 │
-│    • Auth                   │
-│    • User                   │
-│    • Company                │
-│    • OTP                    │
+│    • auth     • identity    │
+│    • catalog  • bundle      │
+│    • order    • core        │
 └────────┬────────────────────┘
          │ SQL Queries
          ▼
@@ -137,6 +179,8 @@
 │  (Port 5432)     │  │   (Port 6379)    │
 └──────────────────┘  └──────────────────┘
 ```
+
+Зовнішні залежності: S3 (LocalStack у dev), Resend (листи), Google OAuth2, API НБУ (курс для прайс-листа). Повна C4-діаграма контейнерів і опис модулів — [docs/sdd.md](docs/sdd.md).
 
 ### Архітектурний стиль: Модульний моноліт
 
@@ -149,7 +193,7 @@
 - ✅ Спрощене налагодження та тестування
 - ✅ Перспектива для масштабування (виділення мікросервісів)
 
-**Деталі:** [Див. ADR-001-system-style.md](docs/adr/ADR-001-system-style.md)
+**Деталі:** [ADR-0001](docs/adr/ADR-001-system-style.md), усі рішення — [docs/architecture/adr](docs/architecture/adr/README.md)
 
 ---
 
@@ -314,7 +358,7 @@ cd client && bun run dev
 
 ### 📦 Запуск у режимі продакшену (Docker Standalone)
 
-Для збірки та запуску всього стеку додатку в Docker-середовищі (включаючи PostgreSQL 18, Redis, LocalStack, Next.js Standalone та NestJS API) виконайте:
+Порядок сервісів, змінні, бекапи і відкат — [ISD](docs/isd.md). Для збірки та запуску всього стеку додатку в Docker-середовищі (включаючи PostgreSQL 18, Redis, LocalStack, Next.js Standalone та NestJS API) виконайте:
 
 ```bash
 # Збірка front-end частини
@@ -325,6 +369,9 @@ cd server && docker buildx build --platform linux/amd64 -t furniture-api:latest 
 
 # Запуск продакшен контейнерів
 make prod-up
+
+# Міграції схеми (після оновлення образу backend)
+docker exec backend bunx prisma migrate deploy
 
 # Зупинка:
 make prod-down
@@ -376,20 +423,23 @@ furniture.wholesale/
 │   │       ├── catalog/             # Каталог продуктів та категорій
 │   │       ├── identity/            # Профілі користувачів та компаній (User & Company)
 │   │       └── order/               # Управління оптовими замовленнями
-│   ├── prisma/                      # Prisma ORM схеми та міграції
-│   │   ├── schema.prisma            # Схема БД
-│   │   └── migrations/              # Файли міграцій
-│   ├── test/                        # Набір E2E тестів
+│   ├── src/infrastructure/prisma/   # Prisma: schema.prisma, migrations/, seed
+│   ├── test/                        # Legacy E2E (Jest) і fakes для ЛР2
 │   ├── package.json
 │   └── tsconfig.json
 │
 ├── deploy/                          # Конфігурації для розгортання
 │   ├── docker-compose.yaml          # Локальне оточення (Redis, LocalStack)
-│   └── docker-compose.prod.yaml     # Продакшен стек (Next.js, NestJS, Postgres, Redis, LocalStack)
+│   ├── docker-compose.prod.yaml     # Продакшен стек (Next.js, NestJS, Postgres, Redis, LocalStack)
+│   └── lab2/                        # Тестовий стенд: k6 + fake НБУ (ЛР2, ЛР5)
 │
-├── docs/                            # Архітектурна та технічна документація
-│   ├── adr/                         # Architectural Decision Records (ADRs)
-│   └── specs/                       # Специфікації та API-контракти
+├── docs/                            # Документація як код
+│   ├── sdd.md / isd.md              # Архітектурний паспорт: будова і розгортання
+│   ├── architecture/adr/            # Architecture Decision Records
+│   ├── audit/                       # Реєстр і аудит актуальності документації
+│   └── specs/                       # Code style guide (+ deprecated специфікації)
+├── tools/                           # Метрики якості: metrics/, hooks/, economics/, docs/
+├── perf/                            # k6-сценарії і perf-ворота
 │
 ├── shared/                          # Спільна папка для загальних типів/констант
 ├── Makefile                         # Зручні команди розробника
@@ -413,22 +463,15 @@ furniture.wholesale/
    - TypeScript та ESLint правила
    - Backend та Frontend стандарти
 
-2. **[API контракт та специфікація](docs/specs/api-contract-&-specification.md)**
-   📑
-   - Таблиця ендпоїнтів
-   - DTO специфікація
-   - Глобальна схема помилок
-   - HTTP статус коди
+2. **[SDD — компоненти, модель даних, API-контракти](docs/sdd.md)** 📑
+   - Усі 53 маршрути `/api/v1` з доступом і контролером
+   - ER-модель і ключові потоки (замовлення, прайс-лист, файли)
 
-3. **[Архітектурні рішення](docs/adr/ADR-001-system-style.md)** 🏗️
-   - Модульний моноліт
-   - ACID транзакції
-   - Масштабування
+3. **[Архітектурні рішення (ADR)](docs/architecture/adr/README.md)** 🏗️
+   - Модульний моноліт, PostgreSQL + Prisma, інтеграція з НБУ, Docs-as-Code
 
-4. **[Потік даних](docs/specs/data-flow.md)** 🔄
-   - OAuth2 сценарій
-   - Створення замовлення
-   - Кешування
+4. **[ISD — середовища, CI/CD, бекапи](docs/isd.md)** 🚀
+   - dev / test / production, змінні, Quality Gates, RTO / RPO
 
 ### Лінтування та форматування
 
@@ -449,18 +492,23 @@ bun run format    # Форматування Prettier
 ```bash
 cd server
 
-# Unit тести (Jest)
-bun run test
+# Unit та інтеграційні тести (bun test, *.spec.ts поруч із кодом)
+bun test
 
-# Unit тести з покриттям
-bun run test:cov
+# Покриття
+bun test --coverage
 
-# Unit тести у режимі спостереження
-bun run test:watch
+# Тести стійкості інтеграції з НБУ (ЛР2)
+bun run test:resilience
 
-# E2E тести (Jest)
+# Мутаційне тестування (Stryker, ЛР5)
+bunx stryker run
+
+# E2E (Jest, legacy — server/test)
 bun run test:e2e
 ```
+
+Ворота якості перед злиттям (SonarQube, k6, складність, мутації) — [ISD §5](docs/isd.md#5-cicd-і-quality-gates).
 
 ### Prisma ORM команди
 
@@ -508,7 +556,30 @@ bunx prisma migrate status
 | **PATCH** | `/api/v1/orders/{id}/status`   | Зміна статусу замовлення або субаутпуту   | Supplier/Admin |
 | **GET**   | `/api/v1/company/{id}`         | Отримання деталей компанії за її ID       | Public |
 
-**Усі ендпоінти мають префікс версіонування `/api/v1/`**
+**Усі ендпоінти мають префікс версіонування `/api/v1/`.** Повний перелік із ролями — [SDD §5](docs/sdd.md#5-api-контракти).
+
+### Публічне API (без авторизації)
+
+| Метод | Ендпоінт | Опис |
+| --- | --- | --- |
+| GET | `/api/v1` | Вітальна відповідь API |
+| GET | `/api/v1/health` | Перевірка, що бекенд працює |
+| GET | `/api/v1/db-health` | Перевірка з'єднання з PostgreSQL |
+| GET | `/api/v1/auth/ok` | Перевірка Better Auth |
+| GET | `/api/v1/products` | Активні товари каталогу |
+| GET | `/api/v1/products/{id}` | Картка товару |
+| GET | `/api/v1/products/price-list` | Оптовий прайс-лист у гривнях за курсом НБУ (при збої НБУ — `X-Degraded: fx`) |
+| GET | `/api/v1/categories` | Дерево категорій |
+| GET | `/api/v1/categories/{slug}` | Категорія за slug |
+| GET | `/api/v1/spaces` | Типи просторів (кухня, офіс, номер…) |
+| GET | `/api/v1/spaces/{slug}` | Простір за slug |
+| GET | `/api/v1/tags` | Теги товарів |
+| GET | `/api/v1/tags/{slug}` | Тег за slug |
+| GET | `/api/v1/dimension` | Габарити товарів |
+| GET | `/api/v1/bundles/supplier` | Готові комплекти постачальників |
+| GET | `/api/v1/bundles/share/{token}` | Бандл за публічним посиланням |
+| GET | `/api/v1/company/{id}` | Публічний профіль компанії |
+| GET | `/api/v1/company/tax/{taxId}` | Пошук компанії за податковим номером |
 
 ### Аутентифікація
 
@@ -590,7 +661,7 @@ bunx prisma migrate status
 
 - 📖 [Документація проекту](docs/)
 - 🌐 [GitHub репозиторій](https://github.com/Gyp6/furniture.wholesale)
-- 📊 [Marketing Kit](docs/marketing_kit/)
+- 📊 [Marketing Kit](docs/marketing_kit/) (deprecated для інженерної команди)
 
 ---
 

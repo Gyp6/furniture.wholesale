@@ -7,186 +7,679 @@
   },
   "documents": [
     {
-      "id": "readme", "used": true, "title": "README.md (кореневий)", "path": "README.md",
-      "type": "product", "category": ["technical", "operational"],
-      "audience": ["newcomer", "developer", "devops", "business"], "gap": ["qa"],
-      "owner": "Sofiia", "component": ["server/src", "client/src", "deploy"],
+      "id": "readme",
+      "used": true,
+      "title": "README.md (кореневий)",
+      "path": "README.md",
+      "type": "product",
+      "category": [
+        "technical",
+        "operational"
+      ],
+      "audience": [
+        "newcomer",
+        "developer",
+        "devops",
+        "business"
+      ],
+      "gap": [
+        "qa"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src",
+        "client/src",
+        "deploy"
+      ],
       "access": "головна сторінка репозиторію GitHub; посилання з pull_request_template",
       "verdict": "update",
       "reason": "Documentation Decay: архітектура показує модулі Auth/User/Company/OTP (реально auth, identity, catalog, bundle, order); тести «Jest» (реально bun test); бейдж MIT (реально Apache-2.0); немає прайс-листа NBU, lab2-стенду і quality-gates ЛР1–9; немає шляху онбордингу і карти документів"
     },
     {
-      "id": "server-readme", "used": false, "title": "server/README.md", "path": "server/README.md",
-      "type": "product", "category": ["operational"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Max", "component": ["server/src"],
+      "id": "sdd",
+      "used": true,
+      "title": "SDD — System Design Document",
+      "path": "docs/sdd.md",
+      "type": "product",
+      "category": [
+        "architectural",
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src/modules",
+        "server/src/core",
+        "server/src/infrastructure/prisma/schema.prisma"
+      ],
+      "access": "посилання з README («Карта документації»), ISD, ADR",
+      "verdict": "keep",
+      "reason": "Новий документ паспорта (ЛР10): C4, компоненти, ER, 53 контракти"
+    },
+    {
+      "id": "isd",
+      "used": true,
+      "title": "ISD — Infrastructure Specification",
+      "path": "docs/isd.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "devops",
+        "qa"
+      ],
+      "gap": [
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "deploy",
+        ".github/workflows",
+        "Makefile",
+        "server/Dockerfile.api",
+        "server/.env.example"
+      ],
+      "access": "посилання з README і SDD",
+      "verdict": "keep",
+      "reason": "Новий документ паспорта (ЛР10): середовища, змінні, CI/CD, RTO/RPO"
+    },
+    {
+      "id": "adr-index",
+      "used": true,
+      "title": "ADR index + ADR-0002…0004",
+      "path": "docs/architecture/adr",
+      "type": "process",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "developer",
+        "business"
+      ],
+      "gap": [
+        "qa",
+        "devops"
+      ],
+      "owner": "Sofiia",
+      "component": [],
+      "access": "посилання з README і SDD",
+      "verdict": "keep",
+      "reason": "Кущ рішень; записи не переписуються, лише отримують статус superseded"
+    },
+    {
+      "id": "audience-matrix",
+      "used": true,
+      "title": "Матриця покриття аудиторій",
+      "path": "docs/architecture/audience-coverage.md",
+      "type": "product",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "developer",
+        "qa",
+        "devops",
+        "business"
+      ],
+      "gap": [],
+      "owner": "Sofiia",
+      "component": [],
+      "access": "ЛР10, перевірка паспорта",
+      "verdict": "keep",
+      "reason": "Перевірка, що паспорт відповідає на питання 4 аудиторій + новачка"
+    },
+    {
+      "id": "server-readme",
+      "used": false,
+      "title": "server/README.md",
+      "path": "server/README.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src"
+      ],
       "access": "немає — шаблон NestJS CLI, жодних посилань",
       "verdict": "delete",
       "reason": "Dead Documentation: стандартний README з `nest new` (npm, CircleCI, Discord Nest), не описує нашу систему і не має споживача"
     },
     {
-      "id": "client-readme", "used": false, "title": "client/README.md", "path": "client/README.md",
-      "type": "product", "category": ["operational"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Max", "component": ["client/src"],
+      "id": "client-readme",
+      "used": false,
+      "title": "client/README.md",
+      "path": "client/README.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "client/src"
+      ],
       "access": "немає — шаблон create-next-app",
       "verdict": "delete",
       "reason": "Dead Documentation: шаблон create-next-app (npm/yarn/pnpm, Vercel), не описує наш фронтенд"
     },
     {
-      "id": "sad-001", "used": false, "title": "SAD-001 Internal View", "path": "docs/sad/SAD-001-internal-view.md",
-      "type": "product", "category": ["architectural"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Max", "component": ["server/src"],
+      "id": "sad-001",
+      "used": false,
+      "title": "SAD-001 Internal View",
+      "path": "docs/sad/SAD-001-internal-view.md",
+      "type": "product",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src"
+      ],
       "access": "немає посилань з README чи інших документів",
       "verdict": "deprecated",
       "reason": "Documentation Decay: описує папку /src/shared (реально /src/common) і модулі billing/user, яких немає; замінюється docs/sdd.md"
     },
     {
-      "id": "adr-001", "used": true, "title": "ADR-001 System Style (модульний моноліт)", "path": "docs/adr/ADR-001-system-style.md",
-      "type": "process", "category": ["architectural"], "audience": ["developer", "business"], "gap": ["qa", "devops"],
-      "owner": "Max", "component": ["server/src"],
+      "id": "adr-001",
+      "used": true,
+      "title": "ADR-001 System Style (модульний моноліт)",
+      "path": "docs/adr/ADR-001-system-style.md",
+      "type": "process",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "developer",
+        "business"
+      ],
+      "gap": [
+        "qa",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src"
+      ],
       "access": "посилання з README («Архітектурний стиль»)",
       "verdict": "keep",
       "reason": "Запис рішення — історичний документ процесу: рішення (модульний моноліт) досі чинне, тому не переписується «заднім числом»; лише реєструється в індексі docs/architecture/adr/ як ADR-0001"
     },
     {
-      "id": "api-contract", "used": true, "title": "API contract & specification", "path": "docs/specs/api-contract-&-specification.md",
-      "type": "product", "category": ["technical"], "audience": ["developer", "qa"], "gap": ["devops", "business"],
-      "owner": "Max", "component": ["server/src/modules", "server/src/core"],
+      "id": "api-contract",
+      "used": true,
+      "title": "API contract & specification",
+      "path": "docs/specs/api-contract-&-specification.md",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src/modules",
+        "server/src/core"
+      ],
       "access": "посилання з README («Гайди та стандарти»)",
       "verdict": "deprecated",
       "reason": "Documentation Decay: ендпоінти /api/v1/catalog і /api/v1/auth/login не існують; 5 маршрутів проти 53 у коді; замінюється розділом контрактів docs/sdd.md + Swagger"
     },
     {
-      "id": "data-contracts", "used": false, "title": "Data contracts specification", "path": "docs/specs/data-contracts-specification.md",
-      "type": "product", "category": ["technical"], "audience": ["developer", "qa"], "gap": ["devops", "business"],
-      "owner": "Max", "component": ["server/src/modules", "server/src/infrastructure/prisma"],
+      "id": "data-contracts",
+      "used": false,
+      "title": "Data contracts specification",
+      "path": "docs/specs/data-contracts-specification.md",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src/modules",
+        "server/src/infrastructure/prisma"
+      ],
       "access": "немає посилань",
       "verdict": "deprecated",
       "reason": "Documentation Decay: сценарій «Billing Module» не існує; модель даних — у Prisma schema та docs/sdd.md"
     },
     {
-      "id": "data-flow", "used": true, "title": "Data flow & interaction", "path": "docs/specs/data-flow.md",
-      "type": "product", "category": ["architectural"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Max", "component": ["server/src/modules"],
+      "id": "data-flow",
+      "used": true,
+      "title": "Data flow & interaction",
+      "path": "docs/specs/data-flow.md",
+      "type": "product",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src/modules"
+      ],
       "access": "посилання з README («Потік даних»)",
       "verdict": "deprecated",
       "reason": "Documentation Decay: сценарій замовлення через «Billing Module»; потоки переносяться в docs/sdd.md"
     },
     {
-      "id": "code-style", "used": true, "title": "Code style guide", "path": "docs/specs/code-style-guide.md",
-      "type": "process", "category": ["technical"], "audience": ["developer", "qa"], "gap": ["devops", "business"],
-      "owner": "Max", "component": ["server/src", "client/src"],
+      "id": "code-style",
+      "used": true,
+      "title": "Code style guide",
+      "path": "docs/specs/code-style-guide.md",
+      "type": "process",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src",
+        "client/src"
+      ],
       "access": "посилання з README і pull_request_template",
       "verdict": "update",
       "reason": "Стандарт команди, але розділ тестів застарів: «Unit (Vitest) / E2E (Jest)», а сервер тестується bun test"
     },
     {
-      "id": "explanatory-note", "used": false, "title": "Пояснювальна записка (MVP)", "path": "docs/EXPLANATORY_NOTE.md",
-      "type": "process", "category": ["architectural"], "audience": ["business"], "gap": ["developer", "qa", "devops"],
-      "owner": "Max", "component": ["server/src", "client/src"],
+      "id": "explanatory-note",
+      "used": false,
+      "title": "Пояснювальна записка (MVP)",
+      "path": "docs/EXPLANATORY_NOTE.md",
+      "type": "process",
+      "category": [
+        "architectural"
+      ],
+      "audience": [
+        "business"
+      ],
+      "gap": [
+        "developer",
+        "qa",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src",
+        "client/src"
+      ],
       "access": "немає — навчальна звітність здачі MVP (червень)",
       "verdict": "deprecated",
       "reason": "Документ процесу (знімок на червень 2026): не оновлюється, позначається як історичний, щоб його не сприймали як опис поточної системи"
     },
     {
-      "id": "test-summary", "used": false, "title": "Test Summary Report (MVP)", "path": "docs/TEST_SUMMARY.md",
-      "type": "process", "category": ["technical"], "audience": ["qa", "business"], "gap": ["developer", "devops"],
-      "owner": "Max", "component": ["server/test", "server/src"],
+      "id": "test-summary",
+      "used": false,
+      "title": "Test Summary Report (MVP)",
+      "path": "docs/TEST_SUMMARY.md",
+      "type": "process",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "qa",
+        "business"
+      ],
+      "gap": [
+        "developer",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/test",
+        "server/src"
+      ],
       "access": "немає",
       "verdict": "deprecated",
       "reason": "Документ процесу: 5 сценаріїв і покриття ~20 % на червень; зараз 128 bun-тестів + мутаційні тести ЛР5"
     },
     {
-      "id": "openapi-snapshot", "used": false, "title": "OpenAPI / Swagger / Postman snapshot", "path": "server/docs",
-      "type": "product", "category": ["technical"], "audience": ["developer", "qa"], "gap": ["devops", "business"],
-      "owner": "Max", "component": ["server/src/modules"],
+      "id": "openapi-snapshot",
+      "used": false,
+      "title": "OpenAPI / Swagger / Postman snapshot",
+      "path": "server/docs",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "server/src/modules"
+      ],
       "access": "немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml",
       "verdict": "deprecated",
       "reason": "Статичний експорт від 2026-05-13 не містить прайс-листа і змін ЛР7–8; джерело істини — runtime Swagger"
     },
     {
-      "id": "pr-template", "used": true, "title": "Pull request template", "path": ".github/pull_request_template.md",
-      "type": "process", "category": ["operational"], "audience": ["developer", "qa"], "gap": ["devops", "business"],
-      "owner": "Sofiia", "component": ["server/src", "client/src"],
+      "id": "pr-template",
+      "used": true,
+      "title": "Pull request template",
+      "path": ".github/pull_request_template.md",
+      "type": "process",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops",
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src",
+        "client/src"
+      ],
       "access": "відкривається автоматично при кожному PR на GitHub",
       "verdict": "update",
       "reason": "Чекліст вимагає «Vitest / Jest»; немає пункту «зміна коду = зміна документації»"
     },
     {
-      "id": "ci-hotspots", "used": true, "title": "CI: complexity-hotspots.yml", "path": ".github/workflows/complexity-hotspots.yml",
-      "type": "product", "category": ["operational"], "audience": ["devops", "developer"], "gap": ["qa", "business"],
-      "owner": "Sofiia", "component": ["tools/metrics"],
+      "id": "ci-hotspots",
+      "used": true,
+      "title": "CI: complexity-hotspots.yml",
+      "path": ".github/workflows/complexity-hotspots.yml",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "devops",
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "tools/metrics"
+      ],
       "access": "запускається на кожен push / PR (ЛР7), артефакт hotspots",
       "verdict": "keep",
       "reason": "Актуальна конфігурація-як-документ; описується в docs/isd.md"
     },
     {
-      "id": "lab2-stand", "used": true, "title": "Lab 2 test stand README", "path": "deploy/lab2/README.md",
-      "type": "product", "category": ["operational"], "audience": ["devops", "qa"], "gap": ["developer", "business"],
-      "owner": "Sofiia", "component": ["deploy/lab2", "perf"],
+      "id": "lab2-stand",
+      "used": true,
+      "title": "Lab 2 test stand README",
+      "path": "deploy/lab2/README.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "devops",
+        "qa"
+      ],
+      "gap": [
+        "developer",
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "deploy/lab2",
+        "perf"
+      ],
       "access": "використовувався в ЛР2, ЛР5 (k6, стабільність)",
       "verdict": "keep",
       "reason": "Актуальний; стає описом test-середовища в docs/isd.md"
     },
     {
-      "id": "makefile", "used": true, "title": "Makefile (цілі env-up / prod-up / s3-*)", "path": "Makefile",
-      "type": "product", "category": ["operational"], "audience": ["devops", "developer"], "gap": ["qa", "business"],
-      "owner": "Max", "component": ["deploy"],
+      "id": "makefile",
+      "used": true,
+      "title": "Makefile (цілі env-up / prod-up / s3-*)",
+      "path": "Makefile",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "devops",
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "business"
+      ],
+      "owner": "Max",
+      "component": [
+        "deploy"
+      ],
       "access": "викликається з README Quick Start",
       "verdict": "update",
       "reason": "Виконуваний документ без опису: цілі не пояснені, prod-up не запускає міграції — описати в docs/isd.md"
     },
     {
-      "id": "contributors", "used": true, "title": "CONTRIBUTORS.md", "path": "CONTRIBUTORS.md",
-      "type": "process", "category": ["operational"], "audience": ["business"], "gap": ["developer", "qa", "devops"],
-      "owner": "Max", "component": [],
+      "id": "contributors",
+      "used": true,
+      "title": "CONTRIBUTORS.md",
+      "path": "CONTRIBUTORS.md",
+      "type": "process",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "business"
+      ],
+      "gap": [
+        "developer",
+        "qa",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [],
       "access": "посилання з README («Команда розробки»)",
       "verdict": "keep",
       "reason": "Перелік учасників; джерело для декларації Bus Factor"
     },
     {
-      "id": "design", "used": false, "title": "UI-макети (docs/design/*.png)", "path": "docs/design",
-      "type": "product", "category": ["technical"], "audience": ["business", "developer", "qa"], "gap": ["devops"],
-      "owner": "Max", "component": ["client/src"],
+      "id": "design",
+      "used": false,
+      "title": "UI-макети (docs/design/*.png)",
+      "path": "docs/design",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "business",
+        "developer",
+        "qa"
+      ],
+      "gap": [
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [
+        "client/src"
+      ],
       "access": "немає посилань; оригінали — у Figma",
       "verdict": "deprecated",
       "reason": "Dead Documentation: 25 PNG-експортів без посилань і без дати; клієнт змінювався 54 коміти — UI вже відрізняється"
     },
     {
-      "id": "marketing", "used": false, "title": "Marketing kit (branding, pitch, SWOT)", "path": "docs/marketing_kit",
-      "type": "process", "category": ["technical"], "audience": ["business"], "gap": ["developer", "qa", "devops"],
-      "owner": "Max", "component": [],
+      "id": "marketing",
+      "used": false,
+      "title": "Marketing kit (branding, pitch, SWOT)",
+      "path": "docs/marketing_kit",
+      "type": "process",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "business"
+      ],
+      "gap": [
+        "developer",
+        "qa",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [],
       "access": "немає споживача в інженерній команді",
       "verdict": "deprecated",
       "reason": "Dead Documentation для супроводу: бізнес-матеріали (PDF, відео 2026-06) не стосуються експлуатації системи"
     },
     {
-      "id": "commit-messages", "used": true, "title": "Повідомлення комітів (Conventional Commits)", "kind": "git-log",
-      "type": "process", "category": ["technical"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Sofiia", "component": [],
+      "id": "commit-messages",
+      "used": true,
+      "title": "Повідомлення комітів (Conventional Commits)",
+      "kind": "git-log",
+      "type": "process",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [],
       "access": "git log / git blame при кожному розборі змін",
       "verdict": "keep",
       "reason": "Історичний запис процесу; не редагується"
     },
     {
-      "id": "issue-tracker", "used": true, "title": "Трекер задач (GitHub Issues / PR)", "kind": "issue-refs",
-      "type": "process", "category": ["technical"], "audience": ["developer", "business"], "gap": ["qa", "devops"],
-      "owner": "Max", "component": [],
+      "id": "issue-tracker",
+      "used": true,
+      "title": "Трекер задач (GitHub Issues / PR)",
+      "kind": "issue-refs",
+      "type": "process",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "business"
+      ],
+      "gap": [
+        "qa",
+        "devops"
+      ],
+      "owner": "Max",
+      "component": [],
       "access": "посилання #N у повідомленнях комітів",
       "verdict": "keep",
       "reason": "Документ процесу; використовується лише як посилання на PR"
     },
     {
-      "id": "code-comments", "used": true, "title": "Коментарі та JSDoc у коді", "kind": "comments", "path": "server/src",
-      "type": "product", "category": ["technical"], "audience": ["developer"], "gap": ["qa", "devops", "business"],
-      "owner": "Sofiia", "component": ["server/src"],
+      "id": "code-comments",
+      "used": true,
+      "title": "Коментарі та JSDoc у коді",
+      "kind": "comments",
+      "path": "server/src",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer"
+      ],
+      "gap": [
+        "qa",
+        "devops",
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src"
+      ],
       "access": "читаються разом з кодом",
       "verdict": "keep",
       "reason": "Живуть поруч із кодом і змінюються разом з ним; Lab-коментарі (ЛР5–8) пояснюють рішення"
     },
     {
-      "id": "lab-reports", "used": false, "title": "Звіти ЛР1–9 (lab1…lab9, .docx)", "kind": "local",
-      "type": "process", "category": ["technical", "architectural"], "audience": ["business"], "gap": ["developer", "qa", "devops"],
-      "owner": "Sofiia", "component": [],
+      "id": "lab-reports",
+      "used": false,
+      "title": "Звіти ЛР1–9 (lab1…lab9, .docx)",
+      "kind": "local",
+      "type": "process",
+      "category": [
+        "technical",
+        "architectural"
+      ],
+      "audience": [
+        "business"
+      ],
+      "gap": [
+        "developer",
+        "qa",
+        "devops"
+      ],
+      "owner": "Sofiia",
+      "component": [],
       "access": "здаються викладачу; поза Git (.git/info/exclude)",
       "verdict": "keep",
       "reason": "Документи процесу поза репозиторієм: фіксують стан на дату здачі"

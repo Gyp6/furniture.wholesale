@@ -29,8 +29,8 @@
 * **Константи:** `UPPER_SNAKE_CASE` (наприклад: `MAX_RETRY_COUNT`).
 
 ### 🧪 Тестування
-* **Unit (Vitest):** Файли називаються `*.spec.ts`.
-* **E2E (Jest):** Файли називаються `*.e2e-spec.ts`.
+* **Unit / інтеграційні (bun test):** файли `*.spec.ts` поруч із кодом; запуск `cd server && bun test`.
+* **E2E (Jest, legacy):** файли `*.e2e-spec.ts` у `server/test/`; запуск `bun run test:e2e`.
 
 ---
 
