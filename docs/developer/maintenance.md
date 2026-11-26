@@ -59,6 +59,7 @@ replaced_by: ../architecture/sdd.md   # лише для status: deprecated
 | 2026-11-26 | `README.md`, `docs/sdd.md`, `docs/isd.md` | Sofiia | відновлення після краш-тесту: новий ендпоінт `GET /api/v1/products/price-list/export` (`PriceListExportService`) і новий порядок запуску production (`migrate`) |
 | 2026-11-26 | `docs/handover.md`, `README.md` | Sofiia | пакет передачі знань і декларація Bus Factor |
 | 2026-11-26 | уся база знань | Sofiia | міграція в піраміду MkDocs (ЛР11): owner / status / review_date перенесено у front matter кожної сторінки |
+| 2026-11-26 | `docs/api/*`, ADR-0006, `CHANGELOG.md`, ISD | Sofiia | API-first контракт OpenAPI, Swagger UI, SDK; CI-конвеєр `docs.yml` і DoD docs-or-don't-merge (ЛР11) |
 
 ## Пов'язані документи
 

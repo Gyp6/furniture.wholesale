@@ -9,7 +9,7 @@ generated: tools/docs/doc-audit.mjs
 
 # Documentation Decay Audit — Furniture.Wholesale
 
-> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `0df5893` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
+> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `61713a8` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
 
 **Статус: ✅ PASS — документація актуальна** · decay 0 · dead 0 · вердиктів не виконано 0 · дрейф 0
 
@@ -56,18 +56,18 @@ generated: tools/docs/doc-audit.mjs
 
 | # | Документ | Останнє оновлення | Вік, днів | Клас | Комітів документа | Комітів коду (усього) | Комітів коду після оновлення | Вхідні посилання | Згадки за 30 днів | Свідчення використання | Споживач |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 10 | 90 | 1 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
-| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 2 | 47 | 0 | 0 | 0 | посилання з README («Карта документації»), ISD, ADR | так |
-| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 2 | 22 | 0 | 0 | 0 | посилання з README і SDD | так |
-| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 3 | — | — | 1 | 1 | посилання з README і SDD | так |
+| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 11 | 90 | 0 | 10 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
+| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 3 | 47 | 0 | 0 | 0 | посилання з README («Карта документації»), ISD, ADR | так |
+| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 3 | 23 | 0 | 0 | 0 | посилання з README і SDD | так |
+| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 4 | — | — | 2 | 1 | посилання з README і SDD | так |
 | 5 | Матриця покриття аудиторій | 2026-11-26 | 0 | fresh | 2 | — | — | 0 | 1 | ЛР10, перевірка паспорта | так |
-| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 1 | — | — | 0 | 0 | посилання з README, PR template, CI docs-gate | так |
-| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 5 | 3 | 2 | 1 | запускається на кожен push / PR | так |
-| 8 | Handover package + Bus Factor | 2026-11-26 | 0 | fresh | 1 | — | — | 0 | 0 | посилання з README («Карта документації»), ISD | так |
-| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-26 | 0 | fresh | 2 | 47 | 0 | 2 | 0 | навігація сайту MkDocs, README | так |
-| 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 6 | 1 | Swagger UI на сайті MkDocs, SDK, контрактний тест | так |
+| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 2 | — | — | 0 | 0 | посилання з README, PR template, CI docs-gate | так |
+| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 6 | 4 | 2 | 1 | запускається на кожен push / PR | так |
+| 8 | Handover package + Bus Factor | 2026-11-26 | 0 | fresh | 2 | — | — | 0 | 0 | посилання з README («Карта документації»), ISD | так |
+| 9 | API Docs: каталог маршрутів (рівень 3) | 2026-11-26 | 0 | fresh | 3 | 47 | 0 | 2 | 0 | навігація сайту MkDocs, README | так |
+| 10 | OpenAPI-контракт публічного API (SSOT, рівень 3) | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 10 | 1 | Swagger UI на сайті MkDocs, SDK, контрактний тест | так |
 | 11 | Developer Docs (рівень 2) | 2026-11-26 | 0 | fresh | 1 | — | — | 1 | 0 | навігація сайту MkDocs, README | так |
-| 12 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 0 | fresh | 2 | 17 | 0 | 4 | 1 | CI docs.yml, локальна збірка | так |
+| 12 | MkDocs: конфігурація сайту бази знань | 2026-11-26 | 0 | fresh | 2 | 18 | 1 | 7 | 1 | CI docs.yml, локальна збірка | так |
 | 13 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
 | 14 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
 | 15 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 1 | 50 | 1 | 1 | 0 | немає посилань з README чи інших документів | так |
@@ -75,7 +75,7 @@ generated: tools/docs/doc-audit.mjs
 | 17 | API contract & specification | 2026-11-26 | 0 | fresh | 1 | 47 | 1 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
 | 18 | Data contracts specification | 2026-11-26 | 0 | fresh | 1 | 41 | 0 | 1 | 0 | немає посилань | так |
 | 19 | Data flow & interaction | 2026-11-26 | 0 | fresh | 1 | 39 | 0 | 1 | 0 | посилання з README («Потік даних») | так |
-| 20 | Code style guide | 2026-11-26 | 0 | fresh | 1 | 88 | 1 | 1 | 0 | посилання з README і pull_request_template | так |
+| 20 | Code style guide | 2026-11-26 | 0 | fresh | 2 | 88 | 0 | 1 | 0 | посилання з README і pull_request_template | так |
 | 21 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 1 | 88 | 1 | 1 | 0 | немає — навчальна звітність здачі MVP (червень) | так |
 | 22 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 1 | 51 | 1 | 1 | 0 | немає | так |
 | 23 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
@@ -84,9 +84,9 @@ generated: tools/docs/doc-audit.mjs
 | 26 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 5 | 2 | 2 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
 | 27 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 12 | 2 | 5 | 2 | викликається з README Quick Start | так |
 | 28 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 3 | 0 | посилання з README («Команда розробки») | так |
-| 29 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 3 | 54 | 0 | 1 | 0 | немає посилань; оригінали — у Figma | так |
-| 30 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 5 | — | — | 1 | 0 | немає споживача в інженерній команді | так |
-| 31 | Повідомлення комітів (Conventional Commits) — 108/155 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 155 | — | — | — | 33 | git log / git blame при кожному розборі змін | так |
+| 29 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 3 | 54 | 0 | 2 | 0 | немає посилань; оригінали — у Figma | так |
+| 30 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 5 | — | — | 2 | 0 | немає споживача в інженерній команді | так |
+| 31 | Повідомлення комітів (Conventional Commits) — 109/156 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 156 | — | — | — | 34 | git log / git blame при кожному розборі змін | так |
 | 32 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
 | 33 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
 | 34 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
@@ -186,41 +186,42 @@ generated: tools/docs/doc-audit.mjs
 
 ## 7. Лог команд Git CLI (перші рядки виводу)
 
-```
+```text
 $ git rev-parse --short HEAD
-  0df5893
+  61713a8
 $ git log -1 --format=%cs -- README.md
   2026-11-26
 $ git log --oneline -- README.md
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  91b5a69 docs(handover): knowledge transfer package and bus factor declaration
-  … (10 рядків)
+  … (11 рядків)
 $ git log -1 --format=%h -- README.md
-  5f83b26
+  61713a8
 $ git log --oneline -- server/src client/src deploy
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (90 рядків)
-$ git log --oneline 5f83b26..HEAD -- server/src client/src deploy
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+$ git log --oneline 61713a8..HEAD -- server/src client/src deploy
+  (порожньо)
 $ git grep -l -F README.md -- :!docs/audit :!tools/docs :!README.md
   .github/CODEOWNERS
-  docs/architecture/adr/0004-documentation-as-code.md
-  … (8 рядків)
+  .github/workflows/docs.yml
+  … (10 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=README.md
   (порожньо)
 $ git log -1 --format=%cs -- docs/architecture/sdd.md
   2026-11-26
 $ git log --oneline -- docs/architecture/sdd.md
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/architecture/sdd.md
-  0df5893
+  61713a8
 $ git log --oneline -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (47 рядків)
-$ git log --oneline 0df5893..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+$ git log --oneline 61713a8..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
   (порожньо)
 $ git grep -l -F docs/architecture/sdd.md -- :!docs/audit :!tools/docs :!docs/architecture/sdd.md
   (порожньо)
@@ -229,15 +230,16 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/architecture/isd.md
   2026-11-26
 $ git log --oneline -- docs/architecture/isd.md
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/architecture/isd.md
-  0df5893
+  61713a8
 $ git log --oneline -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  6ac684c docs(audit): simulate documentation decay, FAIL
-  … (22 рядків)
-$ git log --oneline 0df5893..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (23 рядків)
+$ git log --oneline 61713a8..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
   (порожньо)
 $ git grep -l -F docs/architecture/isd.md -- :!docs/audit :!tools/docs :!docs/architecture/isd.md
   (порожньо)
@@ -246,12 +248,13 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/architecture/adr
   2026-11-26
 $ git log --oneline -- docs/architecture/adr
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (3 рядків)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (4 рядків)
 $ git log -1 --format=%h -- docs/architecture/adr
-  0df5893
+  61713a8
 $ git grep -l -F docs/architecture/adr -- :!docs/audit :!tools/docs :!docs/architecture/adr
+  .markdownlint-cli2.yaml
   CHANGELOG.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architecture/adr
   fffda63 docs(architecture): deliver design and infrastructure passport
@@ -269,9 +272,10 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/developer/maintenance.md
   2026-11-26
 $ git log --oneline -- docs/developer/maintenance.md
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/maintenance.md
-  5f83b26
+  61713a8
 $ git grep -l -F docs/developer/maintenance.md -- :!docs/audit :!tools/docs :!docs/developer/maintenance.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/maintenance.md
@@ -283,13 +287,13 @@ $ git log --oneline -- .github/workflows/docs-gate.yml
 $ git log -1 --format=%h -- .github/workflows/docs-gate.yml
   bbdc08a
 $ git log --oneline -- tools/docs
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (5 рядків)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (6 рядків)
 $ git log --oneline bbdc08a..HEAD -- tools/docs
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (3 рядків)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (4 рядків)
 $ git grep -l -F .github/workflows/docs-gate.yml -- :!docs/audit :!tools/docs :!.github/workflows/docs-gate.yml
   docs/architecture/isd.md
   docs/developer/maintenance.md
@@ -298,9 +302,10 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=.github/workflo
 $ git log -1 --format=%cs -- docs/developer/handover.md
   2026-11-26
 $ git log --oneline -- docs/developer/handover.md
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/handover.md
-  5f83b26
+  61713a8
 $ git grep -l -F docs/developer/handover.md -- :!docs/audit :!tools/docs :!docs/developer/handover.md
   (порожньо)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/handover.md
@@ -308,15 +313,16 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- docs/api/index.md
   2026-11-26
 $ git log --oneline -- docs/api/index.md
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/api/index.md
-  0df5893
+  61713a8
 $ git log --oneline -- server/src/modules server/src/core
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (47 рядків)
-$ git log --oneline 0df5893..HEAD -- server/src/modules server/src/core
+$ git log --oneline 61713a8..HEAD -- server/src/modules server/src/core
   (порожньо)
 $ git grep -l -F docs/api/index.md -- :!docs/audit :!tools/docs :!docs/api/index.md
   .spectral.yaml
@@ -326,21 +332,21 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/api/index.
 $ git log -1 --format=%cs -- docs/api/openapi.yaml
   2026-11-26
 $ git log --oneline -- docs/api/openapi.yaml
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git log -1 --format=%h -- docs/api/openapi.yaml
-  0df5893
+  b3fb89a
 $ git log --oneline -- server/src/modules/catalog server/src/core
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (39 рядків)
-$ git log --oneline 0df5893..HEAD -- server/src/modules/catalog server/src/core
+$ git log --oneline b3fb89a..HEAD -- server/src/modules/catalog server/src/core
   (порожньо)
 $ git grep -l -F docs/api/openapi.yaml -- :!docs/audit :!tools/docs :!docs/api/openapi.yaml
+  .github/workflows/docs.yml
   .spectral.yaml
-  CHANGELOG.md
-  … (6 рядків)
+  … (10 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/api/openapi.yaml
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git log -1 --format=%cs -- docs/developer/index.md
   2026-11-26
 $ git log --oneline -- docs/developer/index.md
@@ -354,20 +360,20 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/
 $ git log -1 --format=%cs -- mkdocs.yml
   2026-11-26
 $ git log --oneline -- mkdocs.yml
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- mkdocs.yml
-  0df5893
+  b3fb89a
 $ git log --oneline -- docs
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (17 рядків)
-$ git log --oneline 0df5893..HEAD -- docs
-  (порожньо)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (18 рядків)
+$ git log --oneline b3fb89a..HEAD -- docs
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
 $ git grep -l -F mkdocs.yml -- :!docs/audit :!tools/docs :!mkdocs.yml
   .github/CODEOWNERS
-  docs/archive/index.md
-  … (4 рядків)
+  .github/workflows/docs.yml
+  … (7 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=mkdocs.yml
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%cs -- docs/archive/SAD-001-internal-view.md
@@ -377,11 +383,11 @@ $ git log --oneline -- docs/archive/SAD-001-internal-view.md
 $ git log -1 --format=%h -- docs/archive/SAD-001-internal-view.md
   5f83b26
 $ git log --oneline -- server/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (50 рядків)
 $ git log --oneline 5f83b26..HEAD -- server/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/SAD-001-internal-view.md -- :!docs/audit :!tools/docs :!docs/archive/SAD-001-internal-view.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/SAD-001-internal-view.md
@@ -403,7 +409,7 @@ $ git log --oneline -- docs/archive/api-contract-specification.md
 $ git log -1 --format=%h -- docs/archive/api-contract-specification.md
   5f83b26
 $ git log --oneline 5f83b26..HEAD -- server/src/modules server/src/core
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/api-contract-specification.md -- :!docs/audit :!tools/docs :!docs/archive/api-contract-specification.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/api-contract-specification.md
@@ -443,15 +449,16 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/da
 $ git log -1 --format=%cs -- docs/developer/code-style.md
   2026-11-26
 $ git log --oneline -- docs/developer/code-style.md
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/developer/code-style.md
-  5f83b26
+  61713a8
 $ git log --oneline -- server/src client/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (88 рядків)
-$ git log --oneline 5f83b26..HEAD -- server/src client/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+$ git log --oneline 61713a8..HEAD -- server/src client/src
+  (порожньо)
 $ git grep -l -F docs/developer/code-style.md -- :!docs/audit :!tools/docs :!docs/developer/code-style.md
   .github/CODEOWNERS
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/developer/code-style.md
@@ -462,6 +469,8 @@ $ git log --oneline -- docs/archive/EXPLANATORY_NOTE.md
   5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
 $ git log -1 --format=%h -- docs/archive/EXPLANATORY_NOTE.md
   5f83b26
+$ git log --oneline 5f83b26..HEAD -- server/src client/src
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/EXPLANATORY_NOTE.md -- :!docs/audit :!tools/docs :!docs/archive/EXPLANATORY_NOTE.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/EXPLANATORY_NOTE.md
@@ -473,11 +482,11 @@ $ git log --oneline -- docs/archive/TEST_SUMMARY.md
 $ git log -1 --format=%h -- docs/archive/TEST_SUMMARY.md
   5f83b26
 $ git log --oneline -- server/test server/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (51 рядків)
 $ git log --oneline 5f83b26..HEAD -- server/test server/src
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
 $ git grep -l -F docs/archive/TEST_SUMMARY.md -- :!docs/audit :!tools/docs :!docs/archive/TEST_SUMMARY.md
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/archive/TEST_SUMMARY.md
@@ -532,11 +541,11 @@ $ git log --oneline -- deploy/lab2/README.md
 $ git log -1 --format=%h -- deploy/lab2/README.md
   6c78e18
 $ git log --oneline -- deploy/lab2 perf
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   e75e28f build(metrics): protect measurements from environment noise
   … (5 рядків)
 $ git log --oneline 6c78e18..HEAD -- deploy/lab2 perf
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   e75e28f build(metrics): protect measurements from environment noise
 $ git grep -l -F deploy/lab2/README.md -- :!docs/audit :!tools/docs :!deploy/lab2/README.md
   docs/architecture/audience-coverage.md
@@ -552,11 +561,11 @@ $ git log --oneline -- Makefile
 $ git log -1 --format=%h -- Makefile
   fffda63
 $ git log --oneline -- deploy
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (12 рядків)
 $ git log --oneline fffda63..HEAD -- deploy
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
   6ac684c docs(audit): simulate documentation decay, FAIL
 $ git grep -l -F Makefile -- :!docs/audit :!tools/docs :!Makefile
   docs/architecture/adr/0004-documentation-as-code.md
@@ -594,6 +603,7 @@ $ git log --oneline -- client/src
 $ git log --oneline 5f83b26..HEAD -- client/src
   (порожньо)
 $ git grep -l -F docs/design -- :!docs/audit :!tools/docs :!docs/design
+  .markdownlint-cli2.yaml
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/design
   (порожньо)
@@ -606,19 +616,20 @@ $ git log --oneline -- docs/marketing_kit
 $ git log -1 --format=%h -- docs/marketing_kit
   5f83b26
 $ git grep -l -F docs/marketing_kit -- :!docs/audit :!tools/docs :!docs/marketing_kit
+  .markdownlint-cli2.yaml
   docs/archive/index.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/marketing_kit
   (порожньо)
 $ git log --oneline
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (155 рядків)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (156 рядків)
 $ git log -1 --format=%cs
   2026-11-26
 $ git log --oneline "--since=30 days ago"
-  0df5893 docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
-  5f83b26 docs(kb): four-level documentation pyramid, MkDocs Material and Obsidian knowledge base
-  … (33 рядків)
+  61713a8 docs(ci): documentation pipeline with markdownlint, Spectral, strict build and GitHub Pages
+  b3fb89a docs(api): API-first OpenAPI contract, Spectral, Swagger UI, SDK and contract test
+  … (34 рядків)
 $ git log --oneline --grep=#[0-9]
   91962b8 Merge pull request #24 from Gyp6/dev
   3127dff Merge pull request #23 from Gyp6/dev

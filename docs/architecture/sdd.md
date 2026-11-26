@@ -74,12 +74,14 @@ C4Component
 Для кожного компонента: відповідальність → з ким взаємодіє → де розгортається (ISD).
 
 ### 3.1 Web App — `client/`
+
 - **Відповідальність:** публічний каталог, кабінети (CRM) покупця і постачальника, форми бандлів і замовлень.
 - **Взаємодіє:** з [API](#32-api--server) через REST `/api/v1/*` (проксі Next.js, змінна `BACKEND_URL`); з [Object Storage](#35-object-storage) — завантаження файлів за presigned URL.
 - **Стек:** Next.js 16, TanStack Query / Form, Zustand, Tailwind 4, shadcn/ui.
 - **Розгортання:** [ISD §2, сервіс `frontend`](isd.md#2-топологія-розгортання).
 
 ### 3.2 API — `server/`
+
 Модульний моноліт ([ADR-0001](adr/0001-modular-monolith.md)): модулі спілкуються викликами в пам'яті, кожен має шари `application` / `domain` / `infrastructure/api`.
 
 | Модуль | Відповідальність | Ключові класи | Взаємодіє з |
@@ -97,15 +99,19 @@ C4Component
 - **Розгортання:** [ISD §2, сервіс `backend`](isd.md#2-топологія-розгортання); змінні середовища — [ISD §3](isd.md#3-середовища-і-змінні).
 
 ### 3.3 PostgreSQL
+
 Основне сховище з ACID-транзакціями для замовлень ([ADR-0002](adr/0002-postgresql-prisma-data-store.md)). Схема — `schema.prisma`, 8 міграцій. Розгортання і бекап — [ISD §4, §6](isd.md#4-сховища-даних).
 
 ### 3.4 Redis
+
 Сесії Better Auth, OTP-коди, кеш, черга BullMQ для листів. Дані відтворювані — [ISD §6](isd.md#6-моніторинг-і-резервне-копіювання).
 
 ### 3.5 Object Storage
+
 S3-сумісне сховище (LocalStack у dev). Клієнт завантажує файли напряму за presigned URL від `S3Service`. [ISD §4](isd.md#4-сховища-даних).
 
 ### 3.6 Зовнішні системи
+
 - **НБУ API** — курс USD→UAH для прайс-листа; таймаут 500 мс, 3 спроби, fallback на останній відомий курс або на USD з `degraded: true` ([ADR-0003](adr/0003-resilient-fx-integration.md)).
 - **Resend** — листи (OTP, підтвердження і статуси замовлень) через чергу BullMQ.
 - **Google OAuth2** — вхід через Better Auth.
@@ -168,6 +174,7 @@ erDiagram
 - Ціни зберігаються в USD; `OrderItem` фіксує знімок ціни, назви і SKU на момент покупки. `BundleItem` може містити товар або вкладений бандл; бандл може бути fork-ом іншого.
 
 ## 5. API-контракти
+
 Каталог усіх маршрутів з доступом і контролерами, формат помилок і аутентифікація — на рівні **API Docs**: [docs/api](../api/index.md). Тут SDD фіксує лише архітектурне правило: контракти між модулями — інтерфейси і DI-токени, а не прямі імпорти класів.
 
 **Внутрішні контракти між модулями (ЛР8, DI-токени):** `ORDER_PLACEMENT`, `ORDER_QUERIES`, `ORDER_STATUS_WORKFLOW`, `SUB_ORDER_TRANSITIONS` — інтерфейси, які інжектить `OrderController`; `ORDER_REPOSITORY`, `PRODUCT_REPOSITORY`, `BUNDLE_READER`, `STOCK_LEDGER` — порти доступу до даних.

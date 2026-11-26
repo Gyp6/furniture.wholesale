@@ -13,6 +13,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)
+[![Docs](https://github.com/Gyp6/furniture.wholesale/actions/workflows/docs.yml/badge.svg)](https://github.com/Gyp6/furniture.wholesale/actions/workflows/docs.yml)
 
 </div>
 
@@ -49,6 +50,21 @@ cd client && bun run dev                                                 # Web :
 | 4. Architecture Docs | Чому система влаштована саме так? | [`docs/architecture/`](docs/architecture/index.md) — SDD, ISD, ADR |
 
 Локальний перегляд сайту: `docker build -t gyp6-docs -f tools/docs-site/Dockerfile docs && docker run --rm -p 8000:8000 -v "${PWD}:/repo" gyp6-docs serve -a 0.0.0.0:8000`.
+
+### Definition of Done документації
+
+Кожен PR проходить ворота `.github/workflows/docs.yml`; червоний крок — злиття заборонене (**docs-or-don't-merge**, чек-лист — [CONTRIBUTING](docs/developer/CONTRIBUTING.md#definition-of-done-docs-or-dont-merge)).
+
+| Ворота | Інструмент | Критерій проходження | Локально |
+| --- | --- | --- | --- |
+| Контракт API | Spectral (`.spectral.yaml`) | 0 errors у `docs/api/openapi.yaml` | `npx @stoplight/spectral-cli lint docs/api/openapi.yaml` |
+| Дрейф контракту | `openapi.contract.spec.ts` | відповіді контролерів валідні за схемами контракту | `cd server && bun test openapi.contract` |
+| Стиль Markdown | markdownlint-cli2 | 0 errors | `npx markdownlint-cli2` |
+| Цілісність сайту | `mkdocs build --strict` | 0 warnings: немає мертвих посилань, якорів, сторінок поза навігацією | див. «Локальний перегляд» вище |
+| Цикл перегляду | `tools/docs/review-audit.mjs` | немає сторінок із простроченим `review_date` | `node tools/docs/review-audit.mjs` |
+| Актуальність | `tools/docs/doc-audit.mjs` | маршрути, контракт, ISD і паспорти сторінок відповідають коду | `node tools/docs/doc-audit.mjs` |
+
+Історія версій контракту і документації — [CHANGELOG.md](CHANGELOG.md).
 
 ## 📄 Ліцензія і команда
 

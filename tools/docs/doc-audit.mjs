@@ -195,7 +195,7 @@ regime.forEach(r => md.push(`| \`${r.doc}\` | ${r.owner} | ${r.status} | ${r.rev
 md.push('', '## 6. Матриця вердиктів', '', '| # | Документ | Вердикт | Обґрунтування | Виконано |', '|---:|---|---|---|---|');
 rows.forEach((r, i) => md.push(`| ${i + 1} | ${r.title} | **${VERD[r.verdict]}** | ${r.reason} | ${r.verdictApplied ? '✅' : '⏳'} |`));
 
-md.push('', '## 7. Лог команд Git CLI (перші рядки виводу)', '', '```');
+md.push('', '## 7. Лог команд Git CLI (перші рядки виводу)', '', '```text');
 const shown = new Set();
 for (const { cmd, out } of cliLog) {
   if (shown.has(cmd)) continue;

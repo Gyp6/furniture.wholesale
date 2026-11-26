@@ -5,12 +5,14 @@
 ## [API 1.1.0] — 2026-11-26
 
 ### Added
+
 - `GET /api/v1/products/price-list/export` (`exportPriceListCsv`) — вивантаження прайс-листа в CSV для Excel / 1C (ЛР8) із заголовками `X-FX-Source`, `X-Degraded`.
 - Поля `rateSource`, `degraded`, `fxAttempts` у `PriceList` — ознака м'якої деградації при збої НБУ (краш-тест ЛР10, [ADR-0003](docs/architecture/adr/0003-resilient-fx-integration.md)).
 
 ## [API 1.0.0] — 2026-11-26
 
 ### Added
+
 - Перша версія контракту API-first ([ADR-0006](docs/architecture/adr/0006-api-first-openapi-contract.md)): `getHealth`, `getDbHealth`, `getPriceList`, `getProductById`; єдина схема помилки `ApiError`.
 
 ## Документація

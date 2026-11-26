@@ -92,12 +92,13 @@ PostgreSQL у dev — локальний сервер або контейнер;
 
 ## 5. CI/CD і Quality Gates
 
-**GitHub Actions:** `.github/workflows/complexity-hotspots.yml` (ЛР7) і `.github/workflows/docs-gate.yml` (ЛР10).
+**GitHub Actions:** `.github/workflows/complexity-hotspots.yml` (ЛР7), `.github/workflows/docs-gate.yml` (ЛР10) і `.github/workflows/docs.yml` (ЛР11).
 
 | Тригер | Стадії | Результат |
 |---|---|---|
 | **Complexity & Hotspots** — `push`, `pull_request`, `workflow_dispatch` | checkout з повною історією → Lizard 1.25.0 (pinned) → churn з `git log` → `tools/metrics/hotspots.py` | артефакт `complexity-report`, звіт у Step Summary |
 | **Docs Gate** (`.github/workflows/docs-gate.yml`, ЛР10) — `push`, `pull_request`, `workflow_dispatch` | checkout з повною історією → Node 22 → `tools/docs/docs-gate.mjs --base <база PR>` → `tools/docs/doc-audit.mjs` | ❌ блокує зміну коду / compose / CI без оновлення SDD / ISD / README; артефакт `doc-audit` |
+| **Docs** (`.github/workflows/docs.yml`, ЛР11) — `push` / `pull_request` зі змінами `docs/`, `mkdocs.yml`, README, контракту або `server/src`, `workflow_dispatch` | checkout з повною історією → Python 3.13 + `docs/requirements.txt` → markdownlint → Spectral → `review-audit.mjs` → `doc-audit.mjs` → контрактний тест (Bun) → TypeDoc → `mkdocs build --strict` → `upload-pages-artifact` → `deploy-pages` (гілки `main`, `lab11-dac`) | ❌ будь-яке попередження strict-збірки, помилка Spectral / markdownlint, прострочений `review_date` або дрейф контракту блокують злиття; сайт — <https://gyp6.github.io/furniture.wholesale/> (середовище `github-pages`) |
 
 **Локальні ворота якості (запускаються розробником перед злиттям):**
 
@@ -116,6 +117,7 @@ PostgreSQL у dev — локальний сервер або контейнер;
 ## 6. Моніторинг і резервне копіювання
 
 **Моніторинг:**
+
 - `GET /api/v1/health` — процес живий; `GET /api/v1/db-health` — з'єднання з PostgreSQL; `GET /api/v1/auth/ok` — Better Auth.
 - Заголовки `X-Degraded: fx`, `X-FX-Source`, `X-FX-Attempts` на прайс-листі — сигнал деградації інтеграції з НБУ (ЛР2).
 - Логи — `LoggingInterceptor` / `LoggingPlugin` у stdout контейнера: `docker logs backend`.

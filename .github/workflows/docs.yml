@@ -1,0 +1,121 @@
+# Lab 11 — Documentation as Code pipeline: lint → contract → strict build → GitHub Pages.
+# Any red step blocks the merge (docs-or-don't-merge, docs/developer/CONTRIBUTING.md).
+name: Docs
+
+on:
+  push:
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "CHANGELOG.md"
+      - ".spectral.yaml"
+      - ".markdownlint-cli2.yaml"
+      - "tools/docs/**"
+      - "tools/docs-site/**"
+      - "server/src/**"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "CHANGELOG.md"
+      - ".spectral.yaml"
+      - ".markdownlint-cli2.yaml"
+      - "tools/docs/**"
+      - "tools/docs-site/**"
+      - "server/src/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, contract and strict build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      DISABLE_MKDOCS_2_WARNING: "true"
+      NO_MKDOCS_2_WARNING: "1"
+    steps:
+      - name: Checkout (full history — page dates come from git log)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+
+      - name: Install MkDocs Material and plugins (pinned)
+        run: pip install -r docs/requirements.txt
+
+      - name: Markdown lint (markdownlint-cli2)
+        run: npx -y markdownlint-cli2@0.18.1
+
+      - name: OpenAPI lint (Spectral, 0 errors)
+        run: npx -y @stoplight/spectral-cli@6.17.1 lint docs/api/openapi.yaml --ruleset .spectral.yaml --fail-severity error
+
+      - name: Review cycle (overdue review_date)
+        run: node tools/docs/review-audit.mjs --md "$RUNNER_TEMP/review.md"
+
+      - name: Documentation currency (routes, contract, ISD, passports)
+        run: node tools/docs/doc-audit.mjs --out "$RUNNER_TEMP/DOC_AUDIT.md"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Contract drift (controllers vs openapi.yaml)
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci   # prisma generate only, no database is opened
+        run: |
+          bun install --frozen-lockfile
+          bunx prisma generate
+          bun test src/core/infrastructure/api/openapi.contract.spec.ts
+
+      - name: Code reference (TypeDoc)
+        run: npx -y typedoc@0.28 --options tools/docs-site/typedoc.json
+
+      - name: Build site (mkdocs build --strict)
+        run: mkdocs build --strict --site-dir site
+
+      - name: Job summary
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          echo "Site URL: https://gyp6.github.io/furniture.wholesale/" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab11-dac')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -60,6 +60,7 @@ tags: [developer, ops]
 | order | 10 | 3 | 2 | Sofiia, Max | 50 % | 🟢 LOW |
 
 **Темні зони (знання є лише в голові однієї людини і ніде не записані):**
+
 - доступ і конфігурація production VPS (SSH-ключ, reverse proxy, `env/.env.api`, `env/.env.web`) — лише Max;
 - ручний бекап PostgreSQL на VPS ([ISD §6](../architecture/isd.md#6-моніторинг-і-резервне-копіювання)) — лише Max, без перевіреного відновлення;
 - налаштування Better Auth / Google OAuth (callback URL, ключі) — лише Max;

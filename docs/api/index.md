@@ -11,7 +11,7 @@ tags: [api]
 - **Префікс і версія:** `/api`, версія в URI — `v1`, тобто всі маршрути мають вигляд `/api/v1/...`.
 - **Формат помилок:** стандартна відповідь NestJS `{ "statusCode": 404, "message": "...", "error": "Not Found" }`; у помилках валідації `message` — масив рядків.
 - **Аутентифікація:** Better Auth — сесія в HttpOnly cookie; вхід через e-mail + пароль або Google OAuth2, верифікація e-mail OTP-кодом; дозволи — CASL за ролями `RETAILER`, `DESIGNER`, `HORECA`, `SUPPLIER`, `ADMIN`.
-- **Контракт (API-first, SSOT):** [`openapi.yaml`](openapi.yaml) — OpenAPI 3.0.3, версія `1.1.0` (SemVer), рішення — [[0006-api-first-openapi-contract|ADR-0006]]. З нього рендериться [[reference|Swagger UI з Try it out]] і генерується [[sdk|клієнтський SDK]].
+- **Контракт (API-first, SSOT):** [`openapi.yaml`](openapi.yaml) — OpenAPI 3.0.3, версія `1.1.0` (SemVer), рішення — [[0006-api-first-openapi-contract|ADR-0006]]. З нього рендериться [Swagger UI з Try it out](reference.md) і генерується [клієнтський SDK](sdk.md).
 - **Службова довідка розробника:** Swagger UI `http://localhost:4200/docs/swagger`, Scalar `http://localhost:4200/docs/scalar` — генеруються з декораторів коду (code-first) і охоплюють *усі* маршрути, але не є контрактом: обіцянка клієнтам — лише `openapi.yaml`.
 - **Проксі фронтенду:** запити Web App на `/api/v1/*` перенаправляються на `BACKEND_URL`.
 

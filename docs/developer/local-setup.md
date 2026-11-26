@@ -33,20 +33,21 @@ tags: [developer, ops]
 | **Infrastructure** | Docker         | Latest  | Контейнеризація               |
 |                    | Docker Compose | Latest  | Оркестрація контейнерів       |
 
-
 ## Вимоги до середовища
 
 ### Системні вимоги (Hardware)
-*   **Оперативна пам'ять (RAM):** Мінімум 4 GB (рекомендовано 8 GB або більше)
-*   **Процесор (CPU):** 2 ядра або більше (рекомендовано 4 ядра)
-*   **Дисковий простір:** ~5 GB вільного місця (з урахуванням Docker образів)
+
+- **Оперативна пам'ять (RAM):** Мінімум 4 GB (рекомендовано 8 GB або більше)
+- **Процесор (CPU):** 2 ядра або більше (рекомендовано 4 ядра)
+- **Дисковий простір:** ~5 GB вільного місця (з урахуванням Docker образів)
 
 ### Обов'язкове програмне забезпечення
-*   **Node.js**: `24.x` або вище
-*   **bun**: `1.3.x` або вище (використовується для управління залежностями та запуску)
-*   **Docker**: `24.x.x` або вище
-*   **Docker Compose**: `2.x.x` або вище
-*   **Git**: `2.x.x` або вище
+
+- **Node.js**: `24.x` або вище
+- **bun**: `1.3.x` або вище (використовується для управління залежностями та запуску)
+- **Docker**: `24.x.x` або вище
+- **Docker Compose**: `2.x.x` або вище
+- **Git**: `2.x.x` або вище
 
 ### Перевірка встановлених версій
 
@@ -59,9 +60,10 @@ git --version
 ```
 
 ### Опціонально
-*   **Postman**: Для ручного тестування API
-*   **PgAdmin**: Для графічного керування PostgreSQL (вже вбудований у `docker-compose.prod.yaml`)
-*   **VS Code**: Рекомендовано з розширеннями ESLint, Prettier, Prisma, Tailwind CSS.
+
+- **Postman**: Для ручного тестування API
+- **PgAdmin**: Для графічного керування PostgreSQL (вже вбудований у `docker-compose.prod.yaml`)
+- **VS Code**: Рекомендовано з розширеннями ESLint, Prettier, Prisma, Tailwind CSS.
 
 ## Покроковий запуск
 
@@ -142,12 +144,13 @@ cd client && bun run dev
 ### Перевірка здоров'я (Health Check)
 
 Коли додаток успішно запущено, сервіси доступні за адресами:
-*   **Next.js Frontend:** [http://localhost:3000](http://localhost:3000)
-*   **NestJS Backend API:** [http://localhost:4200/api](http://localhost:4200/api)
-*   **Swagger API Docs:** [http://localhost:4200/docs/swagger](http://localhost:4200/docs/swagger)
-*   **Scalar API Reference:** [http://localhost:4200/docs/scalar](http://localhost:4200/docs/scalar)
-*   **PostgreSQL Port:** `5432` (доступи вказані у вашому `.env`)
-*   **Redis Port:** `6379`
+
+- **Next.js Frontend:** [http://localhost:3000](http://localhost:3000)
+- **NestJS Backend API:** [http://localhost:4200/api](http://localhost:4200/api)
+- **Swagger API Docs:** [http://localhost:4200/docs/swagger](http://localhost:4200/docs/swagger)
+- **Scalar API Reference:** [http://localhost:4200/docs/scalar](http://localhost:4200/docs/scalar)
+- **PostgreSQL Port:** `5432` (доступи вказані у вашому `.env`)
+- **Redis Port:** `6379`
 
 ---
 
@@ -220,7 +223,7 @@ bunx prisma migrate status
 
 ## Структура репозиторію
 
-```
+```text
 furniture.wholesale/
 ├── client/                          # Next.js фронтенд
 │   ├── app/                         # Next.js App Router (сторінки та макети)
