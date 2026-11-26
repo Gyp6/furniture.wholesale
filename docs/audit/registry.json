@@ -182,6 +182,28 @@
       "reason": "Автоматичне правило «зміна коду = зміна документації»"
     },
     {
+      "id": "handover",
+      "used": true,
+      "title": "Handover package + Bus Factor",
+      "path": "docs/handover.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "newcomer",
+        "developer",
+        "devops",
+        "business"
+      ],
+      "gap": [],
+      "owner": "Sofiia",
+      "component": [],
+      "access": "посилання з README («Карта документації»), ISD",
+      "verdict": "keep",
+      "reason": "Пакет передачі знань: реєстр документів, онбординг, Bus Factor"
+    },
+    {
       "id": "server-readme",
       "used": false,
       "title": "server/README.md",

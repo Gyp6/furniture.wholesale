@@ -30,6 +30,7 @@
     "economics:effort": "node tools/economics/git-effort.mjs",
     "docs:audit": "node tools/docs/doc-audit.mjs",
     "docs:gate": "node tools/docs/docs-gate.mjs",
+    "docs:bus-factor": "node tools/docs/bus-factor.mjs",
     "metrics:hotspots": "docker compose -f tools/metrics/docker-compose.yaml run --rm --entrypoint python lizard tools/metrics/hotspots.py --out reports/complexity"
   },
   "repository": {

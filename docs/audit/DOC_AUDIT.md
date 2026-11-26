@@ -1,6 +1,6 @@
 # Documentation Decay Audit — Furniture.Wholesale
 
-> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `1dd17f2` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
+> Згенеровано: `node tools/docs/doc-audit.mjs` · HEAD `523f086` · дата аудиту 2026-11-26 · пороги: > 90 днів підозрілий, > 180 днів застарілий, > 20 комітів коду без оновлення документа = дрейф
 
 **Статус: ✅ PASS — документація актуальна** · decay 0 · dead 0 · вердиктів не виконано 0 · дрейф 0
 
@@ -15,62 +15,64 @@
 | 5 | Матриця покриття аудиторій | `docs/architecture/audience-coverage.md` | продукт | архітектурна | розробники, QA, DevOps, бізнес |  | Sofiia |
 | 6 | Регламент підтримки документації | `docs/maintenance.md` | продукт | експлуатаційна | розробники, QA, DevOps, бізнес |  | Sofiia |
 | 7 | CI: docs-gate.yml | `.github/workflows/docs-gate.yml` | продукт | експлуатаційна | DevOps, розробники | бізнес | Sofiia |
-| 8 | server/README.md | `server/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
-| 9 | client/README.md | `client/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
-| 10 | SAD-001 Internal View | `docs/sad/SAD-001-internal-view.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
-| 11 | ADR-001 System Style (модульний моноліт) | `docs/adr/ADR-001-system-style.md` | процес | архітектурна | розробники, бізнес | QA, DevOps | Max |
-| 12 | API contract & specification | `docs/specs/api-contract-&-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 13 | Data contracts specification | `docs/specs/data-contracts-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 14 | Data flow & interaction | `docs/specs/data-flow.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
-| 15 | Code style guide | `docs/specs/code-style-guide.md` | процес | технічна | розробники, QA | DevOps, бізнес | Max |
-| 16 | Пояснювальна записка (MVP) | `docs/EXPLANATORY_NOTE.md` | процес | архітектурна | бізнес | розробники, QA, DevOps | Max |
-| 17 | Test Summary Report (MVP) | `docs/TEST_SUMMARY.md` | процес | технічна | QA, бізнес | розробники, DevOps | Max |
-| 18 | OpenAPI / Swagger / Postman snapshot | `server/docs` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
-| 19 | Pull request template | `.github/pull_request_template.md` | процес | експлуатаційна | розробники, QA | DevOps, бізнес | Sofiia |
-| 20 | CI: complexity-hotspots.yml | `.github/workflows/complexity-hotspots.yml` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Sofiia |
-| 21 | Lab 2 test stand README | `deploy/lab2/README.md` | продукт | експлуатаційна | DevOps, QA | розробники, бізнес | Sofiia |
-| 22 | Makefile (цілі env-up / prod-up / s3-*) | `Makefile` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Max |
-| 23 | CONTRIBUTORS.md | `CONTRIBUTORS.md` | процес | експлуатаційна | бізнес | розробники, QA, DevOps | Max |
-| 24 | UI-макети (docs/design/*.png) | `docs/design` | продукт | технічна | бізнес, розробники, QA | DevOps | Max |
-| 25 | Marketing kit (branding, pitch, SWOT) | `docs/marketing_kit` | процес | технічна | бізнес | розробники, QA, DevOps | Max |
-| 26 | Повідомлення комітів (Conventional Commits) | git log | процес | технічна | розробники | QA, DevOps, бізнес | Sofiia |
-| 27 | Трекер задач (GitHub Issues / PR) | GitHub PR / #N | процес | технічна | розробники, бізнес | QA, DevOps | Max |
-| 28 | Коментарі та JSDoc у коді | `server/src` | продукт | технічна | розробники | QA, DevOps, бізнес | Sofiia |
-| 29 | Звіти ЛР1–9 (lab1…lab9, .docx) | поза репозиторієм | процес | технічна, архітектурна | бізнес | розробники, QA, DevOps | Sofiia |
+| 8 | Handover package + Bus Factor | `docs/handover.md` | продукт | експлуатаційна | новачок, розробники, DevOps, бізнес |  | Sofiia |
+| 9 | server/README.md | `server/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
+| 10 | client/README.md | `client/README.md` | продукт | експлуатаційна | розробники | QA, DevOps, бізнес | Max |
+| 11 | SAD-001 Internal View | `docs/sad/SAD-001-internal-view.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
+| 12 | ADR-001 System Style (модульний моноліт) | `docs/adr/ADR-001-system-style.md` | процес | архітектурна | розробники, бізнес | QA, DevOps | Max |
+| 13 | API contract & specification | `docs/specs/api-contract-&-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 14 | Data contracts specification | `docs/specs/data-contracts-specification.md` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 15 | Data flow & interaction | `docs/specs/data-flow.md` | продукт | архітектурна | розробники | QA, DevOps, бізнес | Max |
+| 16 | Code style guide | `docs/specs/code-style-guide.md` | процес | технічна | розробники, QA | DevOps, бізнес | Max |
+| 17 | Пояснювальна записка (MVP) | `docs/EXPLANATORY_NOTE.md` | процес | архітектурна | бізнес | розробники, QA, DevOps | Max |
+| 18 | Test Summary Report (MVP) | `docs/TEST_SUMMARY.md` | процес | технічна | QA, бізнес | розробники, DevOps | Max |
+| 19 | OpenAPI / Swagger / Postman snapshot | `server/docs` | продукт | технічна | розробники, QA | DevOps, бізнес | Max |
+| 20 | Pull request template | `.github/pull_request_template.md` | процес | експлуатаційна | розробники, QA | DevOps, бізнес | Sofiia |
+| 21 | CI: complexity-hotspots.yml | `.github/workflows/complexity-hotspots.yml` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Sofiia |
+| 22 | Lab 2 test stand README | `deploy/lab2/README.md` | продукт | експлуатаційна | DevOps, QA | розробники, бізнес | Sofiia |
+| 23 | Makefile (цілі env-up / prod-up / s3-*) | `Makefile` | продукт | експлуатаційна | DevOps, розробники | QA, бізнес | Max |
+| 24 | CONTRIBUTORS.md | `CONTRIBUTORS.md` | процес | експлуатаційна | бізнес | розробники, QA, DevOps | Max |
+| 25 | UI-макети (docs/design/*.png) | `docs/design` | продукт | технічна | бізнес, розробники, QA | DevOps | Max |
+| 26 | Marketing kit (branding, pitch, SWOT) | `docs/marketing_kit` | процес | технічна | бізнес | розробники, QA, DevOps | Max |
+| 27 | Повідомлення комітів (Conventional Commits) | git log | процес | технічна | розробники | QA, DevOps, бізнес | Sofiia |
+| 28 | Трекер задач (GitHub Issues / PR) | GitHub PR / #N | процес | технічна | розробники, бізнес | QA, DevOps | Max |
+| 29 | Коментарі та JSDoc у коді | `server/src` | продукт | технічна | розробники | QA, DevOps, бізнес | Sofiia |
+| 30 | Звіти ЛР1–9 (lab1…lab9, .docx) | поза репозиторієм | процес | технічна, архітектурна | бізнес | розробники, QA, DevOps | Sofiia |
 
 ## 2. Метрики актуальності (Git CLI)
 
 | # | Документ | Останнє оновлення | Вік, днів | Клас | Комітів документа | Комітів коду (усього) | Комітів коду після оновлення | Вхідні посилання | Згадки за 30 днів | Свідчення використання | Споживач |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---|---|
-| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 8 | 89 | 0 | 8 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
-| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 2 | 46 | 0 | 11 | 3 | посилання з README («Карта документації»), ISD, ADR | так |
-| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 3 | 21 | 0 | 8 | 3 | посилання з README і SDD | так |
-| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 1 | — | — | 4 | 1 | посилання з README і SDD | так |
+| 1 | README.md (кореневий) | 2026-11-26 | 0 | fresh | 9 | 89 | 0 | 9 | 0 | головна сторінка репозиторію GitHub; посилання з pull_request_template | так |
+| 2 | SDD — System Design Document | 2026-11-26 | 0 | fresh | 2 | 46 | 0 | 12 | 3 | посилання з README («Карта документації»), ISD, ADR | так |
+| 3 | ISD — Infrastructure Specification | 2026-11-26 | 0 | fresh | 4 | 21 | 0 | 9 | 3 | посилання з README і SDD | так |
+| 4 | ADR index + ADR-0002…0004 | 2026-11-26 | 0 | fresh | 1 | — | — | 5 | 1 | посилання з README і SDD | так |
 | 5 | Матриця покриття аудиторій | 2026-11-26 | 0 | fresh | 1 | — | — | 1 | 1 | ЛР10, перевірка паспорта | так |
-| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 2 | — | — | 6 | 2 | посилання з README, PR template, CI docs-gate | так |
-| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 2 | 0 | 2 | 1 | запускається на кожен push / PR | так |
-| 8 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
-| 9 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
-| 10 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 2 | 49 | 1 | 0 | 0 | немає посилань з README чи інших документів | **ні** |
-| 11 | ADR-001 System Style (модульний моноліт) | 2026-04-10 | 230 | stale | 1 | 49 | **49** | 1 | 0 | посилання з README («Архітектурний стиль») | так |
-| 12 | API contract & specification | 2026-11-26 | 0 | fresh | 2 | 46 | 1 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
-| 13 | Data contracts specification | 2026-11-26 | 0 | fresh | 2 | 41 | 1 | 0 | 0 | немає посилань | **ні** |
-| 14 | Data flow & interaction | 2026-11-26 | 0 | fresh | 2 | 39 | 1 | 0 | 0 | посилання з README («Потік даних») | так |
-| 15 | Code style guide | 2026-11-26 | 0 | fresh | 4 | 87 | 1 | 2 | 0 | посилання з README і pull_request_template | так |
-| 16 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 0 | 0 | немає — навчальна звітність здачі MVP (червень) | **ні** |
-| 17 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 2 | 50 | 1 | 0 | 0 | немає | **ні** |
-| 18 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 2 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
-| 19 | Pull request template | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
-| 20 | CI: complexity-hotspots.yml | 2026-11-08 | 18 | fresh | 1 | 5 | 1 | 1 | 0 | запускається на кожен push / PR (ЛР7), артефакт hotspots | так |
-| 21 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 4 | 1 | 3 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
-| 22 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 11 | 1 | 4 | 2 | викликається з README Quick Start | так |
-| 23 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 2 | 0 | посилання з README («Команда розробки») | так |
-| 24 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 2 | 54 | 0 | 0 | 0 | немає посилань; оригінали — у Figma | **ні** |
-| 25 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 4 | — | — | 1 | 0 | немає споживача в інженерній команді | так |
-| 26 | Повідомлення комітів (Conventional Commits) — 105/152 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 152 | — | — | — | 30 | git log / git blame при кожному розборі змін | так |
-| 27 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
-| 28 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
-| 29 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
+| 6 | Регламент підтримки документації | 2026-11-26 | 0 | fresh | 3 | — | — | 7 | 2 | посилання з README, PR template, CI docs-gate | так |
+| 7 | CI: docs-gate.yml | 2026-11-26 | 0 | fresh | 1 | 3 | 1 | 2 | 1 | запускається на кожен push / PR | так |
+| 8 | Handover package + Bus Factor | 2026-11-26 | 0 | fresh | 1 | — | — | 3 | 1 | посилання з README («Карта документації»), ISD | так |
+| 9 | server/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон NestJS CLI, жодних посилань | **ні** |
+| 10 | client/README.md | — | — | видалено | — | — | — | — | — | немає — шаблон create-next-app | **ні** |
+| 11 | SAD-001 Internal View | 2026-11-26 | 0 | fresh | 2 | 49 | 1 | 0 | 0 | немає посилань з README чи інших документів | **ні** |
+| 12 | ADR-001 System Style (модульний моноліт) | 2026-04-10 | 230 | stale | 1 | 49 | **49** | 1 | 0 | посилання з README («Архітектурний стиль») | так |
+| 13 | API contract & specification | 2026-11-26 | 0 | fresh | 2 | 46 | 1 | 1 | 0 | посилання з README («Гайди та стандарти») | так |
+| 14 | Data contracts specification | 2026-11-26 | 0 | fresh | 2 | 41 | 1 | 0 | 0 | немає посилань | **ні** |
+| 15 | Data flow & interaction | 2026-11-26 | 0 | fresh | 2 | 39 | 1 | 0 | 0 | посилання з README («Потік даних») | так |
+| 16 | Code style guide | 2026-11-26 | 0 | fresh | 4 | 87 | 1 | 2 | 0 | посилання з README і pull_request_template | так |
+| 17 | Пояснювальна записка (MVP) | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 0 | 0 | немає — навчальна звітність здачі MVP (червень) | **ні** |
+| 18 | Test Summary Report (MVP) | 2026-11-26 | 0 | fresh | 2 | 50 | 1 | 0 | 0 | немає | **ні** |
+| 19 | OpenAPI / Swagger / Postman snapshot | 2026-11-26 | 0 | fresh | 4 | 39 | 1 | 3 | 0 | немає посилань; актуальна специфікація генерується сервером на /docs/openapi.yaml | так |
+| 20 | Pull request template | 2026-11-26 | 0 | fresh | 2 | 87 | 1 | 1 | 0 | відкривається автоматично при кожному PR на GitHub | так |
+| 21 | CI: complexity-hotspots.yml | 2026-11-08 | 18 | fresh | 1 | 5 | 1 | 1 | 0 | запускається на кожен push / PR (ЛР7), артефакт hotspots | так |
+| 22 | Lab 2 test stand README | 2026-11-05 | 21 | fresh | 1 | 4 | 1 | 4 | 0 | використовувався в ЛР2, ЛР5 (k6, стабільність) | так |
+| 23 | Makefile (цілі env-up / prod-up / s3-*) | 2026-11-26 | 0 | fresh | 5 | 11 | 1 | 5 | 2 | викликається з README Quick Start | так |
+| 24 | CONTRIBUTORS.md | 2026-06-08 | 171 | suspicious | 10 | — | — | 2 | 0 | посилання з README («Команда розробки») | так |
+| 25 | UI-макети (docs/design/*.png) | 2026-11-26 | 0 | fresh | 2 | 54 | 0 | 1 | 0 | немає посилань; оригінали — у Figma | так |
+| 26 | Marketing kit (branding, pitch, SWOT) | 2026-11-26 | 0 | fresh | 4 | — | — | 2 | 0 | немає споживача в інженерній команді | так |
+| 27 | Повідомлення комітів (Conventional Commits) — 106/153 комітів у форматі Conventional Commits | 2026-11-26 | 0 | fresh | 153 | — | — | — | 31 | git log / git blame при кожному розборі змін | так |
+| 28 | Трекер задач (GitHub Issues / PR) — 21 комітів з посиланням #N на PR / issue | 2026-06-24 | 155 | suspicious | 21 | — | — | — | 0 | посилання #N у повідомленнях комітів | так |
+| 29 | Коментарі та JSDoc у коді — 288 рядків коментарів у 276 файлах server/src | 2026-11-26 | 0 | fresh | — | — | — | — | — | читаються разом з кодом | так |
+| 30 | Звіти ЛР1–9 (lab1…lab9, .docx) — поза Git — метрики не знімаються | — | — | n/a | — | — | — | — | — | здаються викладачу; поза Git (.git/info/exclude) | **ні** |
 
 ## 3. Діагноз антипатернів
 
@@ -87,7 +89,7 @@
 | ISD-PROD | DevOps | `docs/isd.md` | ✅ | 6/6 production-сервісів у таблиці §2.1 |
 | ISD-SERVICES | DevOps | `docs/isd.md` | ✅ | 9/9 сервісів compose описано |
 | ISD-ORDER | DevOps | `docs/isd.md` | ✅ | фактичний порядок: postgres → migrate → redis → localstack → backend → frontend; в ISD: postgres → migrate → redis → localstack → backend → frontend |
-| REGIME | усі | `docs/maintenance.md` | ✅ | 9/9 документів у межах циклу перегляду |
+| REGIME | усі | `docs/maintenance.md` | ✅ | 10/10 документів у межах циклу перегляду |
 
 ## 5. Регламент перегляду
 
@@ -102,6 +104,7 @@
 | `docs/specs/code-style-guide.md` | Max | 180 | 2026-11-26 | 2027-05-25 | 2026-11-26 | ✅ |
 | `deploy/lab2/README.md` | Sofiia | 90 | 2026-11-26 | 2027-02-24 | 2026-11-05 | ✅ |
 | `.github/pull_request_template.md` | Sofiia | 90 | 2026-11-26 | 2027-02-24 | 2026-11-26 | ✅ |
+| `docs/handover.md` | Sofiia | 90 | 2026-11-26 | 2027-02-24 | 2026-11-26 | ✅ |
 
 ## 6. Матриця вердиктів
 
@@ -114,95 +117,96 @@
 | 5 | Матриця покриття аудиторій | **залишити** | Перевірка, що паспорт відповідає на питання 4 аудиторій + новачка | ✅ |
 | 6 | Регламент підтримки документації | **залишити** | Власники, цикли перегляду, правило «зміна коду = зміна документації» | ✅ |
 | 7 | CI: docs-gate.yml | **залишити** | Автоматичне правило «зміна коду = зміна документації» | ✅ |
-| 8 | server/README.md | **видалити** | Dead Documentation: стандартний README з `nest new` (npm, CircleCI, Discord Nest), не описує нашу систему і не має споживача | ✅ |
-| 9 | client/README.md | **видалити** | Dead Documentation: шаблон create-next-app (npm/yarn/pnpm, Vercel), не описує наш фронтенд | ✅ |
-| 10 | SAD-001 Internal View | **deprecated** | Documentation Decay: описує папку /src/shared (реально /src/common) і модулі billing/user, яких немає; замінюється docs/sdd.md | ✅ |
-| 11 | ADR-001 System Style (модульний моноліт) | **залишити** | Запис рішення — історичний документ процесу: рішення (модульний моноліт) досі чинне, тому не переписується «заднім числом»; лише реєструється в індексі docs/architecture/adr/ як ADR-0001 | ✅ |
-| 12 | API contract & specification | **deprecated** | Documentation Decay: ендпоінти /api/v1/catalog і /api/v1/auth/login не існують; 5 маршрутів проти 53 у коді; замінюється розділом контрактів docs/sdd.md + Swagger | ✅ |
-| 13 | Data contracts specification | **deprecated** | Documentation Decay: сценарій «Billing Module» не існує; модель даних — у Prisma schema та docs/sdd.md | ✅ |
-| 14 | Data flow & interaction | **deprecated** | Documentation Decay: сценарій замовлення через «Billing Module»; потоки переносяться в docs/sdd.md | ✅ |
-| 15 | Code style guide | **оновити** | Стандарт команди, але розділ тестів застарів: «Unit (Vitest) / E2E (Jest)», а сервер тестується bun test | ✅ |
-| 16 | Пояснювальна записка (MVP) | **deprecated** | Документ процесу (знімок на червень 2026): не оновлюється, позначається як історичний, щоб його не сприймали як опис поточної системи | ✅ |
-| 17 | Test Summary Report (MVP) | **deprecated** | Документ процесу: 5 сценаріїв і покриття ~20 % на червень; зараз 128 bun-тестів + мутаційні тести ЛР5 | ✅ |
-| 18 | OpenAPI / Swagger / Postman snapshot | **deprecated** | Статичний експорт від 2026-05-13 не містить прайс-листа і змін ЛР7–8; джерело істини — runtime Swagger | ✅ |
-| 19 | Pull request template | **оновити** | Чекліст вимагає «Vitest / Jest»; немає пункту «зміна коду = зміна документації» | ✅ |
-| 20 | CI: complexity-hotspots.yml | **залишити** | Актуальна конфігурація-як-документ; описується в docs/isd.md | ✅ |
-| 21 | Lab 2 test stand README | **залишити** | Актуальний; стає описом test-середовища в docs/isd.md | ✅ |
-| 22 | Makefile (цілі env-up / prod-up / s3-*) | **оновити** | Виконуваний документ без опису: цілі не пояснені, prod-up не запускає міграції — описати в docs/isd.md | ✅ |
-| 23 | CONTRIBUTORS.md | **залишити** | Перелік учасників; джерело для декларації Bus Factor | ✅ |
-| 24 | UI-макети (docs/design/*.png) | **deprecated** | Dead Documentation: 25 PNG-експортів без посилань і без дати; клієнт змінювався 54 коміти — UI вже відрізняється | ✅ |
-| 25 | Marketing kit (branding, pitch, SWOT) | **deprecated** | Dead Documentation для супроводу: бізнес-матеріали (PDF, відео 2026-06) не стосуються експлуатації системи | ✅ |
-| 26 | Повідомлення комітів (Conventional Commits) | **залишити** | Історичний запис процесу; не редагується | ✅ |
-| 27 | Трекер задач (GitHub Issues / PR) | **залишити** | Документ процесу; використовується лише як посилання на PR | ✅ |
-| 28 | Коментарі та JSDoc у коді | **залишити** | Живуть поруч із кодом і змінюються разом з ним; Lab-коментарі (ЛР5–8) пояснюють рішення | ✅ |
-| 29 | Звіти ЛР1–9 (lab1…lab9, .docx) | **залишити** | Документи процесу поза репозиторієм: фіксують стан на дату здачі | ✅ |
+| 8 | Handover package + Bus Factor | **залишити** | Пакет передачі знань: реєстр документів, онбординг, Bus Factor | ✅ |
+| 9 | server/README.md | **видалити** | Dead Documentation: стандартний README з `nest new` (npm, CircleCI, Discord Nest), не описує нашу систему і не має споживача | ✅ |
+| 10 | client/README.md | **видалити** | Dead Documentation: шаблон create-next-app (npm/yarn/pnpm, Vercel), не описує наш фронтенд | ✅ |
+| 11 | SAD-001 Internal View | **deprecated** | Documentation Decay: описує папку /src/shared (реально /src/common) і модулі billing/user, яких немає; замінюється docs/sdd.md | ✅ |
+| 12 | ADR-001 System Style (модульний моноліт) | **залишити** | Запис рішення — історичний документ процесу: рішення (модульний моноліт) досі чинне, тому не переписується «заднім числом»; лише реєструється в індексі docs/architecture/adr/ як ADR-0001 | ✅ |
+| 13 | API contract & specification | **deprecated** | Documentation Decay: ендпоінти /api/v1/catalog і /api/v1/auth/login не існують; 5 маршрутів проти 53 у коді; замінюється розділом контрактів docs/sdd.md + Swagger | ✅ |
+| 14 | Data contracts specification | **deprecated** | Documentation Decay: сценарій «Billing Module» не існує; модель даних — у Prisma schema та docs/sdd.md | ✅ |
+| 15 | Data flow & interaction | **deprecated** | Documentation Decay: сценарій замовлення через «Billing Module»; потоки переносяться в docs/sdd.md | ✅ |
+| 16 | Code style guide | **оновити** | Стандарт команди, але розділ тестів застарів: «Unit (Vitest) / E2E (Jest)», а сервер тестується bun test | ✅ |
+| 17 | Пояснювальна записка (MVP) | **deprecated** | Документ процесу (знімок на червень 2026): не оновлюється, позначається як історичний, щоб його не сприймали як опис поточної системи | ✅ |
+| 18 | Test Summary Report (MVP) | **deprecated** | Документ процесу: 5 сценаріїв і покриття ~20 % на червень; зараз 128 bun-тестів + мутаційні тести ЛР5 | ✅ |
+| 19 | OpenAPI / Swagger / Postman snapshot | **deprecated** | Статичний експорт від 2026-05-13 не містить прайс-листа і змін ЛР7–8; джерело істини — runtime Swagger | ✅ |
+| 20 | Pull request template | **оновити** | Чекліст вимагає «Vitest / Jest»; немає пункту «зміна коду = зміна документації» | ✅ |
+| 21 | CI: complexity-hotspots.yml | **залишити** | Актуальна конфігурація-як-документ; описується в docs/isd.md | ✅ |
+| 22 | Lab 2 test stand README | **залишити** | Актуальний; стає описом test-середовища в docs/isd.md | ✅ |
+| 23 | Makefile (цілі env-up / prod-up / s3-*) | **оновити** | Виконуваний документ без опису: цілі не пояснені, prod-up не запускає міграції — описати в docs/isd.md | ✅ |
+| 24 | CONTRIBUTORS.md | **залишити** | Перелік учасників; джерело для декларації Bus Factor | ✅ |
+| 25 | UI-макети (docs/design/*.png) | **deprecated** | Dead Documentation: 25 PNG-експортів без посилань і без дати; клієнт змінювався 54 коміти — UI вже відрізняється | ✅ |
+| 26 | Marketing kit (branding, pitch, SWOT) | **deprecated** | Dead Documentation для супроводу: бізнес-матеріали (PDF, відео 2026-06) не стосуються експлуатації системи | ✅ |
+| 27 | Повідомлення комітів (Conventional Commits) | **залишити** | Історичний запис процесу; не редагується | ✅ |
+| 28 | Трекер задач (GitHub Issues / PR) | **залишити** | Документ процесу; використовується лише як посилання на PR | ✅ |
+| 29 | Коментарі та JSDoc у коді | **залишити** | Живуть поруч із кодом і змінюються разом з ним; Lab-коментарі (ЛР5–8) пояснюють рішення | ✅ |
+| 30 | Звіти ЛР1–9 (lab1…lab9, .docx) | **залишити** | Документи процесу поза репозиторієм: фіксують стан на дату здачі | ✅ |
 
 ## 7. Лог команд Git CLI (перші рядки виводу)
 
 ```
 $ git rev-parse --short HEAD
-  1dd17f2
+  523f086
 $ git log -1 --format=%cs -- README.md
   2026-11-26
 $ git log --oneline -- README.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
-  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
-  … (8 рядків)
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
+  … (9 рядків)
 $ git log -1 --format=%h -- README.md
-  1dd17f2
+  523f086
 $ git log --oneline -- server/src client/src deploy
   6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
   … (89 рядків)
-$ git log --oneline 1dd17f2..HEAD -- server/src client/src deploy
+$ git log --oneline 523f086..HEAD -- server/src client/src deploy
   (порожньо)
 $ git grep -l -F README.md -- :!docs/audit :!tools/docs :!README.md
   .github/pull_request_template.md
   docs/EXPLANATORY_NOTE.md
-  … (8 рядків)
+  … (9 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=README.md
   (порожньо)
 $ git log -1 --format=%cs -- docs/sdd.md
   2026-11-26
 $ git log --oneline -- docs/sdd.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%h -- docs/sdd.md
-  1dd17f2
+  7c52cf0
 $ git log --oneline -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
   6ac684c docs(audit): simulate documentation decay, FAIL
   d828e6f refactor(audit): replace inheritance with composition pattern, PASS
   … (46 рядків)
-$ git log --oneline 1dd17f2..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
+$ git log --oneline 7c52cf0..HEAD -- server/src/modules server/src/core server/src/infrastructure/prisma/schema.prisma
   (порожньо)
 $ git grep -l -F docs/sdd.md -- :!docs/audit :!tools/docs :!docs/sdd.md
   .github/pull_request_template.md
   README.md
-  … (11 рядків)
+  … (12 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/sdd.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (3 рядків)
 $ git log -1 --format=%cs -- docs/isd.md
   2026-11-26
 $ git log --oneline -- docs/isd.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
-  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
-  … (3 рядків)
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
+  … (4 рядків)
 $ git log -1 --format=%h -- docs/isd.md
-  1dd17f2
+  523f086
 $ git log --oneline -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
   6ac684c docs(audit): simulate documentation decay, FAIL
   bbdc08a docs(maintenance): documentation maintenance regime and docs gate
   … (21 рядків)
-$ git log --oneline 1dd17f2..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
+$ git log --oneline 523f086..HEAD -- deploy .github/workflows Makefile server/Dockerfile.api server/.env.example
   (порожньо)
 $ git grep -l -F docs/isd.md -- :!docs/audit :!tools/docs :!docs/isd.md
   .github/pull_request_template.md
   Makefile
-  … (8 рядків)
+  … (9 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/isd.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
   6ac684c docs(audit): simulate documentation decay, FAIL
   … (3 рядків)
 $ git log -1 --format=%cs -- docs/architecture/adr
@@ -214,7 +218,7 @@ $ git log -1 --format=%h -- docs/architecture/adr
 $ git grep -l -F docs/architecture/adr -- :!docs/audit :!tools/docs :!docs/architecture/adr
   .github/pull_request_template.md
   README.md
-  … (4 рядків)
+  … (5 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architecture/adr
   fffda63 docs(architecture): deliver design and infrastructure passport
 $ git log -1 --format=%cs -- docs/architecture/audience-coverage.md
@@ -230,16 +234,17 @@ $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/architectu
 $ git log -1 --format=%cs -- docs/maintenance.md
   2026-11-26
 $ git log --oneline -- docs/maintenance.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
-  bbdc08a docs(maintenance): documentation maintenance regime and docs gate
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
+  … (3 рядків)
 $ git log -1 --format=%h -- docs/maintenance.md
-  1dd17f2
+  523f086
 $ git grep -l -F docs/maintenance.md -- :!docs/audit :!tools/docs :!docs/maintenance.md
   README.md
   docs/architecture/adr/0004-documentation-as-code.md
-  … (6 рядків)
+  … (7 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/maintenance.md
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
   bbdc08a docs(maintenance): documentation maintenance regime and docs gate
 $ git log -1 --format=%cs -- .github/workflows/docs-gate.yml
   2026-11-26
@@ -248,15 +253,28 @@ $ git log --oneline -- .github/workflows/docs-gate.yml
 $ git log -1 --format=%h -- .github/workflows/docs-gate.yml
   bbdc08a
 $ git log --oneline -- tools/docs
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
   bbdc08a docs(maintenance): documentation maintenance regime and docs gate
-  3282f47 docs(audit): documentation inventory register and Git currency audit
+  … (3 рядків)
 $ git log --oneline bbdc08a..HEAD -- tools/docs
-  (порожньо)
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
 $ git grep -l -F .github/workflows/docs-gate.yml -- :!docs/audit :!tools/docs :!.github/workflows/docs-gate.yml
   docs/isd.md
   docs/maintenance.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=.github/workflows/docs-gate.yml
   bbdc08a docs(maintenance): documentation maintenance regime and docs gate
+$ git log -1 --format=%cs -- docs/handover.md
+  2026-11-26
+$ git log --oneline -- docs/handover.md
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+$ git log -1 --format=%h -- docs/handover.md
+  523f086
+$ git grep -l -F docs/handover.md -- :!docs/audit :!tools/docs :!docs/handover.md
+  README.md
+  docs/architecture/adr/0004-documentation-as-code.md
+  … (3 рядків)
+$ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/handover.md
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
 $ git log -1 --format=%cs -- docs/sad/SAD-001-internal-view.md
   2026-11-26
 $ git log --oneline -- docs/sad/SAD-001-internal-view.md
@@ -395,8 +413,9 @@ $ git log --oneline -- server/docs
 $ git log -1 --format=%h -- server/docs
   fffda63
 $ git grep -l -F server/docs -- :!docs/audit :!tools/docs :!server/docs
+  docs/handover.md
   docs/specs/api-contract-&-specification.md
-  docs/specs/data-contracts-specification.md
+  … (3 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=server/docs
   (порожньо)
 $ git log -1 --format=%cs -- .github/pull_request_template.md
@@ -440,8 +459,8 @@ $ git log --oneline 6c78e18..HEAD -- deploy/lab2 perf
   e75e28f build(metrics): protect measurements from environment noise
 $ git grep -l -F deploy/lab2/README.md -- :!docs/audit :!tools/docs :!deploy/lab2/README.md
   docs/architecture/audience-coverage.md
-  docs/isd.md
-  … (3 рядків)
+  docs/handover.md
+  … (4 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=deploy/lab2/README.md
   (порожньо)
 $ git log -1 --format=%cs -- Makefile
@@ -461,7 +480,7 @@ $ git log --oneline fffda63..HEAD -- deploy
 $ git grep -l -F Makefile -- :!docs/audit :!tools/docs :!Makefile
   README.md
   docs/architecture/adr/0004-documentation-as-code.md
-  … (4 рядків)
+  … (5 рядків)
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=Makefile
   bbdc08a docs(maintenance): documentation maintenance regime and docs gate
   fffda63 docs(architecture): deliver design and infrastructure passport
@@ -492,7 +511,7 @@ $ git log --oneline -- client/src
 $ git log --oneline fffda63..HEAD -- client/src
   (порожньо)
 $ git grep -l -F docs/design -- :!docs/audit :!tools/docs :!docs/design
-  (порожньо)
+  docs/handover.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/design
   (порожньо)
 $ git log -1 --format=%cs -- docs/marketing_kit
@@ -505,18 +524,19 @@ $ git log -1 --format=%h -- docs/marketing_kit
   fffda63
 $ git grep -l -F docs/marketing_kit -- :!docs/audit :!tools/docs :!docs/marketing_kit
   README.md
+  docs/handover.md
 $ git log --oneline "--since=30 days ago" --fixed-strings --grep=docs/marketing_kit
   (порожньо)
 $ git log --oneline
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
-  6ac684c docs(audit): simulate documentation decay, FAIL
-  … (152 рядків)
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
+  … (153 рядків)
 $ git log -1 --format=%cs
   2026-11-26
 $ git log --oneline "--since=30 days ago"
-  1dd17f2 docs(maintenance): restore documentation currency, PASS
-  6ac684c docs(audit): simulate documentation decay, FAIL
-  … (30 рядків)
+  523f086 docs(handover): knowledge transfer package and bus factor declaration
+  7c52cf0 docs(maintenance): restore documentation currency, PASS
+  … (31 рядків)
 $ git log --oneline --grep=#[0-9]
   91962b8 Merge pull request #24 from Gyp6/dev
   3127dff Merge pull request #23 from Gyp6/dev

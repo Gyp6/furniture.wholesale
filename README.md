@@ -91,6 +91,7 @@ cd client && bun run dev                                                 # Web :
 | Чому прийняті саме такі рішення? | [docs/architecture/adr/](docs/architecture/adr/README.md) | розробники, архітектор |
 | Хто власник документа і коли його переглядати? | [docs/maintenance.md](docs/maintenance.md) | усі |
 | Що застаріло, що мертве? | [docs/audit/DOC_AUDIT.md](docs/audit/DOC_AUDIT.md) | власники документів |
+| Кому і як передати систему, хто що знає (Bus Factor)? | [docs/handover.md](docs/handover.md) | команда супроводу |
 | Стиль коду | [docs/specs/code-style-guide.md](docs/specs/code-style-guide.md) | розробники |
 
 Документи з банером **DEPRECATED** (`docs/sad/`, `docs/specs/api-contract…`, `data-contracts…`, `data-flow`, `EXPLANATORY_NOTE`, `TEST_SUMMARY`) — історичні, не використовуйте їх як опис поточної системи.

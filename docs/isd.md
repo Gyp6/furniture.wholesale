@@ -121,6 +121,6 @@ PostgreSQL у dev — локальний сервер або контейнер;
 | Redis | без бекапу | n/a | 5 хв (перезапуск контейнера) |
 | Конфігурація | код, compose і `.env.example` — у Git; секрети `env/*.env` — у менеджері паролів власника | 0 | 1 год |
 
-¹ Цільова політика. Зараз дамп робить вручну власник VPS (Max) — автоматизація cron і тест відновлення внесені в план усунення single point of knowledge (пакет передачі знань, декларація Bus Factor).
+¹ Цільова політика. Зараз дамп робить вручну власник VPS (Max) — автоматизація cron і тест відновлення внесені в план усунення single point of knowledge ([handover](handover.md#4-декларація-bus-factor), план п. 3).
 
 Процедура відновлення БД: `docker compose -f deploy/docker-compose.prod.yaml stop backend` → `psql < backup.sql` → `make prod-up` (сервіс `migrate` доверне схему) → перевірити `/api/v1/db-health`.

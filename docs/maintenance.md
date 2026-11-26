@@ -36,6 +36,7 @@
 | `docs/specs/code-style-guide.md` | Max | 180 днів | 2026-11-26 | технічна | Sofiia |
 | `deploy/lab2/README.md` | Sofiia | 90 днів | 2026-11-26 | експлуатаційна | — |
 | `.github/pull_request_template.md` | Sofiia | 90 днів | 2026-11-26 | експлуатаційна | Max |
+| `docs/handover.md` | Sofiia | 90 днів | 2026-11-26 | експлуатаційна | Max |
 
 Наступний перегляд = дата перегляду + цикл; `doc-audit.mjs` показує його і позначає прострочені документи, а також документи, змінені після останнього запису в цій таблиці.
 
@@ -52,3 +53,4 @@
 |---|---|---|---|
 | 2026-11-26 | усі документи паспорта | Sofiia | створення паспорта і регламенту (ЛР10) |
 | 2026-11-26 | `README.md`, `docs/sdd.md`, `docs/isd.md` | Sofiia | відновлення після краш-тесту: новий ендпоінт `GET /api/v1/products/price-list/export` (`PriceListExportService`) і новий порядок запуску production (`migrate`) |
+| 2026-11-26 | `docs/handover.md`, `README.md` | Sofiia | пакет передачі знань і декларація Bus Factor |
