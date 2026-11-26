@@ -28,6 +28,7 @@
     "economics:sqale": "node tools/economics/sqale-audit.mjs reports/economics/report.json",
     "economics:ledger": "node tools/economics/financial-ledger.mjs reports/economics/report.json",
     "economics:effort": "node tools/economics/git-effort.mjs",
+    "docs:audit": "node tools/docs/doc-audit.mjs",
     "metrics:hotspots": "docker compose -f tools/metrics/docker-compose.yaml run --rm --entrypoint python lizard tools/metrics/hotspots.py --out reports/complexity"
   },
   "repository": {
