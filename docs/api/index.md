@@ -25,7 +25,7 @@ tags: [api]
 | `exportPriceListCsv` | GET `/api/v1/products/price-list/export` | 200 (`text/csv`), 500 | заголовки `X-FX-Source`, `X-Degraded` |
 | `getProductById` | GET `/api/v1/products/{id}` | 200, 400, 404, 500 | `Product` / `ApiError` |
 
-**Правила еволюції контракту:**
+**Правила еволюції контракту** (політика версіонування — [ADR-0007](../architecture/adr/0007-api-versioning-policy.md#рішення)):
 
 1. Зміна публічного API починається з PR у `openapi.yaml`, а не з контролера.
 2. Нове поле або маршрут — MINOR (`1.1.0 → 1.2.0`); видалення, перейменування, зміна типу або нове обов'язкове поле запиту — MAJOR; уточнення опису — PATCH. Запис — у `CHANGELOG.md`.
