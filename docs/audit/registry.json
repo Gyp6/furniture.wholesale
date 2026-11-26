@@ -39,7 +39,7 @@
       "id": "sdd",
       "used": true,
       "title": "SDD — System Design Document",
-      "path": "docs/sdd.md",
+      "path": "docs/architecture/sdd.md",
       "type": "product",
       "category": [
         "architectural",
@@ -66,7 +66,7 @@
       "id": "isd",
       "used": true,
       "title": "ISD — Infrastructure Specification",
-      "path": "docs/isd.md",
+      "path": "docs/architecture/isd.md",
       "type": "product",
       "category": [
         "operational"
@@ -139,7 +139,7 @@
       "id": "maintenance",
       "used": true,
       "title": "Регламент підтримки документації",
-      "path": "docs/maintenance.md",
+      "path": "docs/developer/maintenance.md",
       "type": "product",
       "category": [
         "operational"
@@ -185,7 +185,7 @@
       "id": "handover",
       "used": true,
       "title": "Handover package + Bus Factor",
-      "path": "docs/handover.md",
+      "path": "docs/developer/handover.md",
       "type": "product",
       "category": [
         "operational"
@@ -202,6 +202,78 @@
       "access": "посилання з README («Карта документації»), ISD",
       "verdict": "keep",
       "reason": "Пакет передачі знань: реєстр документів, онбординг, Bus Factor"
+    },
+    {
+      "id": "api-docs",
+      "used": true,
+      "title": "API Docs: каталог маршрутів (рівень 3)",
+      "path": "docs/api/index.md",
+      "type": "product",
+      "category": [
+        "technical"
+      ],
+      "audience": [
+        "developer",
+        "qa",
+        "business"
+      ],
+      "gap": [
+        "devops"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "server/src/modules",
+        "server/src/core"
+      ],
+      "access": "навігація сайту MkDocs, README",
+      "verdict": "keep",
+      "reason": "Рівень 3 піраміди (ЛР11): каталог 54 маршрутів, перенесений із SDD §5"
+    },
+    {
+      "id": "developer-docs",
+      "used": true,
+      "title": "Developer Docs (рівень 2)",
+      "path": "docs/developer/index.md",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "newcomer",
+        "developer"
+      ],
+      "gap": [
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [],
+      "access": "навігація сайту MkDocs, README",
+      "verdict": "keep",
+      "reason": "Рівень 2 піраміди (ЛР11): local-setup, CONTRIBUTING, code-style"
+    },
+    {
+      "id": "mkdocs",
+      "used": true,
+      "title": "MkDocs: конфігурація сайту бази знань",
+      "path": "mkdocs.yml",
+      "type": "product",
+      "category": [
+        "operational"
+      ],
+      "audience": [
+        "developer",
+        "devops"
+      ],
+      "gap": [
+        "business"
+      ],
+      "owner": "Sofiia",
+      "component": [
+        "docs"
+      ],
+      "access": "CI docs.yml, локальна збірка",
+      "verdict": "keep",
+      "reason": "Сайт Documentation as Code (ЛР11)"
     },
     {
       "id": "server-readme",
@@ -257,7 +329,7 @@
       "id": "sad-001",
       "used": false,
       "title": "SAD-001 Internal View",
-      "path": "docs/sad/SAD-001-internal-view.md",
+      "path": "docs/archive/SAD-001-internal-view.md",
       "type": "product",
       "category": [
         "architectural"
@@ -282,7 +354,7 @@
       "id": "adr-001",
       "used": true,
       "title": "ADR-001 System Style (модульний моноліт)",
-      "path": "docs/adr/ADR-001-system-style.md",
+      "path": "docs/architecture/adr/0001-modular-monolith.md",
       "type": "process",
       "category": [
         "architectural"
@@ -307,7 +379,7 @@
       "id": "api-contract",
       "used": true,
       "title": "API contract & specification",
-      "path": "docs/specs/api-contract-&-specification.md",
+      "path": "docs/archive/api-contract-specification.md",
       "type": "product",
       "category": [
         "technical"
@@ -333,7 +405,7 @@
       "id": "data-contracts",
       "used": false,
       "title": "Data contracts specification",
-      "path": "docs/specs/data-contracts-specification.md",
+      "path": "docs/archive/data-contracts-specification.md",
       "type": "product",
       "category": [
         "technical"
@@ -359,7 +431,7 @@
       "id": "data-flow",
       "used": true,
       "title": "Data flow & interaction",
-      "path": "docs/specs/data-flow.md",
+      "path": "docs/archive/data-flow.md",
       "type": "product",
       "category": [
         "architectural"
@@ -384,7 +456,7 @@
       "id": "code-style",
       "used": true,
       "title": "Code style guide",
-      "path": "docs/specs/code-style-guide.md",
+      "path": "docs/developer/code-style.md",
       "type": "process",
       "category": [
         "technical"
@@ -410,7 +482,7 @@
       "id": "explanatory-note",
       "used": false,
       "title": "Пояснювальна записка (MVP)",
-      "path": "docs/EXPLANATORY_NOTE.md",
+      "path": "docs/archive/EXPLANATORY_NOTE.md",
       "type": "process",
       "category": [
         "architectural"
@@ -436,7 +508,7 @@
       "id": "test-summary",
       "used": false,
       "title": "Test Summary Report (MVP)",
-      "path": "docs/TEST_SUMMARY.md",
+      "path": "docs/archive/TEST_SUMMARY.md",
       "type": "process",
       "category": [
         "technical"

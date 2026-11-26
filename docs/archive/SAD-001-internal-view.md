@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Описує модулі `billing`, `user` і папку `/src/shared`, яких у коді немає. Не використовуйте цей документ як опис поточної системи. Актуально: [docs/sdd.md](../sdd.md).
+---
+title: "SAD-001 Internal View"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [architecture]
+replaced_by: ../architecture/sdd.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Описує модулі `billing`, `user` і папку `/src/shared`, яких у коді немає. Не використовуйте цей документ як опис поточної системи. Актуально: [SDD](../architecture/sdd.md).
 
 # Software Architecture Document (SAD): Internal View
 

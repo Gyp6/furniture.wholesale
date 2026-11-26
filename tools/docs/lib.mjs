@@ -114,3 +114,21 @@ export function startupOrder(services) {
   Object.keys(services).forEach(visit);
   return order;
 }
+
+// ---------------------------------------------------------------- front matter passport (lab 11)
+/** Minimal YAML front matter reader: `key: value` and `key: [a, b]` (enough for page passports). */
+export function frontMatter(text) {
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!m) return null;
+  const meta = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([\w-]+):\s*(.*?)\s*(#.*)?$/);
+    if (!kv) continue;
+    let value = kv[2].replace(/^"(.*)"$/, '$1');
+    if (/^\[.*\]$/.test(value)) value = value.slice(1, -1).split(',').map(x => x.trim()).filter(Boolean);
+    meta[kv[1]] = value;
+  }
+  return meta;
+}
+export const PAGE_STATUSES = Object.freeze(['draft', 'in-review', 'published', 'deprecated']);
+export const docPages = () => walk('docs', p => p.endsWith('.md')).sort();

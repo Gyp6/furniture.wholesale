@@ -6,17 +6,16 @@
 //   Code-Doc Change Ratio git log --oneline <last-doc-commit>..HEAD -- <code>  > 20 code commits w/o doc update = drift
 //   Access Evidence       git grep -l <doc> (inbound links) + git log --since="30 days ago" --grep=<doc>
 // and three structure-drift checks of the architecture passport:
-//   SDD     every API route found in the controllers is listed in docs/sdd.md
-//   README  every public (@AllowAnonymous) route is listed in README.md
-//   ISD     every docker compose service is described in docs/isd.md and the production start order matches
-// plus the review cycles of docs/maintenance.md.
+//   API     every API route found in the controllers is listed in docs/api/index.md (public ones marked Public)
+//   ISD     every docker compose service is described in docs/architecture/isd.md and the production start order matches
+// plus the page passports (front matter owner / status / review_date, lab 11).
 //
 // Usage: node tools/docs/doc-audit.mjs [--out docs/audit/DOC_AUDIT.md] [--json lab10/results/x.json] [--today YYYY-MM-DD]
 // Exit code 0 = documentation is current (PASS), 1 = decay / drift found (FAIL).
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-import { cliLog, composeServices, days, documentedIn, extractRoutes, git, isAncestor, lines, read, startupOrder, walk } from './lib.mjs';
+import { cliLog, composeServices, days, docPages, documentedIn, extractRoutes, frontMatter, git, lines, PAGE_STATUSES, read, startupOrder, walk } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
@@ -93,19 +92,17 @@ const rows = registry.documents.map(d => {
 // ---------------------------------------------------------------- 2. structure drift of the passport
 const routes = extractRoutes();
 const checks = [];
-const sdd = read('docs/sdd.md');
-const readme = read('README.md');
-const isd = read('docs/isd.md');
-if (sdd) {
-  const missing = routes.filter(r => !documentedIn(sdd, r));
-  checks.push({ id: 'SDD-API', audience: 'розробники, QA', doc: 'docs/sdd.md', ok: !missing.length,
-    detail: `${routes.length - missing.length}/${routes.length} маршрутів у контрактах`, missing: missing.map(r => `${r.method} ${r.path}`) });
-} else checks.push({ id: 'SDD-API', audience: 'розробники, QA', doc: 'docs/sdd.md', ok: false, detail: 'документа немає — прогалина', missing: [] });
+const apiDoc = read('docs/api/index.md');
+const isd = read('docs/architecture/isd.md');
 {
+  const missing = routes.filter(r => !documentedIn(apiDoc, r));
+  checks.push({ id: 'API-ROUTES', audience: 'розробники, QA', doc: 'docs/api/index.md', ok: Boolean(apiDoc) && !missing.length,
+    detail: apiDoc ? `${routes.length - missing.length}/${routes.length} маршрутів у каталозі` : 'документа немає — прогалина', missing: missing.map(r => `${r.method} ${r.path}`) });
   const pub = routes.filter(r => r.public);
-  const missing = pub.filter(r => !documentedIn(readme, r));
-  checks.push({ id: 'README-API', audience: 'новачок, бізнес', doc: 'README.md', ok: !missing.length,
-    detail: `${pub.length - missing.length}/${pub.length} публічних маршрутів описано`, missing: missing.map(r => `${r.method} ${r.path}`) });
+  const lines_ = apiDoc.split('\n');
+  const pubMissing = pub.filter(r => !lines_.some(l => documentedIn(l, r) && /Public/.test(l)));
+  checks.push({ id: 'API-PUBLIC', audience: 'новачок, бізнес', doc: 'docs/api/index.md', ok: Boolean(apiDoc) && !pubMissing.length,
+    detail: `${pub.length - pubMissing.length}/${pub.length} публічних маршрутів позначено Public`, missing: pubMissing.map(r => `${r.method} ${r.path}`) });
 }
 if (isd) {
   const services = [...new Set(COMPOSE_FILES.flatMap(f => Object.keys(composeServices(f))))];
@@ -113,31 +110,33 @@ if (isd) {
   // production services must be rows of the ISD §2.1 table, not just mentioned somewhere
   const prodSection = (isd.split(/^### 2\.1/m)[1] ?? '').split(/^### /m)[0];
   const prodMissing = Object.keys(composeServices(PROD_COMPOSE)).filter(s => !prodSection.includes(`| \`${s}\` |`));
-  checks.push({ id: 'ISD-PROD', audience: 'DevOps', doc: 'docs/isd.md', ok: !prodMissing.length,
+  checks.push({ id: 'ISD-PROD', audience: 'DevOps', doc: 'docs/architecture/isd.md', ok: !prodMissing.length,
     detail: `${Object.keys(composeServices(PROD_COMPOSE)).length - prodMissing.length}/${Object.keys(composeServices(PROD_COMPOSE)).length} production-сервісів у таблиці §2.1`, missing: prodMissing });
   const order = startupOrder(composeServices(PROD_COMPOSE)).join(' → ');
   const declared = (isd.match(/startup-order \(prod\):\s*(.+)/) ?? [])[1]?.replace(/`/g, '').trim();
-  checks.push({ id: 'ISD-SERVICES', audience: 'DevOps', doc: 'docs/isd.md', ok: !missing.length,
+  checks.push({ id: 'ISD-SERVICES', audience: 'DevOps', doc: 'docs/architecture/isd.md', ok: !missing.length,
     detail: `${services.length - missing.length}/${services.length} сервісів compose описано`, missing });
-  checks.push({ id: 'ISD-ORDER', audience: 'DevOps', doc: 'docs/isd.md', ok: declared === order,
+  checks.push({ id: 'ISD-ORDER', audience: 'DevOps', doc: 'docs/architecture/isd.md', ok: declared === order,
     detail: `фактичний порядок: ${order}; в ISD: ${declared ?? '—'}`, missing: declared === order ? [] : [order] });
-} else checks.push({ id: 'ISD-SERVICES', audience: 'DevOps', doc: 'docs/isd.md', ok: false, detail: 'документа немає — прогалина', missing: [] });
+} else checks.push({ id: 'ISD-SERVICES', audience: 'DevOps', doc: 'docs/architecture/isd.md', ok: false, detail: 'документа немає — прогалина', missing: [] });
 
-// ---------------------------------------------------------------- 3. review cycles (docs/maintenance.md)
-const regime = read('docs/maintenance.md').split('\n')
-  .map(l => l.match(/^\|\s*`([^`]+)`\s*\|\s*([^|]+)\|\s*(\d+)\s*дн[^|]*\|\s*(\d{4}-\d{2}-\d{2})\s*\|/))
-  .filter(Boolean)
-  .map(([, doc, owner, cycle, reviewed]) => {
-    const changed = git(['log', '-1', '--format=%cs', '--', doc]);
-    const overdue = days(reviewed, TODAY) > Number(cycle);
-    // the doc changed in a commit after the last update of the regime table = change not reviewed
-    const docCommit = git(['log', '-1', '--format=%H', '--', doc], { log: false });
-    const regimeCommit = git(['log', '-1', '--format=%H', '--', 'docs/maintenance.md'], { log: false });
-    const behind = Boolean(docCommit && regimeCommit) && !isAncestor(docCommit, regimeCommit);
-    return { doc, owner: owner.trim(), cycle: Number(cycle), reviewed, next: new Date(Date.parse(reviewed) + Number(cycle) * 864e5).toISOString().slice(0, 10), changed, overdue, behind, ok: !overdue && !behind };
-  });
-if (regime.length) checks.push({ id: 'REGIME', audience: 'усі', doc: 'docs/maintenance.md', ok: regime.every(r => r.ok),
-  detail: `${regime.filter(r => r.ok).length}/${regime.length} документів у межах циклу перегляду`, missing: regime.filter(r => !r.ok).map(r => `${r.doc}: ${r.overdue ? 'перегляд прострочено' : 'змінено після останнього запису перегляду'}`) });
+// ---------------------------------------------------------------- 3. page passports (front matter, lab 11)
+const GENERATED = new Set([OUT, 'docs/audit/DOC_AUDIT.md']);
+const regime = docPages().filter(p => !GENERATED.has(p)).map(doc => {
+  const meta = frontMatter(read(doc));
+  const problems = [];
+  if (!meta) problems.push('немає front matter');
+  else {
+    for (const key of ['owner', 'status', 'review_date']) if (!meta[key]) problems.push(`немає ${key}`);
+    if (meta.status && !PAGE_STATUSES.includes(meta.status)) problems.push(`status ${meta.status}?`);
+    if (meta.status === 'deprecated' && !meta.replaced_by) problems.push('deprecated без replaced_by');
+  }
+  const overdue = Boolean(meta?.review_date) && meta.status !== 'deprecated' && meta.review_date < TODAY;
+  if (overdue) problems.push(`review_date ${meta.review_date} прострочено`);
+  return { doc, owner: meta?.owner ?? '—', status: meta?.status ?? '—', review: meta?.review_date ?? '—', overdue, problems, ok: !problems.length };
+});
+checks.push({ id: 'PASSPORT', audience: 'усі', doc: 'docs/**/*.md', ok: regime.every(r => r.ok),
+  detail: `${regime.filter(r => r.ok).length}/${regime.length} сторінок з валідним паспортом і review_date у майбутньому`, missing: regime.filter(r => !r.ok).map(r => `${r.doc}: ${r.problems.join(', ')}`) });
 
 // ---------------------------------------------------------------- verdict
 const decay = rows.filter(r => r.decay);
@@ -154,6 +153,8 @@ const where = r => (r.path ? `\`${r.path}\`` : r.kind === 'git-log' ? 'git log' 
 const v = x => (x === null || x === undefined ? '—' : x);
 
 const md = [];
+const nextReview = new Date(Date.parse(TODAY) + 90 * 864e5).toISOString().slice(0, 10);
+md.push('---', 'title: Аудит актуальності документації', 'owner: Sofiia', 'status: published', `review_date: ${nextReview}`, 'tags: [architecture, ops]', 'generated: tools/docs/doc-audit.mjs', '---', '');
 md.push(`# Documentation Decay Audit — Furniture.Wholesale`, '',
   `> Згенеровано: \`node tools/docs/doc-audit.mjs\` · HEAD \`${head}\` · дата аудиту ${TODAY} · пороги: > ${SUSPICIOUS} днів підозрілий, > ${STALE} днів застарілий, > ${DRIFT} комітів коду без оновлення документа = дрейф`, '',
   `**Статус: ${pass ? '✅ PASS — документація актуальна' : '❌ FAIL — Documentation Decay'}** · decay ${decay.length} · dead ${dead.length} · вердиктів не виконано ${pending.length} · дрейф ${drift.length}`, '');
@@ -171,11 +172,8 @@ md.push(`**Dead Documentation** (документ без споживача): ${
 md.push('## 4. Структурний дрейф паспорта', '', '| Перевірка | Аудиторія | Документ | Результат | Деталі |', '|---|---|---|---|---|');
 checks.forEach(c => md.push(`| ${c.id} | ${c.audience} | \`${c.doc}\` | ${c.ok ? '✅' : '❌'} | ${c.detail}${c.missing.length ? `; бракує: ${c.missing.slice(0, 8).map(m => `\`${m}\``).join(', ')}${c.missing.length > 8 ? ` … ще ${c.missing.length - 8}` : ''}` : ''} |`));
 
-if (regime.length) {
-  md.push('', '## 5. Регламент перегляду', '', '| Документ | Власник | Цикл, днів | Останній перегляд | Наступний | Останні зміни | Стан |', '|---|---|---:|---|---|---|---|');
-  regime.forEach(r => md.push(`| \`${r.doc}\` | ${r.owner} | ${r.cycle} | ${r.reviewed} | ${r.next} | ${v(r.changed)} | ${r.ok ? '✅' : r.overdue ? '❌ прострочено' : '❌ змінено після перегляду'} |`));
-}
-
+md.push('', '## 5. Паспорти сторінок (front matter)', '', '| Сторінка | Власник | Статус | review_date | Стан |', '|---|---|---|---|---|');
+regime.forEach(r => md.push(`| \`${r.doc}\` | ${r.owner} | ${r.status} | ${r.review} | ${r.ok ? '✅' : `❌ ${r.problems.join(', ')}`} |`));
 md.push('', '## 6. Матриця вердиктів', '', '| # | Документ | Вердикт | Обґрунтування | Виконано |', '|---:|---|---|---|---|');
 rows.forEach((r, i) => md.push(`| ${i + 1} | ${r.title} | **${VERD[r.verdict]}** | ${r.reason} | ${r.verdictApplied ? '✅' : '⏳'} |`));
 

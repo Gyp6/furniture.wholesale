@@ -1,3 +1,11 @@
+---
+title: "Стандарти коду"
+owner: Max
+status: published
+review_date: 2027-05-25
+tags: [developer]
+---
+
 <h1 align="center">📜 Code Style Guide &<br> Naming Conventions</h1>
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -267,3 +275,8 @@ async validateCode(code: string): Promise<void> {
 ```
 
 #### 💡 Цей гайд є "законом" репозиторію. Порушення правил веде до відхилення Pull Request.
+
+## Пов'язані документи
+
+- [[CONTRIBUTING]] — процес зміни
+- [[local-setup]] — лінтери і тести

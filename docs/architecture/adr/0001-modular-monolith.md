@@ -1,3 +1,13 @@
+---
+title: "ADR-0001: Модульний моноліт"
+owner: Max
+status: published
+review_date: 2027-05-25
+tags: [architecture]
+adr: "0001"
+adr_status: Accepted
+---
+
 # Architectural Decision Record (ADR): System Style
 
 | Статус | Дата | Проєкт | Автор |
@@ -49,3 +59,8 @@
 
 ---
 *Документ є частиною системної документації проєкту та обов'язковий до ознайомлення всім учасникам розробки.*
+
+## Пов'язані документи
+
+- [[sdd]] — чинна структура модулів
+- [[0002-postgresql-prisma-data-store|ADR-0002]] — сховище для моноліту

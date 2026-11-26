@@ -1,0 +1,7 @@
+# Lab 11 — pinned toolchain of the documentation site (pip install -r docs/requirements.txt)
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+mkdocs-mermaid2-plugin==1.2.3
+mkdocs-git-revision-date-localized-plugin==1.7.1
+mkdocs-roamlinks-plugin==0.3.2
+mkdocs-redirects==1.2.3

@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Потік замовлення через «Billing Module» застарів. Не використовуйте цей документ як опис поточної системи. Актуально: [docs/sdd.md §6](../sdd.md#6-ключові-потоки).
+---
+title: "Data flow & interaction"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [architecture]
+replaced_by: ../architecture/sdd.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Потік замовлення через «Billing Module» застарів. Не використовуйте цей документ як опис поточної системи. Актуально: [SDD §6](../architecture/sdd.md#6-ключові-потоки).
 
 # Data Flow & Interaction Specification
 

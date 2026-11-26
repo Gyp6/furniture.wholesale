@@ -1,2 +1,16 @@
-# '*' означает все файлы. За ними закрепляется ваш GitHub-ник.
+# '*' — усі файли: за замовчуванням власник Max.
 * @Yanbellq
+
+# Lab 11 — owners of the knowledge base: a change in these paths can not be merged
+# without the owner's approval (branch protection: "Require review from Code Owners").
+# Owner of a single page is also recorded in its front matter (owner:).
+
+/docs/                    @SSophiaStep
+/docs/architecture/       @SSophiaStep @Yanbellq
+/docs/api/                @SSophiaStep @Yanbellq
+/docs/developer/code-style.md  @Yanbellq
+/mkdocs.yml               @SSophiaStep
+/README.md                @SSophiaStep
+/CHANGELOG.md             @SSophiaStep
+/.github/workflows/docs*.yml   @SSophiaStep
+/tools/docs/              @SSophiaStep

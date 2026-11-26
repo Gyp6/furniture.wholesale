@@ -12,3 +12,12 @@ deploy/env
 
 # lab 7: local hotspot reports (CI uploads them as an artifact)
 /reports/
+
+# lab 11: generated documentation site, SDK and code reference
+/site/
+/sdk/
+/docs/developer/reference/
+
+# Obsidian personal workspace state (vault = docs/)
+docs/.obsidian/workspace*.json
+docs/.obsidian/cache

@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Документ процесу — результати тестування MVP на червень 2026 (5 сценаріїв, Jest). Не використовуйте цей документ як опис поточної системи. Актуально: `cd server && bun test`, ворота якості — [docs/isd.md §5](isd.md#5-cicd-і-quality-gates).
+---
+title: "Test Summary Report MVP"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [developer]
+replaced_by: ../developer/local-setup.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Документ процесу — результати тестування MVP на червень 2026 (5 сценаріїв, Jest). Не використовуйте цей документ як опис поточної системи. Актуально: `cd server && bun test`, ворота якості — [ISD §5](../architecture/isd.md#5-cicd-і-quality-gates).
 
 # ЗВІТ ПРО РЕЗУЛЬТАТИ ТЕСТУВАННЯ (Test Summary Report)
 

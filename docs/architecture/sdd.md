@@ -1,8 +1,15 @@
-<!-- doc-owner: Sofiia (co-owner: Max) · category: architectural · review-cycle: 180 days · see docs/maintenance.md -->
+---
+title: "SDD — System Design Document"
+owner: Sofiia
+status: published
+review_date: 2027-05-25
+tags: [architecture]
+---
+
 # SDD — System Design Document: Furniture.Wholesale (Gyp6.sale)
 
 > **Що це:** як система влаштована всередині — контейнери, компоненти, дані, контракти.
-> **Де вона працює** — див. [ISD](isd.md). **Чому саме так** — див. [ADR](architecture/adr/README.md).
+> **Де вона працює** — див. [ISD](isd.md). **Чому саме так** — див. [ADR](adr/index.md).
 > Джерела істини: `server/src/**` (NestJS), `server/src/infrastructure/prisma/schema.prisma`, Swagger `/docs/swagger`.
 
 ## 1. Контекст і призначення
@@ -73,14 +80,14 @@ C4Component
 - **Розгортання:** [ISD §2, сервіс `frontend`](isd.md#2-топологія-розгортання).
 
 ### 3.2 API — `server/`
-Модульний моноліт ([ADR-0001](adr/ADR-001-system-style.md)): модулі спілкуються викликами в пам'яті, кожен має шари `application` / `domain` / `infrastructure/api`.
+Модульний моноліт ([ADR-0001](adr/0001-modular-monolith.md)): модулі спілкуються викликами в пам'яті, кожен має шари `application` / `domain` / `infrastructure/api`.
 
 | Модуль | Відповідальність | Ключові класи | Взаємодіє з |
 |---|---|---|---|
 | `core` | health-check, конфігурація, глобальні фільтри, логування | `HealthController`, `HealthService` | [PostgreSQL](#33-postgresql), [Redis](#34-redis) |
 | `auth` | реєстрація, вхід, скидання пароля (Better Auth), RBAC/ABAC (CASL) | `AuthController`, `CaslAbilityFactory` | `identity`, [Redis](#34-redis), Google OAuth |
 | `identity` | профіль користувача, OTP-верифікація e-mail, компанії | `UserController`, `CompanyController` | [PostgreSQL](#33-postgresql), [Object Storage](#35-object-storage), Resend |
-| `catalog` | товари, категорії, простори, теги, габарити; **оптовий прайс-лист у UAH** | `ProductController`, `ProductService`, `PriceListService`, `ExchangeRateClient`, `Money`, `FxQuote` | [PostgreSQL](#33-postgresql), НБУ API ([ADR-0003](architecture/adr/0003-resilient-fx-integration.md)) |
+| `catalog` | товари, категорії, простори, теги, габарити; **оптовий прайс-лист у UAH** | `ProductController`, `ProductService`, `PriceListService`, `ExchangeRateClient`, `Money`, `FxQuote` | [PostgreSQL](#33-postgresql), НБУ API ([ADR-0003](adr/0003-resilient-fx-integration.md)) |
 | `catalog` · вивантаження | **CSV-файл прайс-листа для Excel / 1C** (`GET /api/v1/products/price-list/export`, ЛР10) | `PriceListExportService` → `PriceListFile { fileName, mimeType, content, degraded }` | `PriceListService`, `catalog/exporters` |
 | `catalog/exporters` | CSV-форматування прайс-листа (композиція, ЛР8) | `PriceListCsvExporter`, `TableWriter`, `EXCEL_UA_CSV` | — |
 | `bundle` | бандли користувача і постачальника, fork, публічне посилання | `BundleController`, `BundleService` | `catalog`, [PostgreSQL](#33-postgresql) |
@@ -90,7 +97,7 @@ C4Component
 - **Розгортання:** [ISD §2, сервіс `backend`](isd.md#2-топологія-розгортання); змінні середовища — [ISD §3](isd.md#3-середовища-і-змінні).
 
 ### 3.3 PostgreSQL
-Основне сховище з ACID-транзакціями для замовлень ([ADR-0002](architecture/adr/0002-postgresql-prisma-data-store.md)). Схема — `schema.prisma`, 8 міграцій. Розгортання і бекап — [ISD §4, §6](isd.md#4-сховища-даних).
+Основне сховище з ACID-транзакціями для замовлень ([ADR-0002](adr/0002-postgresql-prisma-data-store.md)). Схема — `schema.prisma`, 8 міграцій. Розгортання і бекап — [ISD §4, §6](isd.md#4-сховища-даних).
 
 ### 3.4 Redis
 Сесії Better Auth, OTP-коди, кеш, черга BullMQ для листів. Дані відтворювані — [ISD §6](isd.md#6-моніторинг-і-резервне-копіювання).
@@ -99,7 +106,7 @@ C4Component
 S3-сумісне сховище (LocalStack у dev). Клієнт завантажує файли напряму за presigned URL від `S3Service`. [ISD §4](isd.md#4-сховища-даних).
 
 ### 3.6 Зовнішні системи
-- **НБУ API** — курс USD→UAH для прайс-листа; таймаут 500 мс, 3 спроби, fallback на останній відомий курс або на USD з `degraded: true` ([ADR-0003](architecture/adr/0003-resilient-fx-integration.md)).
+- **НБУ API** — курс USD→UAH для прайс-листа; таймаут 500 мс, 3 спроби, fallback на останній відомий курс або на USD з `degraded: true` ([ADR-0003](adr/0003-resilient-fx-integration.md)).
 - **Resend** — листи (OTP, підтвердження і статуси замовлень) через чергу BullMQ.
 - **Google OAuth2** — вхід через Better Auth.
 
@@ -161,69 +168,9 @@ erDiagram
 - Ціни зберігаються в USD; `OrderItem` фіксує знімок ціни, назви і SKU на момент покупки. `BundleItem` може містити товар або вкладений бандл; бандл може бути fork-ом іншого.
 
 ## 5. API-контракти
-
-Префікс `/api`, версія в URI `v1`. Повна схема DTO — Swagger `/docs/swagger`, OpenAPI `/docs/openapi.yaml` (генерується сервером під час запуску). Помилки мають єдиний формат `{ statusCode, message, error }` (глобальний фільтр `core`).
-
-| Модуль | Метод | Шлях | Доступ | Призначення | Контролер |
-|---|---|---|---|---|---|
-| core | GET | `/api/v1` | Public | Welcome endpoint | `health.controller` |
-| core | GET | `/api/v1/health` | Public | Health check endpoint | `health.controller` |
-| core | GET | `/api/v1/db-health` | Public | Database health check endpoint | `health.controller` |
-| core | GET | `/api/v1/auth/ok` | Public | Auth health check endpoint | `health.controller` |
-| auth | POST | `/api/v1/auth/sign-up/email` | Public (Better Auth) | Register a new user endpoint | `auth.controller` |
-| auth | POST | `/api/v1/auth/sign-in/email` | Public (Better Auth) | Login user endpoint | `auth.controller` |
-| auth | POST | `/api/v1/auth/request-password-reset` | Public (Better Auth) | Forgot user password endpoint | `auth.controller` |
-| auth | POST | `/api/v1/auth/reset-password` | Public (Better Auth) | Reset user password endpoint | `auth.controller` |
-| bundle | GET | `/api/v1/bundles/my` | User | Get bundles owned by the current authenticated user | `bundle.controller` |
-| bundle | GET | `/api/v1/bundles/supplier` | Public | Get all active supplier bundles (available for purchase) | `bundle.controller` |
-| bundle | GET | `/api/v1/bundles/share/{token}` | Public | Get shared bundle by public token (No Auth Required) | `bundle.controller` |
-| bundle | GET | `/api/v1/bundles/{id}` | User | Get bundle by ID | `bundle.controller` |
-| bundle | POST | `/api/v1/bundles` | User | Create a new empty bundle | `bundle.controller` |
-| bundle | PATCH | `/api/v1/bundles/{id}` | User | Update bundle details (meta / status) | `bundle.controller` |
-| bundle | POST | `/api/v1/bundles/{id}/share` | User | Enable public sharing for bundle and generate token | `bundle.controller` |
-| bundle | DELETE | `/api/v1/bundles/{id}/share` | User | Disable public sharing for bundle | `bundle.controller` |
-| bundle | POST | `/api/v1/bundles/{id}/fork` | User | Fork a public bundle into a new design concept | `bundle.controller` |
-| bundle | POST | `/api/v1/bundles/{id}/items` | User | Add product or SUPPLIER bundle to item list | `bundle.controller` |
-| bundle | DELETE | `/api/v1/bundles/{id}/items/{itemId}` | User | Remove item row from bundle | `bundle.controller` |
-| bundle | DELETE | `/api/v1/bundles/{id}` | User | Delete bundle cascade | `bundle.controller` |
-| catalog | GET | `/api/v1/categories` | Public | Get all root categories with children | `category.controller` |
-| catalog | GET | `/api/v1/categories/{slug}` | Public | Get category by slug | `category.controller` |
-| catalog | POST | `/api/v1/categories` | ADMIN | Create category (admin only) | `category.controller` |
-| catalog | GET | `/api/v1/dimension` | Public | Get all product dimensions | `dimension.controller` |
-| catalog | GET | `/api/v1/products` | Public | Get all active products | `product.controller` |
-| catalog | GET | `/api/v1/products/my` | SUPPLIER, ADMIN | Get my products (supplier only) | `product.controller` |
-| catalog | GET | `/api/v1/products/price-list` | Public | Wholesale price list in UAH (NBU exchange rate) | `product.controller` |
-| catalog | GET | `/api/v1/products/price-list/export` | Public | Download wholesale price list as CSV for Excel / 1C (`text/csv`, `Content-Disposition: attachment`, `X-FX-Source`, `X-Degraded`) | `product.controller` |
-| catalog | GET | `/api/v1/products/{id}` | Public | Get product by id | `product.controller` |
-| catalog | POST | `/api/v1/products` | User | Create product (supplier only) | `product.controller` |
-| catalog | PATCH | `/api/v1/products/{id}` | User | Update product (owner only) | `product.controller` |
-| catalog | PATCH | `/api/v1/products/{id}/status` | User | Update product status (owner only) | `product.controller` |
-| catalog | DELETE | `/api/v1/products/{id}` | User | Delete product (owner only) | `product.controller` |
-| catalog | POST | `/api/v1/products/upload-url` | User | Get presigned URL for product image upload | `product.controller` |
-| catalog | GET | `/api/v1/spaces` | Public | Get all space types | `space.controller` |
-| catalog | GET | `/api/v1/spaces/{slug}` | Public | Get space by slug | `space.controller` |
-| catalog | GET | `/api/v1/tags` | Public | Get all product tags | `tag.controller` |
-| catalog | GET | `/api/v1/tags/{slug}` | Public | Get tag by slug | `tag.controller` |
-| identity | GET | `/api/v1/company/tax/{taxId}` | Public | Find company by tax id | `company.controller` |
-| identity | PATCH | `/api/v1/company/my` | User | Update company profile of the logged-in supplier | `company.controller` |
-| identity | POST | `/api/v1/company/my/upload-url/logo` | User | Get presigned URL for company logo upload (PNG only) | `company.controller` |
-| identity | POST | `/api/v1/company/my/upload-url/banner` | User | Get presigned URL for company banner upload (PNG only) | `company.controller` |
-| identity | POST | `/api/v1/company/my/upload-url/terms` | User | Get presigned URL for company terms upload (PDF only) | `company.controller` |
-| identity | GET | `/api/v1/company/{id}` | Public | Find company by id | `company.controller` |
-| identity | GET | `/api/v1/user/me` | User | Return user object endpoint | `user.controller` |
-| identity | GET | `/api/v1/user/check-session` | User | Check session endpoint | `user.controller` |
-| identity | GET | `/api/v1/user/resend-otp` | User | Resend OTP endpoint | `user.controller` |
-| identity | POST | `/api/v1/user/verify-email` | User | Verify email endpoint | `user.controller` |
-| order | POST | `/api/v1/orders` | User | Create a new order from active space bundle items | `order.controller` |
-| order | GET | `/api/v1/orders/my` | User | Get current user placed orders | `order.controller` |
-| order | GET | `/api/v1/orders/received` | User | Get orders received by the supplier | `order.controller` |
-| order | GET | `/api/v1/orders/{id}` | User | Get details of a single order or sub-order | `order.controller` |
-| order | PATCH | `/api/v1/orders/{id}/status` | User | Update status of order or sub-order | `order.controller` |
-| order | POST | `/api/v1/orders/check-stock` | User | Check stock availability for items | `order.controller` |
+Каталог усіх маршрутів з доступом і контролерами, формат помилок і аутентифікація — на рівні **API Docs**: [docs/api](../api/index.md). Тут SDD фіксує лише архітектурне правило: контракти між модулями — інтерфейси і DI-токени, а не прямі імпорти класів.
 
 **Внутрішні контракти між модулями (ЛР8, DI-токени):** `ORDER_PLACEMENT`, `ORDER_QUERIES`, `ORDER_STATUS_WORKFLOW`, `SUB_ORDER_TRANSITIONS` — інтерфейси, які інжектить `OrderController`; `ORDER_REPOSITORY`, `PRODUCT_REPOSITORY`, `BUNDLE_READER`, `STOCK_LEDGER` — порти доступу до даних.
-
-**Контракти поведінки для QA:** bun-тести поруч із кодом (`*.spec.ts`), мутаційні тести Stryker (ЛР5), k6-сценарії `perf/price-list.k6.js` (ЛР2), формат CSV — `price-list-csv.spec.ts`, вивантаження — `price-list-export.service.spec.ts`. Запуск: `cd server && bun test`.
 
 ## 6. Ключові потоки
 
@@ -231,3 +178,10 @@ erDiagram
 2. **Прайс-лист:** `GET /api/v1/products/price-list` → `PriceListService` паралельно читає товари і курс НБУ → `FxQuote` → `Money`; при збої НБУ — заголовок `X-Degraded: fx`, а не HTTP 500.
 3. **CSV-прайс-лист:** `GET /api/v1/products/price-list/export` → `PriceListExportService` бере той самий прайс-лист (з деградацією НБУ) → `createPriceListCsv(currency)` → файл `price-list-<дата курсу>.csv`; при збої НБУ ціни в USD і `X-Degraded: fx`.
 4. **Файли:** клієнт просить presigned URL (`POST …/upload-url`) і кладе файл прямо в S3, оминаючи API.
+
+## Пов'язані документи
+
+- [[isd]] — де розгортається кожен компонент
+- [[0001-modular-monolith|ADR-0001]] · [[0002-postgresql-prisma-data-store|ADR-0002]] · [[0003-resilient-fx-integration|ADR-0003]] — рішення, що сформували будову
+- [API Docs](../api/index.md) — маршрути і контракти
+- [[local-setup]] — як запустити систему локально

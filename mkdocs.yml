@@ -1,0 +1,116 @@
+# Lab 11 — Documentation as Code: knowledge base of Furniture.Wholesale (MkDocs Material).
+# Build:   mkdocs build --strict      (any warning = exit code 1: dead link, page outside nav, bad anchor)
+# Serve:   mkdocs serve               (or the Docker image tools/docs-site/Dockerfile, see docs/developer/local-setup.md)
+site_name: Furniture.Wholesale — база знань
+site_description: B2B-маркетплейс меблів Gyp6.sale — Documentation as Code
+site_url: https://gyp6.github.io/furniture.wholesale/
+repo_url: https://github.com/Gyp6/furniture.wholesale
+repo_name: Gyp6/furniture.wholesale
+edit_uri: edit/main/docs/
+copyright: Gyp6.sale · Apache-2.0
+
+docs_dir: docs
+# Deprecated documents stay in Git (status: deprecated) but are not published as pages.
+exclude_docs: |
+  archive/*.md
+  !archive/index.md
+  design/
+  marketing_kit/
+  audit/registry.json
+
+theme:
+  name: material
+  language: uk
+  logo: logo.png
+  favicon: logo.png
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle: { icon: material/brightness-7, name: Темна тема }
+    - scheme: slate
+      primary: indigo
+      toggle: { icon: material/brightness-4, name: Світла тема }
+
+# Four-level pyramid (Lecture 9): README -> Developer -> API -> Architecture
+nav:
+  - Головна: index.md
+  - "2 · Developer Docs":
+      - developer/index.md
+      - Локальне середовище: developer/local-setup.md
+      - CONTRIBUTING і Definition of Done: developer/CONTRIBUTING.md
+      - Стандарти коду: developer/code-style.md
+      - Регламент підтримки: developer/maintenance.md
+      - Handover і Bus Factor: developer/handover.md
+  - "3 · API Docs":
+      - api/index.md
+  - "4 · Architecture Docs":
+      - architecture/index.md
+      - SDD: architecture/sdd.md
+      - ISD: architecture/isd.md
+      - Кущ ADR:
+          - architecture/adr/index.md
+          - ADR-0001 Модульний моноліт: architecture/adr/0001-modular-monolith.md
+          - ADR-0002 PostgreSQL + Prisma: architecture/adr/0002-postgresql-prisma-data-store.md
+          - ADR-0003 Інтеграція з НБУ: architecture/adr/0003-resilient-fx-integration.md
+          - ADR-0004 Документація як код (superseded): architecture/adr/0004-documentation-as-code.md
+          - ADR-0005 Піраміда і MkDocs: architecture/adr/0005-documentation-pyramid-mkdocs.md
+      - Матриця аудиторій: architecture/audience-coverage.md
+      - Аудит актуальності: audit/DOC_AUDIT.md
+      - Архів (deprecated): archive/index.md
+
+# Strict mode turns every one of these into a failed build
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+plugins:
+  - search:
+      lang: [uk, en]
+  - roamlinks            # Obsidian [[wikilinks]] -> regular links
+  - mermaid2             # C4 / ER / flowchart diagrams of SDD and ISD
+  - git-revision-date-localized:
+      type: date
+      locale: uk
+      fallback_to_build_date: true
+      enable_git_follow: true   # moved pages (SDD, ISD, ADR) keep their history
+  - redirects:
+      redirect_maps:
+        sdd.md: architecture/sdd.md
+        isd.md: architecture/isd.md
+        maintenance.md: developer/maintenance.md
+        handover.md: developer/handover.md
+        adr/ADR-001-system-style.md: architecture/adr/0001-modular-monolith.md
+        specs/code-style-guide.md: developer/code-style.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      # GitHub-compatible anchors that keep Cyrillic: links work both on GitHub and on the site
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds: { case: lower }
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom

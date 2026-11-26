@@ -1,4 +1,11 @@
-<!-- doc-owner: Sofiia (co-owner: Max) · category: operational · review-cycle: 90 days · see docs/maintenance.md -->
+---
+title: "Handover Package і Bus Factor"
+owner: Sofiia
+status: published
+review_date: 2027-02-24
+tags: [developer, ops]
+---
+
 # Handover Package — передача Furniture.Wholesale команді супроводу
 
 > Мінімальний пакет, з яким нова команда може прийняти систему: що читати, як запустити, хто що знає і де ризик втрати знань.
@@ -6,26 +13,25 @@
 
 ## 1. Реєстр документів паспорта
 
-| Документ | Що відповідає | Власник | Цикл | Останній перегляд | Актуальність |
-|---|---|---|---|---|---|
-| [README.md](../README.md) | що робить система, швидкий старт, онбординг, публічне API | Sofiia | 90 днів | 2026-11-26 | ✅ 19/19 публічних маршрутів |
-| [docs/sdd.md](sdd.md) | C4 (контейнери, компоненти прайс-листа), модулі, ER-модель, 54 API-контракти | Sofiia, Max | 180 днів | 2026-11-26 | ✅ 54/54 маршрутів |
-| [docs/isd.md](isd.md) | dev / test / production, змінні, CI/CD, Quality Gates, моніторинг, RTO / RPO | Sofiia, Max | 90 днів | 2026-11-26 | ✅ 6/6 production-сервісів, порядок запуску збігається |
-| [docs/architecture/adr/](architecture/adr/README.md) | чому моноліт, PostgreSQL + Prisma, інтеграція з НБУ, docs-as-code | Sofiia | 180 днів | 2026-11-26 | ✅ 4 записи, Accepted |
-| [docs/maintenance.md](maintenance.md) | власники, цикли, правило «зміна коду = зміна документації», журнал переглядів | Sofiia | 90 днів | 2026-11-26 | ✅ 0 прострочених |
-| [docs/audit/DOC_AUDIT.md](audit/DOC_AUDIT.md) | реєстр усіх носіїв знань, метрики Git, вердикти | Sofiia | при кожному аудиті | 2026-11-26 | ✅ decay 0, dead 0, дрейф 0 |
-| `deploy/lab2/README.md` | тестовий стенд: k6, fake НБУ, fault injection | Sofiia | 90 днів | 2026-11-26 | ✅ |
-| Swagger `/docs/swagger` | DTO і схеми відповідей (генерується сервером) | Max | — | runtime | ✅ завжди з коду |
+| Рівень | Документ | Що відповідає |
+|---|---|---|
+| 1 | [README](https://github.com/Gyp6/furniture.wholesale#readme) | що робить система, швидкий старт за 5 хвилин, посилання на базу знань |
+| 2 | [[local-setup]], [[CONTRIBUTING]], [[code-style]] | як приєднатися до розробки |
+| 3 | [API Docs](../api/index.md) | маршрути, контракт, інтеграція |
+| 4 | [[sdd]], [[isd]], [кущ ADR](../architecture/adr/index.md) | як влаштовано, де працює, чому так |
+| супровід | [[maintenance]], [аудит актуальності](../audit/DOC_AUDIT.md) | власники, цикли, decay / dead / дрейф |
 
-Застарілі документи з банером **DEPRECATED** (`docs/sad/`, `docs/specs/api-contract…`, `data-contracts…`, `data-flow`, `EXPLANATORY_NOTE`, `TEST_SUMMARY`, `server/docs/`, `docs/design/`, `docs/marketing_kit/`) у передачу не входять.
+Власник, статус і дата перегляду кожної сторінки — у її front matter; зведення будує `review-audit.mjs` у CI. Сайт бази знань: <https://gyp6.github.io/furniture.wholesale/>.
+
+Застарілі документи (`status: deprecated`, [[archive/index|архів]]) у передачу не входять.
 
 ## 2. Онбординг нового розробника: від README до локального запуску
 
 1. **Доступи (день 0).** Отримати від власника доступ до GitHub-репозиторію `Gyp6/furniture.wholesale` і локальні значення `server/.env` (OAuth, Resend). Встановити Node 24, Bun 1.3, Docker, Git.
-2. **Прочитати (30 хв).** README → «Карта документації» → [SDD §1–3](sdd.md) (модулі і з ким вони взаємодіють) → [ISD §1–3](isd.md) (середовища і змінні).
+2. **Прочитати (30 хв).** README → база знань → [SDD §1–3](../architecture/sdd.md) (модулі і з ким вони взаємодіють) → [ISD §1–3](../architecture/isd.md) (середовища і змінні).
 3. **Запустити (15 хв).** README → «Швидкий старт за 5 хвилин»: `bun install` → `.env` з шаблонів → `make env-up && make s3-setup && make s3-cors` → `bunx prisma db push && bunx prisma db seed` → `bun run dev` у `server/` і `client/`. Перевірка: `GET http://localhost:4200/api/v1/health` і вхід під `supplier@gyp6.sale`.
 4. **Переконатися, що все зелене.** `cd server && bun test` (130 тестів), `bun run docs:audit` → `STATUS: PASS`.
-5. **Перша зміна.** Гілка → зміна → оновлення SDD / ISD / README за правилом [maintenance.md](maintenance.md) → PR (чекліст у шаблоні) → CI `Docs Gate` і `Complexity & Hotspots` зелені.
+5. **Перша зміна.** Гілка → зміна → оновлення SDD / ISD / README за правилом [[maintenance]] → PR (чекліст у шаблоні) → CI `Docs Gate` і `Complexity & Hotspots` зелені.
 
 ## 3. Хто що знає (контакти супроводу)
 
@@ -55,7 +61,7 @@
 
 **Темні зони (знання є лише в голові однієї людини і ніде не записані):**
 - доступ і конфігурація production VPS (SSH-ключ, reverse proxy, `env/.env.api`, `env/.env.web`) — лише Max;
-- ручний бекап PostgreSQL на VPS ([ISD §6](isd.md#6-моніторинг-і-резервне-копіювання)) — лише Max, без перевіреного відновлення;
+- ручний бекап PostgreSQL на VPS ([ISD §6](../architecture/isd.md#6-моніторинг-і-резервне-копіювання)) — лише Max, без перевіреного відновлення;
 - налаштування Better Auth / Google OAuth (callback URL, ключі) — лише Max;
 - метрики якості ЛР1–9 (Lizard, Stryker, k6, CK, economics) — лише Sofiia.
 
@@ -74,3 +80,7 @@
 **Документація — так.** Паспорт повний і актуальний: аудит `PASS` (decay 0, dead 0, структурний дрейф 0), матриця аудиторій закрита 15 / 15, правило «зміна коду = зміна документації» перевіряється CI, у кожного документа є власник і цикл перегляду. Новачок проходить шлях від README до запущеної системи за 5 кроків.
 
 **Знання людей — ще ні.** 8 з 10 компонентів мають bus factor 1, а production-доступ і бекапи — темна зона однієї людини. Тому поточний стан — **«Ready to Handover with conditions»**: передача можлива, якщо до неї виконано пункти 2 і 3 плану (runbook VPS і перевірене відновлення БД). Після пунктів 1–5 система переходить у стан «Always Ready to Handover».
+
+## Пов'язані документи
+
+- [[maintenance]] · [[sdd]] · [[isd]] · [[local-setup]]

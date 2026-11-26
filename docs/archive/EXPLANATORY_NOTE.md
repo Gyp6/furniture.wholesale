@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Документ процесу — знімок стану MVP на червень 2026. Не використовуйте цей документ як опис поточної системи. Актуально: [README](../README.md), [docs/sdd.md](sdd.md), [docs/isd.md](isd.md).
+---
+title: "Пояснювальна записка MVP"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [architecture]
+replaced_by: ../architecture/sdd.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Документ процесу — знімок стану MVP на червень 2026. Не використовуйте цей документ як опис поточної системи. Актуально: [README](https://github.com/Gyp6/furniture.wholesale#readme), [SDD](../architecture/sdd.md), [ISD](../architecture/isd.md).
 
 # ПОЯСНЮВАЛЬНА ЗАПИСКА
 ## Технічний «паспорт» проєкту Furniture.Wholesale

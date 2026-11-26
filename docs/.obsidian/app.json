@@ -1,0 +1,7 @@
+{
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "alwaysUpdateLinks": true,
+  "showFrontmatter": true,
+  "userIgnoreFilters": ["archive/", "design/", "marketing_kit/", "developer/reference/"]
+}

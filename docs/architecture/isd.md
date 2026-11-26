@@ -1,4 +1,11 @@
-<!-- doc-owner: Sofiia (co-owner: Max) · category: operational · review-cycle: 90 days · see docs/maintenance.md -->
+---
+title: "ISD — Infrastructure Specification"
+owner: Sofiia
+status: published
+review_date: 2027-02-24
+tags: [architecture, ops]
+---
+
 # ISD — Infrastructure Specification Document: Furniture.Wholesale
 
 > **Що це:** де і на чому працює система — середовища, контейнери, змінні, CI/CD, моніторинг, бекапи.
@@ -21,7 +28,7 @@ flowchart LR
   user((Користувач)) -->|HTTPS| proxy[reverse proxy на VPS]
   proxy -->|127.0.0.1:3000| frontend
   frontend -->|http://backend:4200| backend
-  migrate[[migrate one-shot]] -->|prisma migrate deploy| postgres
+  migrate[/migrate one-shot/] -->|prisma migrate deploy| postgres
   backend -.->|після migrate| migrate
   backend --> postgres[(postgres)]
   backend --> redis[(redis)]
@@ -55,7 +62,7 @@ PostgreSQL у dev — локальний сервер або контейнер;
 
 ### 2.3 Test — `deploy/lab2/docker-compose.yaml` (ЛР2, ЛР5)
 
-`postgres` (healthcheck) → `migrate` (one-shot: `prisma migrate deploy` + seed) → `api` (`cpus: 1.0`, `mem_limit: 768m`); поруч `redis`, `fake-nbu` (імітація НБУ з `/__chaos`), `k6` (генератор навантаження). Інструкція — [deploy/lab2/README.md](../deploy/lab2/README.md).
+`postgres` (healthcheck) → `migrate` (one-shot: `prisma migrate deploy` + seed) → `api` (`cpus: 1.0`, `mem_limit: 768m`); поруч `redis`, `fake-nbu` (імітація НБУ з `/__chaos`), `k6` (генератор навантаження). Інструкція — [deploy/lab2/README.md](https://github.com/Gyp6/furniture.wholesale/blob/main/deploy/lab2/README.md).
 
 ## 3. Середовища і змінні
 
@@ -100,7 +107,7 @@ PostgreSQL у dev — локальний сервер або контейнер;
 | Цикломатична складність | pre-commit hook (`tools/hooks/pre-commit`, husky) | CC ≤ 10 для змінених `.ts` | 6 |
 | ООП-метрики | `bun run metrics:ck` | орієнтир CBO ≤ 8, LCOM ≤ 0,2 (звіт, не блокує) | 8 |
 | Технічний борг | `bun run economics:ledger` | NPV₆ > 0 | 9 |
-| Актуальність документації | `bun run docs:gate`, `bun run docs:audit` | 0 дрейфу, 0 прострочених переглядів ([регламент](maintenance.md)) | 10 |
+| Актуальність документації | `bun run docs:gate`, `bun run docs:audit` | 0 дрейфу, 0 прострочених переглядів ([регламент](../developer/maintenance.md)) | 10 |
 
 **Збірка і реліз production:** `docker build -f server/Dockerfile.api -t furniture-api:latest server`, збірка `furniture-web` з `client/`, далі `make prod-up`. **Відкат:** повернути попередній тег образу (`docker tag furniture-api:<prev> furniture-api:latest`) і `make prod-up`; міграції Prisma лише вперед, тому відкат схеми — через відновлення бекапу (§6).
 
@@ -121,6 +128,13 @@ PostgreSQL у dev — локальний сервер або контейнер;
 | Redis | без бекапу | n/a | 5 хв (перезапуск контейнера) |
 | Конфігурація | код, compose і `.env.example` — у Git; секрети `env/*.env` — у менеджері паролів власника | 0 | 1 год |
 
-¹ Цільова політика. Зараз дамп робить вручну власник VPS (Max) — автоматизація cron і тест відновлення внесені в план усунення single point of knowledge ([handover](handover.md#4-декларація-bus-factor), план п. 3).
+¹ Цільова політика. Зараз дамп робить вручну власник VPS (Max) — автоматизація cron і тест відновлення внесені в план усунення single point of knowledge ([handover](../developer/handover.md#4-декларація-bus-factor), план п. 3).
 
 Процедура відновлення БД: `docker compose -f deploy/docker-compose.prod.yaml stop backend` → `psql < backup.sql` → `make prod-up` (сервіс `migrate` доверне схему) → перевірити `/api/v1/db-health`.
+
+## Пов'язані документи
+
+- [[sdd]] — компоненти, які тут розгортаються
+- [[0003-resilient-fx-integration|ADR-0003]] — тестовий стенд fake НБУ
+- [[maintenance]] — правило «зміна коду = зміна документації»
+- [[handover]] — темні зони production і план Bus Factor

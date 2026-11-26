@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Ендпоінти `/api/v1/catalog`, `/api/v1/auth/login` не існують. Не використовуйте цей документ як опис поточної системи. Актуально: [docs/sdd.md §5](../sdd.md#5-api-контракти) і Swagger `/docs/swagger`.
+---
+title: "API contract & specification"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [api]
+replaced_by: ../api/index.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Ендпоінти `/api/v1/catalog`, `/api/v1/auth/login` не існують. Не використовуйте цей документ як опис поточної системи. Актуально: [API Docs](../api/index.md).
 
 # 📑 Технічний контракт взаємодії (API Contract & Specification)
 

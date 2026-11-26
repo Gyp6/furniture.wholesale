@@ -1,4 +1,13 @@
-> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Сценарій «Billing Module» не існує. Не використовуйте цей документ як опис поточної системи. Актуально: [docs/sdd.md §4–5](../sdd.md#4-модель-даних-er-фрагмент), Swagger і `schema.prisma`.
+---
+title: "Data contracts specification"
+owner: Max
+status: deprecated
+review_date: 2026-11-26
+tags: [api]
+replaced_by: ../architecture/sdd.md
+---
+
+> ⚠️ **DEPRECATED** (аудит документації ЛР10, 2026-11-26). Сценарій «Billing Module» не існує. Не використовуйте цей документ як опис поточної системи. Актуально: [SDD §4](../architecture/sdd.md#4-модель-даних-er-фрагмент) і [API Docs](../api/index.md).
 
 # 📑 Специфікація форматів обміну даними (Data Contracts)
 

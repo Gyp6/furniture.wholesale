@@ -16,7 +16,7 @@
 - [ ] Лінтер (`eslint`) та форматування (`prettier`) не видають помилок.
 - [ ] Відсутній закоментований код або "сміттєві" консоль-логи.
 - [ ] Написані та успішно пройдені тести (`cd server && bun test`).
-- [ ] **Зміна коду = зміна документації:** нові/змінені ендпоінти — у `docs/sdd.md` (публічні — і в `README.md`), зміни compose / CI / env — у `docs/isd.md`, нове архітектурне рішення — новий ADR у `docs/architecture/adr/`.
+- [ ] **docs-or-don't-merge:** чек-лист Definition of Done з `docs/developer/CONTRIBUTING.md` виконано (docs/, OpenAPI, CHANGELOG, front matter `review_date`).
 - [ ] Змінні названі зрозуміло (без `data`, `info`, `temp`).
 
 ## 📸 Скріншоти / Відео (опціонально)

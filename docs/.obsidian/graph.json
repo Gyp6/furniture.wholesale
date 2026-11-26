@@ -1,0 +1,18 @@
+{
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "search": "-path:archive -path:design -path:marketing_kit",
+  "colorGroups": [
+    { "query": "path:architecture/adr", "color": { "a": 1, "rgb": 15105570 } },
+    { "query": "tag:#architecture", "color": { "a": 1, "rgb": 3900150 } },
+    { "query": "tag:#api", "color": { "a": 1, "rgb": 5025616 } },
+    { "query": "tag:#ops", "color": { "a": 1, "rgb": 16750848 } },
+    { "query": "tag:#developer", "color": { "a": 1, "rgb": 10233776 } }
+  ],
+  "lineSizeMultiplier": 1.2,
+  "nodeSizeMultiplier": 1.3,
+  "repelStrength": 12,
+  "linkDistance": 180
+}
